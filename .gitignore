@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+node_modules/
+coverage/
+*.log
+.env
+.env.*
+.vscode/
+.idea/
