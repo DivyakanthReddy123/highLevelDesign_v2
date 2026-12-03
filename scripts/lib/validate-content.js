@@ -175,13 +175,13 @@ function checkPractice(r, p, where) {
  * @param {{modules, designs, categories, sources}} content
  * @param {{strict?: boolean}} options
  */
-export function validateContent({ modules, designs, categories, sources }, { strict = false } = {}) {
+export function validateContent({ modules, designs, categories, sources }, { strict = false, partial = false, knownCardIds = [] } = {}) {
   const r = makeReporter();
   const cardIds = new Set();
   const moduleIds = new Set();
   const answerSlots = [0, 0, 0, 0];
 
-  if (!Array.isArray(modules) || !modules.length) r.error('modules', 'no modules');
+  if (!partial && (!Array.isArray(modules) || !modules.length)) r.error('modules', 'no modules');
   (modules ?? []).forEach((m, mi) => {
     const where = `module ${m.id ?? mi}`;
     if (!KEBAB.test(m.id ?? '')) r.error(where, 'invalid id');
@@ -190,18 +190,24 @@ export function validateContent({ modules, designs, categories, sources }, { str
     if (!isText(m.title)) r.error(where, 'missing title');
     if (!isText(m.summary)) r.error(where, 'missing summary');
     if (!Array.isArray(m.cards) || !m.cards.length) return r.error(where, 'module has no cards');
+    const moduleSlots = [0, 0, 0, 0];
     m.cards.forEach((card, ci) => {
       const at = `card ${card.id ?? `${m.id}[${ci}]`}`;
       if (cardIds.has(card.id)) r.error(at, 'duplicate card id');
       cardIds.add(card.id);
       checkCard(r, card, at, sources);
-      if (Number.isInteger(card.quiz?.answer)) answerSlots[card.quiz.answer] += 1;
+      if (Number.isInteger(card.quiz?.answer)) {
+        answerSlots[card.quiz.answer] += 1;
+        moduleSlots[card.quiz.answer] += 1;
+      }
     });
+    if (m.cards.length >= 4 && Math.max(...moduleSlots) > Math.ceil(m.cards.length / 2))
+      r.warn(where, `quiz answers bunch in one position (A/B/C/D = ${moduleSlots.join('/')}); vary the correct option`);
   });
 
   const totalQuizzes = answerSlots.reduce((a, b) => a + b, 0);
   const maxShare = totalQuizzes ? Math.max(...answerSlots) / totalQuizzes : 0;
-  if (totalQuizzes >= 20 && maxShare > 0.4)
+  if (!partial && totalQuizzes >= 20 && maxShare > 0.4)
     r.warn('quizzes', `answer positions are skewed (A/B/C/D = ${answerSlots.join('/')}); vary the correct option`);
 
   const categoryIds = new Set((categories ?? []).map((c) => c.id));
@@ -212,7 +218,7 @@ export function validateContent({ modules, designs, categories, sources }, { str
     if (!g) return r.error(where, 'module must export `guided`');
     if (designIds.has(g.id)) r.error(where, 'duplicate design id');
     designIds.add(g.id);
-    checkGuided(r, g, where, cardIds, categoryIds, sources);
+    checkGuided(r, g, where, new Set([...cardIds, ...knownCardIds]), categoryIds, sources);
     if (d.practice) checkPractice(r, d.practice, `practice ${g.id}`);
     else r.warn(where, 'no practice set');
   });
