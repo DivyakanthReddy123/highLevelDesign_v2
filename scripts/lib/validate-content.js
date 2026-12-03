@@ -149,6 +149,7 @@ function checkGuided(r, g, where, cardIds, categoryIds, sources) {
     if (s.diagram !== undefined) {
       if (!isText(s.diagram)) r.error(at, 'empty diagram');
       else if (s.diagram.includes('\\n')) r.error(at, 'diagram contains a literal "\\n"; use real line breaks');
+      else if (s.diagram.split('\n').some((line) => [...line].length > 76)) r.warn(at, 'diagram lines must be at most 76 characters wide');
     }
   });
   if (!isText(g.summary)) r.error(where, 'missing summary');

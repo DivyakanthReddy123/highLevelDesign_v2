@@ -23,6 +23,7 @@ import patterns from './fundamentals/15-patterns.js';
 
 import * as urlShortener from './designs/url-shortener.js';
 import * as rateLimiter from './designs/rate-limiter.js';
+import * as uniqueIdGenerator from './designs/unique-id-generator.js';
 import * as keyValueStore from './designs/key-value-store.js';
 import * as distributedMessageQueue from './designs/distributed-message-queue.js';
 import * as metricsMonitoring from './designs/metrics-monitoring.js';
@@ -75,6 +76,7 @@ export const categories = [
 export const designs = [
   urlShortener,
   rateLimiter,
+  uniqueIdGenerator,
   keyValueStore,
   distributedMessageQueue,
   metricsMonitoring,
