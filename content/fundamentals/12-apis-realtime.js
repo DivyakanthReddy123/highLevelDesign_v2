@@ -1,0 +1,66 @@
+/** Module 12 — APIs & Real-Time. Migrated from v1; pending v2 rewrite. */
+export default {
+  id: 'apis-realtime',
+  title: 'APIs & Real-Time',
+  summary: 'API styles, contracts, pagination and real-time delivery to clients.',
+  cards: [
+    {
+      id: 'api-paradigms',
+      title: 'REST vs RPC vs GraphQL vs WebSocket',
+      difficulty: 'medium',
+      meaning: 'Different communication styles: resources, actions, client-selected data, or persistent bidirectional connection.',
+      why: 'API choice shapes latency, evolution, and client/server complexity.',
+      when: 'API design stage.',
+      example: 'REST for CRUD, gRPC/RPC for internal services, GraphQL for flexible client queries, WebSocket for chat/live updates.',
+      types: ['REST', 'RPC/gRPC', 'GraphQL', 'WebSocket'],
+      tradeoffs: 'REST is simple; RPC is efficient; GraphQL can overcomplicate backends; WebSocket adds connection state.',
+      phrase: 'For real-time chat delivery, I would use WebSockets for active clients.',
+      hook: 'CRUD, command, flexible query, live pipe.',
+      tldr: 'Pick the right way for services to talk.',
+      details: [],
+      quiz: {
+        q: 'Best fit for bidirectional real-time chat?',
+        choices: ['WebSocket', 'Static CDN only', 'Batch ETL', 'B-tree index'],
+        answer: 0,
+        why: 'WebSocket keeps an open bidirectional connection.',
+      },
+      refs: [{ text: 'Acing SDI Ch.6: API paradigms' }, { text: 'DDIA Ch.4: Dataflow through services' }],
+    },
+    {
+      id: 'api-versioning-compatibility',
+      title: 'API Versioning and Compatibility',
+      difficulty: 'medium',
+      meaning: 'API versioning and compatibility let clients and servers evolve independently without breaking existing users.',
+      why: 'Mobile apps, third-party clients, and microservices may run old versions for a long time. Breaking changes can cause outages.',
+      when: 'Use careful versioning for public APIs, mobile APIs, service-to-service contracts, events, and serialized data formats.',
+      example:
+        'Instead of renaming a response field directly, add the new field, support both for a deprecation period, then remove the old field after clients migrate.',
+      types: [
+        'URL versioning',
+        'Header versioning',
+        'Backward-compatible fields',
+        'Deprecation window',
+        'Schema evolution',
+        'Consumer-driven contracts',
+      ],
+      tradeoffs: 'Versioning protects clients but increases maintenance burden. Too many active versions slow development.',
+      phrase:
+        'I would prefer backward-compatible additive changes, track client adoption, and use explicit deprecation before removing old fields.',
+      hook: 'APIs need migration lanes.',
+      tldr: 'Do not break old clients suddenly.',
+      details: [],
+      quiz: {
+        q: 'Which API change is usually safest?',
+        choices: [
+          'Adding an optional response field',
+          'Removing a required field',
+          'Changing field type silently',
+          'Renaming an endpoint without notice',
+        ],
+        answer: 0,
+        why: 'Additive optional changes are usually backward compatible.',
+      },
+      refs: [{ text: 'DDIA Ch.4: Encoding and Evolution' }, { text: 'Acing SDI Ch.6.7: REST/RPC/GraphQL' }],
+    },
+  ],
+};

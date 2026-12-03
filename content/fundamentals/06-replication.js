@@ -1,0 +1,96 @@
+/** Module 06 — Replication. Migrated from v1; pending v2 rewrite. */
+export default {
+  id: 'replication',
+  title: 'Replication',
+  summary: 'Keeping copies of data on many machines and living with lag, failover and conflicts.',
+  cards: [
+    {
+      id: 'replication',
+      title: 'Replication',
+      difficulty: 'medium',
+      meaning: 'Keeping copies of data on multiple machines.',
+      why: 'Improves availability, read scale, and disaster recovery.',
+      when: 'Need high availability or read scaling.',
+      example: 'Leader handles writes, followers serve reads.',
+      types: ['Single-leader', 'Multi-leader', 'Leaderless', 'Sync vs async'],
+      tradeoffs: 'Replication lag, conflicts, failover complexity.',
+      phrase: 'I would use read replicas, but mention replication lag for read-after-write.',
+      hook: 'Copies give availability.',
+      tldr: 'Make copies so one machine dying is not fatal.',
+      details: [
+        'Replication copies data across machines. The usual goals are read scalability, high availability, and disaster recovery.',
+        'Leader-follower replication is common: writes go to the leader and reads can go to followers. The tradeoff is replication lag.',
+        'If you read from a lagging replica immediately after writing, the user may not see their own update. Mention read-your-writes when the product needs it.',
+      ],
+      quiz: {
+        q: 'What is a common problem with async replication?',
+        choices: ['Replication lag', 'No extra storage', 'Instant global consistency', 'No failover needed'],
+        answer: 0,
+        why: 'Followers can lag behind the leader.',
+      },
+      refs: [{ text: 'DDIA Ch.5: Replication' }, { text: 'Acing SDI: Scaling databases' }],
+    },
+    {
+      id: 'quorum',
+      title: 'Quorum Reads and Writes',
+      difficulty: 'hard',
+      meaning:
+        'A quorum requires enough replicas to acknowledge reads/writes so the system can tolerate failures while still finding recent data.',
+      why: 'Quorums explain how leaderless or replicated systems balance availability, latency, and consistency.',
+      when: 'Distributed key-value stores, replicated databases, leaderless systems, multi-node writes.',
+      example: 'With 3 replicas, write to 2 and read from 2. The read likely overlaps with the latest successful write.',
+      types: ['Read quorum R', 'Write quorum W', 'Replica count N', 'Majority quorum', 'Tunable consistency'],
+      tradeoffs: 'Higher quorum improves consistency but increases latency and reduces availability during failures.',
+      phrase: 'If we use N=3, R=2, W=2, reads and writes overlap, but latency is higher than reading from one replica.',
+      hook: 'R + W > N gives overlap.',
+      tldr: 'Ask more copies before trusting the answer.',
+      details: [
+        'Quorum systems use multiple replicas and require enough acknowledgements to increase the chance that reads see recent writes.',
+        'The classic intuition is N replicas, R read acknowledgements, W write acknowledgements. When R + W > N, the read and write sets overlap.',
+        'This is still not magic. Clock issues, concurrent writes, sloppy quorums, and network failures still require careful conflict handling.',
+      ],
+      quiz: {
+        q: 'What is the tradeoff of increasing write quorum?',
+        choices: [
+          'Lower write latency always',
+          'Better consistency but lower availability/higher latency',
+          'No effect on failures',
+          'Removes need for replication',
+        ],
+        answer: 1,
+        why: 'More acknowledgements improve confidence but make writes slower and more failure-sensitive.',
+      },
+      refs: [{ text: 'DDIA Ch.5: Leaderless replication' }, { text: 'DDIA Ch.5: Quorum consistency' }],
+    },
+    {
+      id: 'conflict-resolution-basics',
+      title: 'Conflict Resolution Basics',
+      difficulty: 'hard',
+      meaning: 'Conflict resolution decides what happens when concurrent updates modify the same logical data in different places.',
+      why: 'Distributed, offline, multi-region, or multi-leader systems can accept writes concurrently. Without a policy, users may lose data or see confusing results.',
+      when: 'Use conflict handling for offline sync, collaborative editing, multi-region writes, shopping carts, calendars, and profile updates.',
+      example:
+        'Two devices edit the same note offline. On sync, the system can keep last writer, show both versions, merge text, or use a CRDT depending on product requirements.',
+      types: ['Last-write-wins', 'Version vectors', 'Manual merge', 'Operational transform', 'CRDT', 'Application-specific merge'],
+      tradeoffs:
+        'Last-write-wins is simple but can lose data. Rich merges preserve intent but are complex and may need product-specific rules.',
+      phrase:
+        'I would avoid pretending conflicts cannot happen. I would choose a resolution strategy based on the data type and user expectation.',
+      hook: 'Conflicts are product decisions, not just database decisions.',
+      tldr: 'Concurrent writes need a merge rule.',
+      details: [],
+      quiz: {
+        q: 'What is a risk of last-write-wins?',
+        choices: [
+          'It can silently lose earlier updates',
+          'It always preserves all edits',
+          'It requires no timestamps',
+          'It prevents replication',
+        ],
+        answer: 0,
+        why: 'The later write overwrites the earlier one, which may discard valid user work.',
+      },
+      refs: [{ text: 'DDIA Ch.5: Handling Write Conflicts' }, { text: 'DDIA Ch.12: Correctness' }],
+    },
+  ],
+};

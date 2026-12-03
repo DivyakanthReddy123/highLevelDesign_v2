@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to this project. Format follows [Keep a Changelog](https://keepachangelog.com/);
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Changed
+
+- Restructured the app into ES modules (`src/core`, `src/lib`, `src/ui`) with hash routing, a
+  delegated event model and pure, unit-tested core logic.
+- Moved all content out of the single 231 KB `data.js` into `content/fundamentals/*` (one file per
+  learning-path module) and `content/designs/*` (guided walkthrough and practice set together).
+- Replaced fixed review delays with a spaced-repetition scheduler whose buttons show the real next
+  interval; added a review queue for due cards.
+- Service worker now refreshes content in the background and only clears its own caches.
+
+### Fixed
+
+- New learners no longer see a fake 4-day streak, 7 reviewed cards and a pre-selected "continue" card.
+- Duplicate `graceful-degradation` card id removed; progress for the two copies collided.
+- Twenty diagrams containing a literal `\n` now render as multi-line diagrams.
+- Interview phrases no longer show doubled quotation marks.
+- "Types and variations" now shows for every card, not only cards with deeper notes.
+- Practice sets had no category or summary; both are now defined.
+- The title progress bar always highlighted the 4th dash; it now reflects real progress.
+- On phones the section navigation overflowed; all sections now fit.
+
+### Added
+
+- Content validator (`npm run validate`), unit tests (`npm test`), ESLint, Prettier and GitHub Actions CI.
+- Book catalog (`content/sources.js`) so every reference resolves to a real chapter and section.
+- Docs: architecture, contributing guide, changelog.
+
+## [1.0.0] — 2026 (v1, `highLevelDesignPractice@c914157`)
+
+Initial app: 71 concept cards, 23 guided designs, 23 practice sets in one `data.js`.

@@ -1,0 +1,71 @@
+/** Module 01 — Interview Method. Migrated from v1; pending v2 rewrite. */
+export default {
+  id: 'interview-method',
+  title: 'Interview Method',
+  summary: 'How to run a 45-minute design interview: scope, estimate, design, deep dive, wrap up.',
+  cards: [
+    {
+      id: 'requirements',
+      title: 'Requirements First',
+      difficulty: 'easy',
+      meaning: 'Convert a vague prompt into a scoped problem before designing.',
+      why: 'HLD interviews reward structured clarification more than instant architecture.',
+      when: 'Every system design question.',
+      example: 'For “Design YouTube”, ask upload or streaming first, not comments, ads, and creator analytics all at once.',
+      types: ['Functional requirements', 'Non-functional requirements', 'Out of scope'],
+      tradeoffs: 'Too little scope creates a shallow answer; too much scope creates an impossible design.',
+      phrase: 'Let me first clarify the core use cases and constraints so I design the right system.',
+      hook: 'Scope first, design second.',
+      tldr: 'Do not build before knowing what you are building.',
+      details: [
+        'In interviews, the first win is converting a vague product name into a scoped system. A weak candidate starts drawing boxes immediately; a strong candidate first asks what matters most.',
+        'Separate functional requirements from non-functional requirements. Functional means what users can do. Non-functional means how well the system must do it: latency, availability, consistency, privacy, cost, and scale.',
+        'Always state what is out of scope. For example, in a YouTube design, you may focus on upload, watch, and transcoding while explicitly excluding comments, ads, and creator analytics for the first pass.',
+      ],
+      quiz: {
+        q: 'What should you do first in an HLD interview?',
+        choices: ['Start drawing microservices', 'Clarify requirements and scope', 'Pick Cassandra', 'Estimate CDN cost'],
+        answer: 1,
+        why: 'Clarification aligns you and the interviewer. Architecture comes after scope.',
+      },
+      refs: [
+        { text: 'Alex Xu Vol.1: Framework for system design interviews' },
+        { text: 'Acing SDI: Typical system design interview flow' },
+      ],
+    },
+    {
+      id: 'read-write-paths',
+      title: 'Read Path vs Write Path',
+      difficulty: 'easy',
+      meaning: 'Explain separately what happens when data is written and what happens when data is read.',
+      why: 'This is one of the clearest ways to make an HLD answer understandable and interview-friendly.',
+      when: 'Every guided system design: URL shortener, feed, chat, payment, file storage, search.',
+      example: 'For URL shortener: write path creates code and stores mapping; read path resolves code through cache/DB and redirects.',
+      types: ['Write path', 'Read path', 'Async side-effect path', 'Failure/retry path'],
+      tradeoffs: 'Optimizing reads may make writes heavier; optimizing writes may make reads compute more live data.',
+      phrase: 'Let me walk through the write path first, then the read path, and then discuss bottlenecks.',
+      hook: 'Write story, read story.',
+      tldr: 'Tell the story of save, then tell the story of fetch.',
+      details: [
+        'A clear HLD answer usually becomes easy once you explain the write path and read path separately.',
+        'For each path, mention the API, service, storage, cache, queue, failure point, and whether the operation is synchronous or asynchronous.',
+        'After paths, discuss bottlenecks: write amplification, read fanout, cache misses, DB hot partitions, queue lag, provider failures, or cross-region latency.',
+      ],
+      quiz: {
+        q: 'Why separate read and write paths?',
+        choices: [
+          'Because they often have different bottlenecks',
+          'Because APIs are not needed',
+          'Because databases disappear',
+          'Because it avoids requirements',
+        ],
+        answer: 0,
+        why: 'Reads and writes often scale differently and use different components.',
+      },
+      refs: [
+        { text: 'Alex Xu Vol.1: Framework and design chapters' },
+        { text: 'Acing SDI Ch.2: Connections and processing between users and data' },
+      ],
+    },
+  ],
+};

@@ -1,22 +1,14 @@
 {
-  "name": "HLD Mastery Trainer",
+  "name": "HLD Mastery — System Design Interview Trainer",
   "short_name": "HLD Mastery",
-  "description": "System design fundamentals, guided HLD solutions, and interview practice.",
-  "start_url": "./index.html",
+  "description": "Concept cards with spaced repetition, guided system designs and practice sets for system design interviews.",
+  "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f0e8",
   "theme_color": "#f4f0e8",
   "icons": [
-    {
-      "src": "icons/icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml"
-    },
-    {
-      "src": "icons/icon-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml"
-    }
+    { "src": "assets/icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

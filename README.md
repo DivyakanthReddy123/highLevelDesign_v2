@@ -1,220 +1,104 @@
-# HLD Mastery Trainer
+# HLD Mastery — System Design Interview Trainer
 
-HLD Mastery Trainer is a browser-based learning app for **High-Level System Design interview preparation**.
+A static web app for learning high-level system design the way interviews test it:
 
-It follows a simple learning flow:
+1. **Learn** concepts on cards with active-recall quizzes and spaced repetition.
+2. **Guided** walk through complete designs one interview step at a time.
+3. **Practice** answer the same questions yourself and see which key points you covered.
+
+The content is distilled from four industry-standard books and every card and design links to the
+chapter where the idea is covered in depth:
+
+| Short name | Book                                                                                |
+| ---------- | ----------------------------------------------------------------------------------- |
+| DDIA       | Martin Kleppmann, _Designing Data-Intensive Applications_ (O'Reilly, 2017)          |
+| Xu Vol. 1  | Alex Xu, _System Design Interview – An Insider's Guide_ (2020)                      |
+| Xu Vol. 2  | Alex Xu & Sahn Lam, _System Design Interview – An Insider's Guide, Volume 2_ (2022) |
+| Acing SDI  | Zhiyong Tan, _Acing the System Design Interview_ (Manning, 2024)                    |
+
+All explanations, examples and diagrams are original summaries written for this app. The books are
+cited, not reproduced; read them for the full treatment.
+
+## Quick start
+
+No build step and no runtime dependencies. Any static file server works.
+
+```bash
+npm start            # node scripts/serve.js → http://localhost:8080
+# or
+python -m http.server 8080
+```
+
+ES modules do not load from `file://`, so open the app through a server, not by double-clicking
+`index.html`.
+
+## Features
+
+- **Learning path** of modules in a deliberate order, each card covering meaning, why it matters,
+  when to use it, a concrete example, tradeoffs, an interview phrasing and deeper notes.
+- **Spaced repetition** (simplified SM-2): each rating shows the real next interval, and a review
+  queue (`#/review`) collects the cards that are due.
+- **Guided designs** with a clickable step index, diagrams, a 60-second summary, links to the
+  concepts each design applies and to its practice set.
+- **Practice sets** that check your free-text answer for the key points a strong answer names
+  (with synonyms), then show a model answer.
+- **Deep links** for every card, step and question (`#/guided/url-shortener/7`), so back/forward,
+  reload and shared links all work.
+- **Progress** stays in your browser (`localStorage`); export/import it as JSON from _Tools_.
+- **Offline** support via a service worker when served over HTTPS.
+- Keyboard: `←`/`→` previous/next card, step or question; `1`–`4` answer a quiz; `Esc` closes dialogs.
+
+## Project structure
 
 ```text
-Learn → Guided → Practice
+├── index.html               App shell (loads src/main.js as an ES module)
+├── service-worker.js        Offline cache (shell precache + stale-while-revalidate)
+├── manifest.webmanifest     PWA manifest
+├── assets/                  Stylesheet and icons
+├── src/                     Application code
+│   ├── main.js              Entry point: builds the content index, store and app
+│   ├── config.js            App constants
+│   ├── core/                Pure logic: content index, router, store, scheduler
+│   ├── lib/                 Pure helpers: text matching, dates
+│   └── ui/                  Controller (app.js), shared components, one file per view
+├── content/                 All learning content, as data
+│   ├── index.js             Registry: module order, design categories
+│   ├── sources.js           Book catalog used to validate every reference
+│   ├── fundamentals/        One file per learning-path module
+│   └── designs/             One file per design: `guided` walkthrough + `practice` set
+├── scripts/                 Content validator and dev server
+├── tests/                   Node test runner suites
+└── docs/                    Architecture, content guide, curriculum and audit
 ```
 
--   **Learn**: study system design concepts through short cards.
--   **Guided**: walk through full HLD problems step by step.
--   **Practice**: answer prompts, reveal sample answers, and track weak areas.
+## Scripts
 
-* * * * *
+| Command                           | What it does                                                           |
+| --------------------------------- | ---------------------------------------------------------------------- |
+| `npm start`                       | Serve the app locally                                                  |
+| `npm run validate`                | Check every content file against the schema and editorial rules        |
+| `npm run validate:strict`         | Same, but quality warnings fail too (release gate)                     |
+| `npm test`                        | Unit tests for the router, store, scheduler, text matching and content |
+| `npm run lint` / `npm run format` | ESLint and Prettier                                                    |
+| `npm run check`                   | Everything CI runs                                                     |
 
-**Features**
-------------
+Run `npm install` once to get the dev tools (ESLint, Prettier); the app itself needs none of them.
 
--   14 structured learning topics
--   71 fundamentals cards
--   23 guided system design solutions
--   23 practice questions
--   Local progress tracking with `localStorage`
--   Export/import progress as JSON
--   PWA/offline support
--   Clean premium UI with responsive mobile layout
+## Adding or editing content
 
-* * * * *
+Content is plain data in `content/`. Read [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) for the
+schema and the writing rules, edit or add a file, then run `npm run validate` and `npm test`.
+CI rejects content with broken links between cards and designs, invalid quiz answers or
+references to chapters that do not exist.
 
-**Topics Covered**
-------------------
+## Deployment
 
--   Interview Flow
--   Estimation
--   Scaling
--   Caching
--   Databases
--   Distributed Data
--   Async Systems
--   API Protection
--   Reliability
--   API Design
--   Distributed Systems
--   Feeds and Notifications
--   Operations
+The repository root is the site. To publish on GitHub Pages: _Settings → Pages → Build and
+deployment → Deploy from a branch → `main` / root_. Any static host (Netlify, Vercel, Cloudflare
+Pages, S3) works the same way.
 
-* * * * *
+## Documentation
 
-**Guided Problems**
--------------------
-
-The app includes guided walkthroughs for common HLD questions such as:
-
--   URL Shortener
--   Rate Limiter
--   News Feed / Instagram Feed
--   Chat System
--   Notification System
--   Search Autocomplete
--   Web Crawler
--   Payment System
--   Leaderboard
--   Maps / Nearby Search
--   YouTube / Video Upload
--   Google Drive / File Storage
--   Distributed Message Queue
--   Metrics Monitoring
--   Digital Wallet
--   Hotel Reservation
--   Stock Exchange / Order Matching
-
-Each guided problem is broken into clear interview steps such as requirements, API design, data model, architecture, scaling, failure handling, and final summary.
-
-* * * * *
-
-**Run Locally**
----------------
-
-Unzip the project and run:
-
-```
-python3 -m http.server 8000
-```
-
-Open:
-
-```
-http://localhost:8000
-```
-
-* * * * *
-
-**Project Structure**
----------------------
-
-```
-hld-mastery-trainer/
-├── index.html
-├── styles.css
-├── data.js
-├── manifest.webmanifest
-├── service-worker.js
-├── icons/
-└── js/
-    ├── config.js
-    ├── utils.js
-    ├── state.js
-    ├── content-service.js
-    ├── components.js
-    ├── views.js
-    ├── actions.js
-    └── app.js
-```
-
-* * * * *
-
-**Important Files**
--------------------
-
-### **`data.js`**
-
-Main content file.
-
-Contains:
-
-```
-FUNDAMENTALS
-GUIDED_SOLUTIONS
-PRACTICE_QUESTIONS
-```
-
-Edit this file to add or update learning cards, guided answers, practice prompts, references, quizzes, and diagrams.
-
-### **`styles.css`**
-
-Controls the visual design, spacing, responsive layout, and progress bars.
-
-### **`js/views.js`**
-
-Controls page-level layouts for Learn, Guided, and Practice.
-
-### **`js/components.js`**
-
-Contains reusable UI components like navigation, cards, sidebars, and title blocks.
-
-### **`js/state.js`**
-
-Handles localStorage progress, completion, accuracy, weak tags, and export/import.
-
-* * * * *
-
-**Adding Content**
-------------------
-
-### **Add a guided solution**
-
-Add a new object inside `GUIDED_SOLUTIONS` in `data.js`.
-
-```
-{
-  id: 'design-example-system',
-  title: 'Design Example System',
-  difficulty: 'medium',
-  category: 'Classic HLD',
-  tags: ['api', 'database', 'cache'],
-  refs: ['Relevant book chapter'],
-  steps: [
-    {
-      name: '1. Frame the problem',
-      body: 'Explain the core scope of the system.'
-    },
-    {
-      name: '2. High-level architecture',
-      body: 'Describe the main services and data flow.',
-      diagram: 'Client → API Service → Cache → Database'
-    }
-  ],
-  summary: 'Short final interview summary.'
-}
-```
-
-* * * * *
-
-**Guided Layout Rules**
------------------------
-
-Guided steps follow this style:
-
-```
-Step 1: Frame the problem
-
-→ explanation point one
-→ explanation point two
-```
-
-Progress bar rule:
-
-```
-number of bars = number of steps
-current step = orange
-all other steps = black
-```
-
-* * * * *
-
-**Deployment**
---------------
-
-This is a static app.
-
-It can be hosted on:
-
--   GitHub Pages
--   Netlify
--   Vercel
--   Cloudflare Pages
--   any static hosting provider
-
-No backend is required.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the app is put together and why
+- [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) — content schema and editorial standard
+- [CHANGELOG.md](CHANGELOG.md)
