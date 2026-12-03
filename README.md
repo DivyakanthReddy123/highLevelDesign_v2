@@ -101,4 +101,5 @@ Pages, S3) works the same way.
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the app is put together and why
 - [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) — content schema and editorial standard
+- [docs/GAP_ANALYSIS.md](docs/GAP_ANALYSIS.md) — audit of v1 and the v2 plan
 - [CHANGELOG.md](CHANGELOG.md)
