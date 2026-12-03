@@ -7,6 +7,8 @@
  *            `--strict` promotes warnings to errors; the finished curriculum must pass strict.
  */
 
+import { analyzeAnswer } from '../../src/lib/text.js';
+
 export const DIFFICULTIES = ['easy', 'medium', 'hard'];
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -167,6 +169,11 @@ function checkPractice(r, p, where) {
       const opts = Array.isArray(k) ? k : [k];
       if (!opts.length || opts.some((o) => !isText(o))) r.error(at, `keyword ${j + 1} is empty`);
     });
+    // The model answer must itself earn the points it asks for; otherwise a keyword is mis-specified.
+    if (isText(s.sample) && Array.isArray(s.keywords) && s.keywords.length) {
+      const { missing } = analyzeAnswer(s.sample, s.keywords);
+      if (missing.length) r.warn(at, `sample answer does not match its own keywords: ${missing.join(', ')}`);
+    }
   });
 }
 
