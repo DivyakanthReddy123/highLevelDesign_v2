@@ -12,6 +12,8 @@
     "start": "node scripts/serve.js",
     "validate": "node scripts/validate-content.js",
     "validate:strict": "node scripts/validate-content.js --strict",
+    "docs": "node scripts/build-curriculum.js",
+    "docs:check": "node scripts/build-curriculum.js --check",
     "test": "node --test \"tests/*.test.js\"",
     "lint": "eslint .",
     "format": "prettier --write .",
