@@ -15,6 +15,7 @@ export const guided = {
     'dead-letter-queue',
     'transactional-outbox',
     'cache-aside',
+    'rate-limiting',
   ],
   refs: [
     { src: 'xu1', ch: 10 },

@@ -44,22 +44,24 @@ knowledge is never passed off as the books'.
 The books are excellent but not error-free. Each of these was confirmed against the book text and
 is either corrected in v2 or deliberately not repeated.
 
-| Where                                  | What the book says                                                                                               | What v2 does                                                                                                                                                            |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Xu Vol. 1 ch. 8, URL shortener         | 365 TB of storage for 10 years of URLs                                                                           | The 10 years were counted twice. 365 billion rows × ~150 bytes ≈ 55 TB before replication; the URL shortener design shows the arithmetic and says why                   |
-| Xu Vol. 1 ch. 4, rate limiter          | Sliding-window example printed as "3 + 5 \* 0.7% = 6.5"                                                          | 3 + 5 × 0.7 = 6.5 requests (a fraction, not a percentage), rounded down to 6                                                                                            |
-| Xu Vol. 1 ch. 2, estimation            | "tweet_id 64 bytes"                                                                                              | A 64-bit ID is 8 bytes; the estimation module warns against mixing the two up                                                                                           |
-| Acing 2.5, monitoring                  | A Pushgateway "pushes alerts to Alertmanager"                                                                    | Not repeated. A Pushgateway holds metrics that short-lived jobs push, for Prometheus to scrape; Prometheus itself sends alerts to Alertmanager                          |
-| Acing 6.7, WebSocket                   | HTTP "creates a new connection for every request"                                                                | Not repeated. HTTP/1.1 keep-alive and HTTP/2 reuse connections                                                                                                          |
-| Acing 3.5, gossip and leader selection | DynamoDB uses "a gossip protocol called vector clocks"; Kafka uses random leader selection                       | Not repeated. Vector clocks (version vectors) track causality and are not a gossip protocol; Kafka's controller assigns partition leaders                               |
-| Acing app. B, OAuth                    | Single-page apps use the implicit flow                                                                           | Shown as Acing's mapping, followed by current guidance (authorization code with PKCE, from the OAuth 2.0 Security Best Current Practice), labelled as outside the books |
-| Xu Vol. 1 ch. 10, notifications        | The email API example is printed under the path `/v/sms/send`                                                    | Named `/v1/email/send`                                                                                                                                                  |
-| Xu Vol. 1 ch. 13 and 15                | ~24,000 autocomplete QPS and ~240 uploads/s                                                                      | Rounded up: 2 B requests/day is 23,148/s and 20 M uploads/day is 231/s; v2 gives the exact figures                                                                      |
-| Xu Vol. 2 ch. 1, proximity             | The caching paragraph maps search radii to geohash lengths that contradict the book’s own Table 1.5              | Uses the table: 0.5 km → 6, 1–2 km → 5, 5–20 km → 4                                                                                                                     |
-| Acing 9.3, notifications               | 1 PB a day kept for one week is “~10 PB”                                                                         | 7 PB                                                                                                                                                                    |
-| Acing 12.2, Flickr                     | 1 PB of uploads a day is “over 1 GB/second”, so plan for 10 GB/s at peak                                         | 1 PB/day averages ~11.6 GB/s, so the planned peak is below the average                                                                                                  |
-| Acing 12.4, Flickr schema              | `Favorite` marks `cdn_photo_key` and `user_id` each UNIQUE; the `Image` index names columns `Resolution, UserId` | UNIQUE (user_id, cdn_photo_key) and an index on (resolution, owner_id)                                                                                                  |
-| Acing 17.7, top-k merge                | The merged example’s totals                                                                                      | Recomputed: C ties B at 10 and A has 9, which is why merging per-host heaps fails                                                                                       |
+| Where                                    | What the book says                                                                                               | What v2 does                                                                                                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Xu Vol. 1 ch. 8, URL shortener           | 365 TB of storage for 10 years of URLs                                                                           | The 10 years were counted twice. 365 billion rows × ~150 bytes ≈ 55 TB before replication; the URL shortener design shows the arithmetic and says why                   |
+| Xu Vol. 1 ch. 4, rate limiter            | Sliding-window example printed as "3 + 5 \* 0.7% = 6.5"                                                          | 3 + 5 × 0.7 = 6.5 requests (a fraction, not a percentage), rounded down to 6                                                                                            |
+| Xu Vol. 1 ch. 2, estimation              | "tweet_id 64 bytes"                                                                                              | A 64-bit ID is 8 bytes; the estimation module warns against mixing the two up                                                                                           |
+| Acing 2.5, monitoring                    | A Pushgateway "pushes alerts to Alertmanager"                                                                    | Not repeated. A Pushgateway holds metrics that short-lived jobs push, for Prometheus to scrape; Prometheus itself sends alerts to Alertmanager                          |
+| Acing 6.7, WebSocket                     | HTTP "creates a new connection for every request"                                                                | Not repeated. HTTP/1.1 keep-alive and HTTP/2 reuse connections                                                                                                          |
+| Acing 3.5, gossip and leader selection   | DynamoDB uses "a gossip protocol called vector clocks"; Kafka uses random leader selection                       | Not repeated. Vector clocks (version vectors) track causality and are not a gossip protocol; Kafka's controller assigns partition leaders                               |
+| Acing app. B, OAuth                      | Single-page apps use the implicit flow                                                                           | Shown as Acing's mapping, followed by current guidance (authorization code with PKCE, from the OAuth 2.0 Security Best Current Practice), labelled as outside the books |
+| Xu Vol. 1 ch. 10, notifications          | The email API example is printed under the path `/v/sms/send`                                                    | Named `/v1/email/send`                                                                                                                                                  |
+| Xu Vol. 1 ch. 13 and 15; Xu Vol. 2 ch. 2 | ~24,000 autocomplete QPS, ~240 uploads/s and 14 M location pushes/s                                              | Rounded up: 23,148/s, 231/s and 13.4 M/s (334 K × 400 × 10%); v2 gives the exact figures                                                                                |
+| Xu Vol. 2 ch. 1, proximity               | The caching paragraph maps search radii to geohash lengths that contradict the book’s own Table 1.5              | Uses the table: 0.5 km → 6, 1–2 km → 5, 5–20 km → 4                                                                                                                     |
+| Xu Vol. 2 ch. 3, Google Maps             | “About 4.3 trillion” tiles at zoom 21, and the GPS-update rate labelled as navigation QPS                        | 4^21 ≈ 4.4 trillion, as the book’s own table says; route requests are estimated separately                                                                              |
+| Xu Vol. 2 ch. 9, object storage          | The UNIX analogy puts the file name in the inode                                                                 | UNIX keeps names in directory entries that point to inodes; noted as outside the books                                                                                  |
+| Acing 9.3, notifications                 | 1 PB a day kept for one week is “~10 PB”                                                                         | 7 PB                                                                                                                                                                    |
+| Acing 12.2, Flickr                       | 1 PB of uploads a day is “over 1 GB/second”, so plan for 10 GB/s at peak                                         | 1 PB/day averages ~11.6 GB/s, so the planned peak is below the average                                                                                                  |
+| Acing 12.4, Flickr schema                | `Favorite` marks `cdn_photo_key` and `user_id` each UNIQUE; the `Image` index names columns `Resolution, UserId` | UNIQUE (user_id, cdn_photo_key) and an index on (resolution, owner_id)                                                                                                  |
+| Acing 17.7, top-k merge                  | The merged example’s totals                                                                                      | Recomputed: C ties B at 10 and A has 9, which is why merging per-host heaps fails                                                                                       |
 
 ## What changed
 
@@ -141,20 +143,24 @@ off-topic distractors such as "Font size", so quizzes could be passed by guessin
 
 Each has a six-question practice set whose model answers are checked against their own keywords.
 
-| Design                 | Status                                                                       | Main sources                                        |
-| ---------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------- |
-| URL Shortener          | Rebuilt: 15 steps, 6 practice questions                                      | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6        |
-| Rate Limiter           | Rebuilt: 16 steps, 6 practice questions                                      | Acing SDI ch. 8, Xu Vol. 1 ch. 4                    |
-| Unique ID Generator    | New in v2: 14 steps, 6 practice questions                                    | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9             |
-| Web Crawler            | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8        |
-| Notification System    | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 10, Acing SDI ch. 9                   |
-| News Feed              | Rebuilt: 15 steps, 6 practice questions                                      | Xu Vol. 1 ch. 11, DDIA ch. 1, Acing SDI ch. 16      |
-| Chat System            | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 12, Xu Vol. 1 ch. 7, Acing SDI ch. 14 |
-| Search Autocomplete    | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 13, Acing SDI ch. 11                  |
-| YouTube                | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 14, Acing SDI ch. 13                  |
-| Google Drive           | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 15, DDIA ch. 5, DDIA ch. 7            |
-| Photo Sharing (Flickr) | Rebuilt: 16 steps, new 6-question practice set                               | Acing SDI ch. 12, 13, 5                             |
-| The other 13 designs   | v1 content, being rebuilt in the order of [GAP_ANALYSIS.md](GAP_ANALYSIS.md) | —                                                   |
+| Design                 | Status                                                                              | Main sources                                             |
+| ---------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| URL Shortener          | Rebuilt: 15 steps, 6 practice questions                                             | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6             |
+| Rate Limiter           | Rebuilt: 16 steps, 6 practice questions                                             | Acing SDI ch. 8, Xu Vol. 1 ch. 4                         |
+| Unique ID Generator    | New in v2: 14 steps, 6 practice questions                                           | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9                  |
+| Web Crawler            | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8             |
+| Notification System    | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 10, Acing SDI ch. 9                        |
+| News Feed              | Rebuilt: 15 steps, 6 practice questions                                             | Xu Vol. 1 ch. 11, DDIA ch. 1, Acing SDI ch. 16           |
+| Chat System            | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 12, Xu Vol. 1 ch. 7, Acing SDI ch. 14      |
+| Search Autocomplete    | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 13, Acing SDI ch. 11                       |
+| YouTube                | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 14, Acing SDI ch. 13                       |
+| Google Drive           | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 15, DDIA ch. 5, DDIA ch. 7                 |
+| Photo Sharing (Flickr) | Rebuilt: 16 steps, new 6-question practice set                                      | Acing SDI ch. 12, 13, 5                                  |
+| Proximity Service      | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 2 ch. 1, DDIA ch. 3, DDIA ch. 5                  |
+| Nearby Friends         | New in v2: 15 steps, 6 practice questions                                           | Xu Vol. 2 ch. 2, Xu Vol. 1 ch. 5, DDIA ch. 11            |
+| Google Maps            | New in v2: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 3, DDIA ch. 2, DDIA ch. 6                  |
+| S3-like Object Storage | New in v2: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 9, Acing SDI ch. 4, DDIA ch. 3, DDIA ch. 5 |
+| The other 12 designs   | v1 content or new, being written in the order of [GAP_ANALYSIS.md](GAP_ANALYSIS.md) | —                                                        |
 
 **Renamed and merged card ids.** These v1 ids no longer exist. v1 had no deep links and v2 stores
 progress under its own key, so nothing that worked before breaks.
@@ -192,8 +198,7 @@ is wrong: `consistency` was merged into `consistency-models`, which was kept.
 
 ## Still to do
 
-- Rebuild the remaining 13 designs and add the five new ones (nearby friends, Google Maps, S3-like
-  object storage, CDN, top-10 dashboard). Ticket booking will merge into hotel reservation, which covers
+- Rebuild the remaining 10 designs and add the last two new ones (CDN, top-10 dashboard). Ticket booking will merge into hotel reservation, which covers
   the same inventory-hold problem.
 - Link every design to the concept cards it applies.
 - Run a final strict validation and a full check in the browser.

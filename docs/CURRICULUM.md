@@ -193,7 +193,7 @@ Separate identity from permission, issue and verify tokens safely, rate-limit ab
 | --- | --- | --- | --- |
 | Authentication vs authorization | easy | — | Xu Vol. 2 Ch. 9 (High-level design); Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 3 (3.10); Acing SDI Ch. 6 (6.1) |
 | OAuth 2.0, OpenID Connect and tokens | hard | — | Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 13 (13.3) |
-| Rate limiting algorithms | medium | URL Shortener, Rate Limiter | Xu Vol. 1 Ch. 4 (Algorithms for rate limiting); Xu Vol. 1 Ch. 4 (Rate limiter headers); Acing SDI Ch. 8 (8.9); Acing SDI Ch. 3 (3.9) |
+| Rate limiting algorithms | medium | URL Shortener, Notification System, Rate Limiter | Xu Vol. 1 Ch. 4 (Algorithms for rate limiting); Xu Vol. 1 Ch. 4 (Rate limiter headers); Acing SDI Ch. 8 (8.9); Acing SDI Ch. 3 (3.9) |
 | Signed URLs and direct-to-storage access | medium | YouTube, Photo-Sharing Service (Flickr) | Xu Vol. 1 Ch. 14 (Safety optimization: pre-signed upload URL); Acing SDI Ch. 13 (13.3); Acing SDI Ch. 13 (13.6) |
 | Encryption, secrets and privacy | medium | YouTube, Google Drive, Proximity Service | DDIA Ch. 12 (Privacy and Tracking); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 3 (3.10); Acing SDI Ch. 3 (3.9) |
 
@@ -232,7 +232,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Design a URL Shortener | medium | 15 | 6 questions | 10 | Xu Vol. 1 Ch. 8; Xu Vol. 1 Ch. 7; DDIA Ch. 6 (Partitioning by Hash of Key) |
 | Design a News Feed System | hard | 15 | 6 questions | 10 | Xu Vol. 1 Ch. 11; DDIA Ch. 1 (Describing Load); Acing SDI Ch. 16 (16.3); Acing SDI Ch. 16 (16.4) |
 | Design a Chat System | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 12; Xu Vol. 1 Ch. 7; Acing SDI Ch. 14 (14.5); Acing SDI Ch. 14 (14.7) |
-| Design a Notification System | medium | 16 | 6 questions | 9 | Xu Vol. 1 Ch. 10; Acing SDI Ch. 9 (9.3); Acing SDI Ch. 9 (9.9); Acing SDI Ch. 9 (9.5) |
+| Design a Notification System | medium | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 10; Acing SDI Ch. 9 (9.3); Acing SDI Ch. 9 (9.9); Acing SDI Ch. 9 (9.5) |
 | Design a Search Autocomplete System | medium | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 13; Acing SDI Ch. 11 (11.2); Acing SDI Ch. 11 (11.7); Acing SDI Ch. 11 (11.9) |
 | Design a Web Crawler | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 9; Xu Vol. 1 Ch. 5; DDIA Ch. 8 (Timeouts and Unbounded Delays) |
 
