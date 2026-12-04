@@ -37,6 +37,7 @@ import * as youtube from './designs/youtube.js';
 import * as googleDrive from './designs/google-drive.js';
 import * as photoSharing from './designs/photo-sharing.js';
 import * as s3ObjectStorage from './designs/s3-object-storage.js';
+import * as contentDeliveryNetwork from './designs/content-delivery-network.js';
 import * as proximityService from './designs/proximity-service.js';
 import * as nearbyFriends from './designs/nearby-friends.js';
 import * as googleMaps from './designs/google-maps.js';
@@ -94,6 +95,7 @@ export const designs = [
   googleDrive,
   photoSharing,
   s3ObjectStorage,
+  contentDeliveryNetwork,
   proximityService,
   nearbyFriends,
   googleMaps,
