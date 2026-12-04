@@ -38,6 +38,7 @@ import * as googleDrive from './designs/google-drive.js';
 import * as photoSharing from './designs/photo-sharing.js';
 import * as proximityService from './designs/proximity-service.js';
 import * as nearbyFriends from './designs/nearby-friends.js';
+import * as googleMaps from './designs/google-maps.js';
 import * as gamingLeaderboard from './designs/gaming-leaderboard.js';
 import * as adClickAggregation from './designs/ad-click-aggregation.js';
 import * as hotelReservation from './designs/hotel-reservation.js';
@@ -92,6 +93,7 @@ export const designs = [
   photoSharing,
   proximityService,
   nearbyFriends,
+  googleMaps,
   gamingLeaderboard,
   adClickAggregation,
   hotelReservation,
