@@ -156,10 +156,10 @@ export default {
       difficulty: 'medium',
       meaning:
         'A trie (prefix tree) stores strings character by character: the root is the empty string, each node is a prefix, and each child extends it by one character. For typeahead, every node also stores its top k completions by popularity, so the suggestions for a prefix are read from a single node instead of being searched for in its whole subtree.',
-      why: 'Suggestions must appear while the user types: Xu cites Facebook’s 100 ms budget, beyond which the UI stutters, and every keystroke is a request, about 24 K QPS for 10 M daily users (48 K at peak). A relational query that matches a prefix and sorts by frequency on every keystroke becomes the bottleneck; a trie with cached top-k answers each prefix in roughly constant time.',
+      why: 'Suggestions must appear while the user types: Xu cites Facebook’s 100 ms budget, beyond which the UI stutters, and every keystroke is a request, about 23 K QPS for 10 M daily users (46 K at peak; Xu rounds these to 24 K and 48 K). A relational query that matches a prefix and sorts by frequency on every keystroke becomes the bottleneck; a trie with cached top-k answers each prefix in roughly constant time.',
       when: 'Search-box autocomplete, “top k most searched queries” questions, completion of names, addresses or products, and any prefix lookup ranked by popularity where suggestions may be hours to a week old. Not for matching inside a string or correcting typos, which need a search index.',
       example:
-        'Xu’s design: 10 M DAU × 10 searches × 20 characters ÷ 86,400 s ≈ 24 K requests/s. Search logs are aggregated weekly into (query, frequency) rows; workers build a trie in which every node caches its top 5 queries, such as be → [best: 35, bet: 29, bee: 20, be: 15, beer: 10], store it in a trie database and load a snapshot into a distributed trie cache. Typing “be” costs one node lookup, and browsers cache each answer for an hour.',
+        'Xu’s design: 10 M DAU × 10 searches × 20 characters ÷ 86,400 s ≈ 23 K requests/s (Xu rounds to 24 K). Search logs are aggregated weekly into (query, frequency) rows; workers build a trie in which every node caches its top 5 queries, such as be → [best: 35, bet: 29, bee: 20, be: 15, beer: 10], store it in a trie database and load a snapshot into a distributed trie cache. Typing “be” costs one node lookup, and browsers cache each answer for an hour.',
       types: [
         'Basic trie: walk to the prefix, then search its subtree',
         'Top k cached at every node',
