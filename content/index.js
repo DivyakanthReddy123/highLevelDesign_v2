@@ -42,6 +42,7 @@ import * as nearbyFriends from './designs/nearby-friends.js';
 import * as googleMaps from './designs/google-maps.js';
 import * as gamingLeaderboard from './designs/gaming-leaderboard.js';
 import * as adClickAggregation from './designs/ad-click-aggregation.js';
+import * as topKDashboard from './designs/top-k-dashboard.js';
 import * as hotelReservation from './designs/hotel-reservation.js';
 import * as ticketBooking from './designs/ticket-booking.js';
 import * as paymentSystem from './designs/payment-system.js';
@@ -98,6 +99,7 @@ export const designs = [
   googleMaps,
   gamingLeaderboard,
   adClickAggregation,
+  topKDashboard,
   hotelReservation,
   ticketBooking,
   paymentSystem,
