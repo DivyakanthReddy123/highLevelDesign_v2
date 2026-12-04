@@ -192,6 +192,9 @@ h1:focus{outline:none}
 .ref-sec{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 
 /* Learn view extras. */
+/* Grid items default to min-width:auto, so a wide diagram would stretch the column and the
+   whole page past the viewport on phones; min-width:0 keeps the scroll inside the diagram. */
+.learn-main{min-width:0}
 .rate.chosen{border-color:var(--ink);color:var(--ink)}
 .rating-note{color:var(--muted);font-size:12px;margin-left:auto}
 .card-nav{justify-content:space-between;margin-top:26px}
