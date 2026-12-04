@@ -28,6 +28,20 @@ test('stem handles plurals and -ing forms', () => {
   assert.equal(stem('class'), 'class');
 });
 
+test('stem gives -ed, -ing and plural forms of e-final words one stem', () => {
+  for (const group of [
+    ['release', 'released', 'releases', 'releasing'],
+    ['charge', 'charged', 'charges', 'charging'],
+    ['cache', 'cached', 'caches', 'caching'],
+    ['queue', 'queued', 'queues', 'queuing'],
+    ['retry', 'retried', 'retries'],
+  ]) {
+    assert.equal(new Set(group.map(stem)).size, 1, group.join(', '));
+  }
+  assert.ok(matchesKeyword('the hold is released after ten minutes', ['release', 'expire']));
+  assert.ok(matchesKeyword('failed charges are retried with backoff', ['retry', 'retries']));
+});
+
 test('keywords match phrases, plurals and synonyms', () => {
   assert.ok(matchesKeyword('Reads dominate, it is read heavy', 'read-heavy'));
   assert.ok(matchesKeyword('add more replicas', 'replica'));

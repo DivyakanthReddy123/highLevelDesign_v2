@@ -27,16 +27,26 @@ export function normalizeText(value) {
     .trim();
 }
 
-/** Very small suffix stemmer so "replicas" matches "replica" and "sharding" matches "shard". */
-export function stem(word) {
-  const w = String(word);
-  if (w.length <= 3) return w;
-  if (w.endsWith('ies') && w.length > 4) return `${w.slice(0, -3)}y`;
+/** Remove the suffix of a plural, past tense or -ing form; the first rule that applies wins. */
+function stripSuffix(w) {
+  if ((w.endsWith('ies') || w.endsWith('ied')) && w.length > 4) return `${w.slice(0, -3)}y`;
   if (w.endsWith('ing') && w.length > 5) return w.slice(0, -3);
   if (w.endsWith('ed') && w.length > 4) return w.slice(0, -2);
   if (w.endsWith('es') && w.length > 4 && /(ss|x|ch|sh)es$/.test(w)) return w.slice(0, -2);
   if (w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
   return w;
+}
+
+/**
+ * Very small suffix stemmer so "replicas" matches "replica", "sharding" matches "shard" and
+ * "released", "releases" and "releasing" all match "release". A final "e" is dropped from stems
+ * longer than four letters, because the -ed and -ing rules leave none ("released" → "releas").
+ */
+export function stem(word) {
+  const w = String(word);
+  if (w.length <= 3) return w;
+  const s = stripSuffix(w);
+  return s.length > 4 && s.endsWith('e') ? s.slice(0, -1) : s;
 }
 
 /** A keyword is either a string or an array of synonyms; the first entry is its display label. */
