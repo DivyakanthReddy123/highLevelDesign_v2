@@ -10,6 +10,7 @@ export const guided = {
     'bloom-filters',
     'consistent-hashing',
     'sharding',
+    'message-queues',
     'dns-geodns',
     'object-storage',
     'partial-failures-timeouts',

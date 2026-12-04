@@ -5,7 +5,16 @@ export const guided = {
   category: 'infrastructure',
   difficulty: 'medium',
   tags: ['snowflake', 'UUID', 'clocks', 'coordination', '64-bit IDs'],
-  concepts: ['requirements', 'back-of-envelope', 'deep-dive-wrap-up'],
+  concepts: [
+    'requirements',
+    'back-of-envelope',
+    'unique-id-generation',
+    'unreliable-clocks',
+    'consensus',
+    'leader-election',
+    'fault-tolerance',
+    'deep-dive-wrap-up',
+  ],
   refs: [
     { src: 'xu1', ch: 7 },
     { src: 'ddia', ch: 8, sec: 'Unreliable Clocks' },

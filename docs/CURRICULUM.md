@@ -49,7 +49,7 @@ Grow from one server to many: stateless tiers behind load balancers, DNS routing
 | DNS, GeoDNS and anycast | medium | Web Crawler | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 9 (Cache DNS Resolver); Acing SDI Ch. 1 (1.4) |
 | Monolith vs microservices | medium | — | Acing SDI Appendix A: Monoliths vs. Microservices; Acing SDI Ch. 6 (6.5); Acing SDI Ch. 1 (1.4) |
 | Service discovery and the sidecar pattern | medium | — | DDIA Ch. 9 (Membership and Coordination Services); Acing SDI Ch. 6 (6.4); Acing SDI Ch. 6 (6.2); Acing SDI Ch. 6 (6.6) |
-| API gateway and reverse proxy | medium | — | Xu Vol. 1 Ch. 4 (Where to put the rate limiter?); Acing SDI Ch. 6 (6.1); Acing SDI Ch. 6 (6.5); Acing SDI Ch. 1 (1.4) |
+| API gateway and reverse proxy | medium | Rate Limiter | Xu Vol. 1 Ch. 4 (Where to put the rate limiter?); Acing SDI Ch. 6 (6.1); Acing SDI Ch. 6 (6.5); Acing SDI Ch. 1 (1.4) |
 
 ### 04 · Caching & CDN
 
@@ -77,7 +77,7 @@ Pick data models and storage engines from access patterns, index for the hot que
 | Normalization vs denormalization | medium | — | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 2 (Many-to-One and Many-to-Many Relationships); DDIA Ch. 2 (Are Document Databases Repeating History?); Acing SDI Ch. 4 (4.7) |
 | Indexes | medium | — | DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 3 (Data Structures That Power Your Database); DDIA Ch. 3 (B-Trees) |
 | Storage engines: B-trees vs LSM-trees | hard | — | Xu Vol. 2 Ch. 9 (Object lookup); DDIA Ch. 3 (Comparing B-Trees and LSM-Trees); DDIA Ch. 3 (SSTables and LSM-Trees); DDIA Ch. 3 (B-Trees) |
-| Bloom filters | medium | Web Crawler | Xu Vol. 1 Ch. 6 (Read path); Xu Vol. 1 Ch. 9 (URL Seen?); Xu Vol. 1 Ch. 8 (Hash + collision resolution); DDIA Ch. 3 (SSTables and LSM-Trees) |
+| Bloom filters | medium | URL Shortener, Web Crawler | Xu Vol. 1 Ch. 6 (Read path); Xu Vol. 1 Ch. 9 (URL Seen?); Xu Vol. 1 Ch. 8 (Hash + collision resolution); DDIA Ch. 3 (SSTables and LSM-Trees) |
 | OLTP vs OLAP and column storage | medium | — | DDIA Ch. 3 (Transaction Processing or Analytics?); DDIA Ch. 3 (Column-Oriented Storage); DDIA Ch. 3 (Stars and Snowflakes: Schemas for Analytics); DDIA Ch. 3 (Aggregation: Data Cubes and Materialized Views) |
 | Object, block and file storage | medium | Web Crawler | Xu Vol. 2 Ch. 9 (Storage System 101); Xu Vol. 2 Ch. 9 (Durability); Xu Vol. 2 Ch. 9 (Object versioning); Acing SDI Ch. 4 (4.2) |
 | Encoding formats and schema evolution | medium | — | DDIA Ch. 4 (Thrift and Protocol Buffers); DDIA Ch. 4 (Avro); DDIA Ch. 4 (JSON, XML, and Binary Variants); DDIA Ch. 4 (Modes of Dataflow) |
@@ -103,8 +103,8 @@ Split data across machines by key without hot spots, keep secondary indexes usab
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Partitioning by key range vs hash | medium | URL Shortener, Web Crawler | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); Acing SDI Ch. 4 (4.4) |
-| Consistent hashing and virtual nodes | medium | Web Crawler | Xu Vol. 1 Ch. 5 (Virtual nodes); Xu Vol. 1 Ch. 5 (The rehashing problem); DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Strategies for Rebalancing) |
-| Hot keys and skewed load | medium | Rate Limiter | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
+| Consistent hashing and virtual nodes | medium | Web Crawler, Rate Limiter | Xu Vol. 1 Ch. 5 (Virtual nodes); Xu Vol. 1 Ch. 5 (The rehashing problem); DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Strategies for Rebalancing) |
+| Hot keys and skewed load | medium | URL Shortener, Rate Limiter | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
 | Secondary indexes on partitioned data | hard | — | DDIA Ch. 6 (Partitioning Secondary Indexes by Document); DDIA Ch. 6 (Partitioning Secondary Indexes by Term); DDIA Ch. 6 (Partitioning and Secondary Indexes) |
 | Rebalancing and request routing | hard | — | DDIA Ch. 6 (Strategies for Rebalancing); DDIA Ch. 6 (Operations: Automatic or Manual Rebalancing); DDIA Ch. 6 (Request Routing) |
 
@@ -130,13 +130,13 @@ Reason about partial failure, unreliable clocks, ordering and consensus, the pro
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Partial failures and timeouts | hard | Web Crawler | DDIA Ch. 8 (Timeouts and Unbounded Delays); DDIA Ch. 8 (Unreliable Networks); DDIA Ch. 8 (Faults and Partial Failures); DDIA Ch. 8 (Detecting Faults) |
-| Unreliable clocks | hard | — | DDIA Ch. 8 (Relying on Synchronized Clocks); DDIA Ch. 8 (Clock Synchronization and Accuracy); DDIA Ch. 8 (Monotonic Versus Time-of-Day Clocks); DDIA Ch. 8 (Process Pauses) |
+| Unreliable clocks | hard | Unique ID Generator | DDIA Ch. 8 (Relying on Synchronized Clocks); DDIA Ch. 8 (Clock Synchronization and Accuracy); DDIA Ch. 8 (Monotonic Versus Time-of-Day Clocks); DDIA Ch. 8 (Process Pauses) |
 | Lamport timestamps and vector clocks | hard | — | Xu Vol. 1 Ch. 6 (Inconsistency resolution: versioning); DDIA Ch. 9 (Sequence Number Ordering); DDIA Ch. 5 (Detecting Concurrent Writes); DDIA Ch. 9 (Ordering and Causality) |
-| Consensus and coordination services | hard | — | Xu Vol. 2 Ch. 12 (Consensus); DDIA Ch. 9 (Fault-Tolerant Consensus); DDIA Ch. 9 (Membership and Coordination Services); DDIA Ch. 9 (Distributed Transactions and Consensus) |
-| Leader election and leases | hard | — | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 9 (Fault-Tolerant Consensus); Acing SDI Ch. 3 (3.5) |
+| Consensus and coordination services | hard | Unique ID Generator | Xu Vol. 2 Ch. 12 (Consensus); DDIA Ch. 9 (Fault-Tolerant Consensus); DDIA Ch. 9 (Membership and Coordination Services); DDIA Ch. 9 (Distributed Transactions and Consensus) |
+| Leader election and leases | hard | Unique ID Generator | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 9 (Fault-Tolerant Consensus); Acing SDI Ch. 3 (3.5) |
 | Distributed locks and fencing tokens | hard | — | DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 8 (Process Pauses); DDIA Ch. 9 (Total Order Broadcast); DDIA Ch. 8 (Byzantine Faults) |
 | Gossip protocols and failure detection | medium | — | Xu Vol. 1 Ch. 6 (Failure detection); Xu Vol. 1 Ch. 6 (Handling temporary failures); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.5) |
-| Unique ID generation | medium | — | Xu Vol. 1 Ch. 7 (Twitter snowflake approach); Xu Vol. 1 Ch. 7 (Step 3 - Design deep dive); DDIA Ch. 9 (Sequence Number Ordering) |
+| Unique ID generation | medium | URL Shortener, Unique ID Generator | Xu Vol. 1 Ch. 7 (Twitter snowflake approach); Xu Vol. 1 Ch. 7 (Step 3 - Design deep dive); DDIA Ch. 9 (Sequence Number Ordering) |
 
 ### 10 · Messaging & Streaming
 
@@ -144,7 +144,7 @@ Decouple services with queues and logs, deliver events reliably, and process str
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Message queues and asynchronous processing | easy | — | Xu Vol. 1 Ch. 1 (Message queue); Xu Vol. 2 Ch. 4; DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 5 (5.1) |
+| Message queues and asynchronous processing | easy | Web Crawler | Xu Vol. 1 Ch. 1 (Message queue); Xu Vol. 2 Ch. 4; DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 5 (5.1) |
 | Queues, pub/sub and logs | medium | — | Xu Vol. 2 Ch. 4 (Messaging models); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
 | Partitioned logs (the Kafka model) | medium | — | Xu Vol. 2 Ch. 4 (Data storage); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Partitioned Logs); DDIA Ch. 11 (Change Data Capture) |
 | Consumer groups, offsets and rebalancing | medium | — | Xu Vol. 2 Ch. 4 (Consumer group); Xu Vol. 2 Ch. 4 (Consumer rebalancing); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
@@ -161,8 +161,8 @@ Keep failures small: redundancy, safe retries, idempotent processing, isolation 
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Faults, failures and redundancy | easy | Web Crawler | DDIA Ch. 1 (Reliability); DDIA Ch. 1 (Hardware Faults); DDIA Ch. 1 (Human Errors); Acing SDI Ch. 3 (3.3) |
-| Timeouts, retries and exponential backoff | medium | Web Crawler | Xu Vol. 2 Ch. 11 (Retry); DDIA Ch. 7 (Single-Object and Multi-Object Operations); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.3) |
+| Faults, failures and redundancy | easy | Web Crawler, Unique ID Generator | DDIA Ch. 1 (Reliability); DDIA Ch. 1 (Hardware Faults); DDIA Ch. 1 (Human Errors); Acing SDI Ch. 3 (3.3) |
+| Timeouts, retries and exponential backoff | medium | Web Crawler, Rate Limiter | Xu Vol. 2 Ch. 11 (Retry); DDIA Ch. 7 (Single-Object and Multi-Object Operations); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.3) |
 | Idempotency and idempotency keys | medium | — | Xu Vol. 2 Ch. 11 (Idempotency); Xu Vol. 2 Ch. 11 (Exactly-once delivery); DDIA Ch. 12 (The End-to-End Argument for Databases); Acing SDI Ch. 6 (6.1) |
 | Idempotent consumers | medium | — | Xu Vol. 1 Ch. 10 (Will recipients receive a notification exactly once?); DDIA Ch. 11 (Fault Tolerance); DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 15 (15.5) |
 | Dead-letter queues | medium | — | Xu Vol. 2 Ch. 11 (Retry queue and dead letter queue); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3); Acing SDI Ch. 9 (9.9) |
@@ -193,7 +193,7 @@ Separate identity from permission, issue and verify tokens safely, rate-limit ab
 | --- | --- | --- | --- |
 | Authentication vs authorization | easy | — | Xu Vol. 2 Ch. 9 (High-level design); Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 3 (3.10); Acing SDI Ch. 6 (6.1) |
 | OAuth 2.0, OpenID Connect and tokens | hard | — | Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 13 (13.3) |
-| Rate limiting algorithms | medium | — | Xu Vol. 1 Ch. 4 (Algorithms for rate limiting); Xu Vol. 1 Ch. 4 (Rate limiter headers); Acing SDI Ch. 8 (8.9); Acing SDI Ch. 3 (3.9) |
+| Rate limiting algorithms | medium | URL Shortener, Rate Limiter | Xu Vol. 1 Ch. 4 (Algorithms for rate limiting); Xu Vol. 1 Ch. 4 (Rate limiter headers); Acing SDI Ch. 8 (8.9); Acing SDI Ch. 3 (3.9) |
 | Signed URLs and direct-to-storage access | medium | — | Xu Vol. 1 Ch. 14 (Safety optimization: pre-signed upload URL); Acing SDI Ch. 13 (13.3); Acing SDI Ch. 13 (13.6) |
 | Encryption, secrets and privacy | medium | — | DDIA Ch. 12 (Privacy and Tracking); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 3 (3.10); Acing SDI Ch. 3 (3.9) |
 
@@ -229,12 +229,12 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
-| Design a URL Shortener | medium | 15 | 6 questions | 6 | Xu Vol. 1 Ch. 8; Xu Vol. 1 Ch. 7; DDIA Ch. 6 (Partitioning by Hash of Key) |
+| Design a URL Shortener | medium | 15 | 6 questions | 10 | Xu Vol. 1 Ch. 8; Xu Vol. 1 Ch. 7; DDIA Ch. 6 (Partitioning by Hash of Key) |
 | Design News Feed / Instagram Feed | hard | 17 | 4 questions | 0 | Alex Xu Vol.1: News Feed System; Acing SDI Ch.16: News Feed |
 | Design Chat System | hard | 17 | 4 questions | 0 | Alex Xu Vol.1: Chat System; Acing SDI Ch.14: Text Messaging App |
 | Design Notification System | medium | 17 | 4 questions | 0 | Alex Xu Vol.1: Notification System; Acing SDI Ch.9: Notification/Alerting Service |
 | Design Search Autocomplete | hard | 5 | 4 questions | 0 | Alex Xu Vol.1: Search Autocomplete; Acing SDI: Autocomplete/Typeahead |
-| Design a Web Crawler | hard | 16 | 6 questions | 9 | Xu Vol. 1 Ch. 9; Xu Vol. 1 Ch. 5; DDIA Ch. 8 (Timeouts and Unbounded Delays) |
+| Design a Web Crawler | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 9; Xu Vol. 1 Ch. 5; DDIA Ch. 8 (Timeouts and Unbounded Delays) |
 
 ### Media & Files
 
@@ -254,8 +254,8 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
-| Design a Rate Limiter | medium | 16 | 6 questions | 6 | Xu Vol. 1 Ch. 4; Acing SDI Ch. 8 (8.1); Acing SDI Ch. 8 (8.9) |
-| Design a Unique ID Generator | medium | 14 | 6 questions | 3 | Xu Vol. 1 Ch. 7; DDIA Ch. 8 (Unreliable Clocks); DDIA Ch. 9 (Sequence Number Ordering) |
+| Design a Rate Limiter | medium | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 4; Acing SDI Ch. 8 (8.1); Acing SDI Ch. 8 (8.9) |
+| Design a Unique ID Generator | medium | 14 | 6 questions | 8 | Xu Vol. 1 Ch. 7; DDIA Ch. 8 (Unreliable Clocks); DDIA Ch. 9 (Sequence Number Ordering) |
 | Design Distributed Key-Value Store | hard | 9 | 4 questions | 0 | Alex Xu Vol.1: Key-Value Store; DDIA Ch.5: Replication; DDIA Ch.6: Partitioning; DDIA Ch.9: Consistency |
 | Design Distributed Message Queue | hard | 9 | 4 questions | 0 | Alex Xu Vol.2: Distributed Message Queue; DDIA Ch.11: Stream Processing; Acing SDI Ch.4.6: Messaging terminology |
 | Design Metrics Monitoring System | hard | 12 | 4 questions | 0 | Alex Xu Vol.2: Metrics Monitoring and Alerting System; Acing SDI Ch.2.5: Logging, monitoring, and alerting; DDIA Ch.11: Stream Processing |
