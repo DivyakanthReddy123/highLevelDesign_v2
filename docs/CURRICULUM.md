@@ -22,7 +22,7 @@ Run a 45-minute design interview: scope with numbers, sketch end to end, go deep
 | The four-step interview framework | easy | — | Xu Vol. 1 Ch. 3 (A 4-step process for effective system design interview); Xu Vol. 1 Ch. 3 (Time allocation on each step); Acing SDI Ch. 2 |
 | Clarify requirements and scope | easy | URL Shortener, Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 3 (Step 1 - Understand the problem and establish design scope); Acing SDI Ch. 2 (2.1) |
 | Non-functional requirements checklist | medium | — | DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 3; Acing SDI Ch. 3 (3.6) |
-| Read path vs write path | easy | URL Shortener, News Feed System | Xu Vol. 1 Ch. 3 (Step 2 - Propose high-level design and get buy-in); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.3) |
+| Read path vs write path | easy | URL Shortener, News Feed System, Search Autocomplete System | Xu Vol. 1 Ch. 3 (Step 2 - Propose high-level design and get buy-in); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.3) |
 | Deep dive and wrap-up | medium | URL Shortener, Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 3 (Step 3 - Design deep dive); Xu Vol. 1 Ch. 3 (Step 4 - Wrap up); Acing SDI Ch. 2 (2.7) |
 
 ### 02 · Estimation & Numbers
@@ -31,7 +31,7 @@ Turn users into QPS, storage and bandwidth in two minutes, using the latency, si
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Web Crawler, Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
+| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
 | Data sizes and powers of two | easy | — | Xu Vol. 1 Ch. 2 (Power of two); Xu Vol. 2 Ch. 1 (Back-of-the-envelope estimation) |
 | Latency numbers to know | medium | — | Xu Vol. 1 Ch. 2 (Latency numbers every programmer should know); DDIA Ch. 5 (Use Cases for Multi-Leader Replication) |
 | Availability nines and downtime budgets | medium | — | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.2) |
@@ -57,7 +57,7 @@ Decide what to cache and where, keep caches correct under writes, and stop cache
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Caching and where to cache | easy | News Feed System | Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.8); Acing SDI Ch. 4 (4.9); Acing SDI Ch. 4 (4.10) |
+| Caching and where to cache | easy | News Feed System, Search Autocomplete System | Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.8); Acing SDI Ch. 4 (4.9); Acing SDI Ch. 4 (4.10) |
 | Cache-aside (lazy loading) | medium | URL Shortener, Notification System | Xu Vol. 1 Ch. 1 (Cache tier); Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.8) |
 | Read-through, write-through, write-around and write-back | medium | — | Xu Vol. 1 Ch. 1 (Cache tier); DDIA Ch. 3 (Other Indexing Structures); Acing SDI Ch. 4 (4.8) |
 | TTL and eviction policies | easy | — | Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.11) |
@@ -102,11 +102,11 @@ Split data across machines by key without hot spots, keep secondary indexes usab
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Partitioning by key range vs hash | medium | URL Shortener, News Feed System, Web Crawler | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); Acing SDI Ch. 4 (4.4) |
+| Partitioning by key range vs hash | medium | URL Shortener, News Feed System, Search Autocomplete System, Web Crawler | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); Acing SDI Ch. 4 (4.4) |
 | Consistent hashing and virtual nodes | medium | News Feed System, Web Crawler, Rate Limiter | Xu Vol. 1 Ch. 5 (Virtual nodes); Xu Vol. 1 Ch. 5 (The rehashing problem); DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Strategies for Rebalancing) |
-| Hot keys and skewed load | medium | URL Shortener, News Feed System, Rate Limiter | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
+| Hot keys and skewed load | medium | URL Shortener, News Feed System, Search Autocomplete System, Rate Limiter | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
 | Secondary indexes on partitioned data | hard | — | DDIA Ch. 6 (Partitioning Secondary Indexes by Document); DDIA Ch. 6 (Partitioning Secondary Indexes by Term); DDIA Ch. 6 (Partitioning and Secondary Indexes) |
-| Rebalancing and request routing | hard | — | DDIA Ch. 6 (Strategies for Rebalancing); DDIA Ch. 6 (Operations: Automatic or Manual Rebalancing); DDIA Ch. 6 (Request Routing) |
+| Rebalancing and request routing | hard | Search Autocomplete System | DDIA Ch. 6 (Strategies for Rebalancing); DDIA Ch. 6 (Operations: Automatic or Manual Rebalancing); DDIA Ch. 6 (Request Routing) |
 
 ### 08 · Transactions & Consistency
 
@@ -152,7 +152,7 @@ Decouple services with queues and logs, deliver events reliably, and process str
 | Transactional outbox | hard | Notification System | DDIA Ch. 11 (Keeping Systems in Sync); DDIA Ch. 11 (Change Data Capture); Acing SDI Ch. 5 (5.3) |
 | Change data capture | hard | — | DDIA Ch. 11 (Change Data Capture); DDIA Ch. 11 (Keeping Systems in Sync); Acing SDI Ch. 5 (5.4); Acing SDI Ch. 5 (5.3) |
 | Event sourcing and CQRS | hard | — | Xu Vol. 2 Ch. 12 (Event sourcing); DDIA Ch. 11 (Event Sourcing); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 5 (5.2) |
-| Batch vs stream processing; Lambda and Kappa | medium | — | Xu Vol. 2 Ch. 6 (Data recalculation); DDIA Ch. 12 (Batch and Stream Processing); DDIA Ch. 10 (MapReduce Job Execution); Acing SDI Ch. 17 (17.9) |
+| Batch vs stream processing; Lambda and Kappa | medium | Search Autocomplete System | Xu Vol. 2 Ch. 6 (Data recalculation); DDIA Ch. 12 (Batch and Stream Processing); DDIA Ch. 10 (MapReduce Job Execution); Acing SDI Ch. 17 (17.9) |
 | Windows, event time and watermarks | hard | — | Xu Vol. 2 Ch. 6 (Time); Xu Vol. 2 Ch. 6 (Aggregation window); DDIA Ch. 11 (Reasoning About Time) |
 
 ### 11 · Reliability & Resilience
@@ -168,7 +168,7 @@ Keep failures small: redundancy, safe retries, idempotent processing, isolation 
 | Dead-letter queues | medium | Notification System | Xu Vol. 2 Ch. 11 (Retry queue and dead letter queue); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3); Acing SDI Ch. 9 (9.9) |
 | Circuit breakers | medium | — | DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.3); Acing SDI Ch. 6 (6.1) |
 | Bulkheads, backpressure and load shedding | medium | Notification System | Xu Vol. 1 Ch. 4 (Exceeding the rate limit); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3) |
-| Graceful degradation and fallbacks | medium | Rate Limiter | Acing SDI Ch. 3 (3.3); Acing SDI Ch. 3 (3.2) |
+| Graceful degradation and fallbacks | medium | Search Autocomplete System, Rate Limiter | Acing SDI Ch. 3 (3.3); Acing SDI Ch. 3 (3.2) |
 | Health checks: liveness vs readiness | medium | — | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.7) |
 | Multi-region deployment and disaster recovery | hard | — | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 6 (Handling data center outage); DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Synchronous Versus Asynchronous Replication) |
 
@@ -218,9 +218,9 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Fan-out on write vs fan-out on read | medium | News Feed System, Chat System | Xu Vol. 1 Ch. 11 (Fanout service); DDIA Ch. 1 (Describing Load); DDIA Ch. 12 (Observing Derived State); Acing SDI Ch. 16 (16.3) |
 | Derived data and materialized views | medium | News Feed System | DDIA Ch. 12 (Observing Derived State); DDIA Ch. 3 (Aggregation: Data Cubes and Materialized Views); DDIA Ch. 12 (Combining Specialized Tools by Deriving Data); DDIA Ch. 12 (Batch and Stream Processing) |
 | Search indexes and inverted indexes | medium | — | DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 12 (Combining Specialized Tools by Deriving Data); DDIA Ch. 6 (Partitioning Secondary Indexes by Document); Acing SDI Ch. 2 (2.6) |
-| Tries for typeahead | medium | — | Xu Vol. 1 Ch. 13 (Trie data structure); Xu Vol. 1 Ch. 13 (Data gathering service); Acing SDI Ch. 11 (11.6); Acing SDI Ch. 11 (11.9) |
+| Tries for typeahead | medium | Search Autocomplete System | Xu Vol. 1 Ch. 13 (Trie data structure); Xu Vol. 1 Ch. 13 (Data gathering service); Acing SDI Ch. 11 (11.6); Acing SDI Ch. 11 (11.9) |
 | Geohash, quadtrees and S2 | hard | — | Xu Vol. 2 Ch. 1 (Option 3: Geohash); Xu Vol. 2 Ch. 1 (Option 4: Quadtree); Xu Vol. 2 Ch. 1 (Option 5: Google S2); DDIA Ch. 3 (Other Indexing Structures) |
-| Count-min sketch and HyperLogLog | hard | — | DDIA Ch. 11 (Uses of Stream Processing); Acing SDI Ch. 17 (17.7); Acing SDI Ch. 17 (17.6); Acing SDI Ch. 3 (3.6) |
+| Count-min sketch and HyperLogLog | hard | Search Autocomplete System | DDIA Ch. 11 (Uses of Stream Processing); Acing SDI Ch. 17 (17.7); Acing SDI Ch. 17 (17.6); Acing SDI Ch. 3 (3.6) |
 | Media upload and processing pipeline | medium | — | Xu Vol. 1 Ch. 14 (Video transcoding architecture); Xu Vol. 1 Ch. 14 (Speed optimization: parallelize video uploading); Xu Vol. 1 Ch. 15 (Upload flow); Acing SDI Ch. 12 (12.6) |
 
 ## Guided designs
@@ -233,7 +233,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Design a News Feed System | hard | 15 | 6 questions | 10 | Xu Vol. 1 Ch. 11; DDIA Ch. 1 (Describing Load); Acing SDI Ch. 16 (16.3); Acing SDI Ch. 16 (16.4) |
 | Design a Chat System | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 12; Xu Vol. 1 Ch. 7; Acing SDI Ch. 14 (14.5); Acing SDI Ch. 14 (14.7) |
 | Design a Notification System | medium | 16 | 6 questions | 9 | Xu Vol. 1 Ch. 10; Acing SDI Ch. 9 (9.3); Acing SDI Ch. 9 (9.9); Acing SDI Ch. 9 (9.5) |
-| Design Search Autocomplete | hard | 5 | 4 questions | 0 | Alex Xu Vol.1: Search Autocomplete; Acing SDI: Autocomplete/Typeahead |
+| Design a Search Autocomplete System | medium | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 13; Acing SDI Ch. 11 (11.2); Acing SDI Ch. 11 (11.7); Acing SDI Ch. 11 (11.9) |
 | Design a Web Crawler | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 9; Xu Vol. 1 Ch. 5; DDIA Ch. 8 (Timeouts and Unbounded Delays) |
 
 ### Media & Files
@@ -299,7 +299,7 @@ Where each book chapter is covered in the app.
 | 10. Design a Notification System | card: Idempotent consumers · design: Notification System |
 | 11. Design a News Feed System | card: Fan-out on write vs fan-out on read · design: News Feed System |
 | 12. Design a Chat System | card: Stateless services and session state · card: Polling, long polling, WebSocket and SSE · card: Pagination: offset vs cursor · design: Chat System |
-| 13. Design a Search Autocomplete System | card: Tries for typeahead |
+| 13. Design a Search Autocomplete System | card: Tries for typeahead · design: Search Autocomplete System |
 | 14. Design YouTube | card: Content delivery networks · card: Signed URLs and direct-to-storage access · card: Media upload and processing pipeline |
 | 15. Design Google Drive | card: Load balancing · card: Health checks: liveness vs readiness · card: Polling, long polling, WebSocket and SSE · card: Media upload and processing pipeline |
 
@@ -348,7 +348,7 @@ Where each book chapter is covered in the app.
 | 8. Design a Rate-Limiting Service | card: Rate limiting algorithms · design: Rate Limiter |
 | 9. Design a Notification/Alerting Service | card: Dead-letter queues · design: Notification System |
 | 10. Design a Database Batch Auditing Service | card: Reconciliation and data auditing |
-| 11. Autocomplete/Typeahead | card: Tries for typeahead |
+| 11. Autocomplete/Typeahead | card: Tries for typeahead · design: Search Autocomplete System |
 | 12. Design Flickr | card: Pagination: offset vs cursor · card: Media upload and processing pipeline |
 | 13. Design a Content Distribution Network (CDN) | card: Content delivery networks · card: CDN invalidation and asset versioning · card: OAuth 2.0, OpenID Connect and tokens · card: Signed URLs and direct-to-storage access |
 | 14. Design a Text Messaging App | design: Chat System |
