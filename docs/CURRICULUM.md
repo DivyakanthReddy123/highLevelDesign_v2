@@ -31,7 +31,7 @@ Turn users into QPS, storage and bandwidth in two minutes, using the latency, si
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), S3-like Object Storage, Proximity Service, Nearby Friends, Google Maps, Rate Limiter, Unique ID Generator, Distributed Message Queue, Metrics Monitoring and Alerting System, Distributed Email Service | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
+| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), S3-like Object Storage, Proximity Service, Nearby Friends, Google Maps, Rate Limiter, Unique ID Generator, Distributed Message Queue, Metrics Monitoring and Alerting System, Distributed Email Service, Ad Click Event Aggregation | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
 | Data sizes and powers of two | easy | — | Xu Vol. 1 Ch. 2 (Power of two); Xu Vol. 2 Ch. 1 (Back-of-the-envelope estimation) |
 | Latency numbers to know | medium | — | Xu Vol. 1 Ch. 2 (Latency numbers every programmer should know); DDIA Ch. 5 (Use Cases for Multi-Leader Replication) |
 | Availability nines and downtime budgets | medium | S3-like Object Storage | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.2) |
@@ -104,7 +104,7 @@ Split data across machines by key without hot spots, keep secondary indexes usab
 | --- | --- | --- | --- |
 | Partitioning by key range vs hash | medium | URL Shortener, News Feed System, Search Autocomplete System, Web Crawler, S3-like Object Storage, Proximity Service, Nearby Friends, Google Maps, Distributed Email Service | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); Acing SDI Ch. 4 (4.4) |
 | Consistent hashing and virtual nodes | medium | News Feed System, Web Crawler, S3-like Object Storage, Nearby Friends, Rate Limiter, Key-Value Store, Metrics Monitoring and Alerting System | Xu Vol. 1 Ch. 5 (Virtual nodes); Xu Vol. 1 Ch. 5 (The rehashing problem); DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Strategies for Rebalancing) |
-| Hot keys and skewed load | medium | URL Shortener, News Feed System, Search Autocomplete System, Rate Limiter | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
+| Hot keys and skewed load | medium | URL Shortener, News Feed System, Search Autocomplete System, Rate Limiter, Ad Click Event Aggregation | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
 | Secondary indexes on partitioned data | hard | — | DDIA Ch. 6 (Partitioning Secondary Indexes by Document); DDIA Ch. 6 (Partitioning Secondary Indexes by Term); DDIA Ch. 6 (Partitioning and Secondary Indexes) |
 | Rebalancing and request routing | hard | Search Autocomplete System | DDIA Ch. 6 (Strategies for Rebalancing); DDIA Ch. 6 (Operations: Automatic or Manual Rebalancing); DDIA Ch. 6 (Request Routing) |
 
@@ -120,7 +120,7 @@ Prevent race conditions with the right isolation, choose consistency models per 
 | Pessimistic vs optimistic concurrency control | medium | — | Xu Vol. 2 Ch. 7 (Concurrency issues); DDIA Ch. 7 (Serializable Snapshot Isolation (SSI)); Acing SDI Ch. 15 (15.8) |
 | Consistency models | hard | Google Drive, Key-Value Store | DDIA Ch. 9 (Linearizability); DDIA Ch. 9 (Relying on Linearizability); DDIA Ch. 9 (Ordering and Causality); DDIA Ch. 9 (Consistency Guarantees) |
 | CAP and PACELC | hard | Google Maps, Key-Value Store | Xu Vol. 1 Ch. 6 (CAP theorem); DDIA Ch. 9 (The Cost of Linearizability); Acing SDI Ch. 3 (3.11) |
-| Two-phase commit (2PC) | hard | — | Xu Vol. 2 Ch. 12 (Distributed transaction: Two-phase commit); DDIA Ch. 9 (Atomic Commit and Two-Phase Commit (2PC)); DDIA Ch. 9 (Distributed Transactions in Practice); Acing SDI Appendix D: Two-Phase Commit (2PC) |
+| Two-phase commit (2PC) | hard | Ad Click Event Aggregation | Xu Vol. 2 Ch. 12 (Distributed transaction: Two-phase commit); DDIA Ch. 9 (Atomic Commit and Two-Phase Commit (2PC)); DDIA Ch. 9 (Distributed Transactions in Practice); Acing SDI Appendix D: Two-Phase Commit (2PC) |
 | Sagas: choreography and orchestration | hard | Photo-Sharing Service (Flickr) | Xu Vol. 2 Ch. 12 (Distributed transaction: Saga); Xu Vol. 2 Ch. 12 (Comparison between TC/C and Saga); Acing SDI Ch. 5 (5.6); Acing SDI Ch. 5 (5.5) |
 
 ### 09 · Distributed Systems Core
@@ -146,14 +146,14 @@ Decouple services with queues and logs, deliver events reliably, and process str
 | --- | --- | --- | --- |
 | Message queues and asynchronous processing | easy | News Feed System, Notification System, Web Crawler, YouTube, Distributed Email Service | Xu Vol. 1 Ch. 1 (Message queue); Xu Vol. 2 Ch. 4; DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 5 (5.1) |
 | Queues, pub/sub and logs | medium | Chat System, Nearby Friends, Distributed Message Queue | Xu Vol. 2 Ch. 4 (Messaging models); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
-| Partitioned logs (the Kafka model) | medium | Google Maps, Distributed Message Queue, Metrics Monitoring and Alerting System | Xu Vol. 2 Ch. 4 (Data storage); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Partitioned Logs); DDIA Ch. 11 (Change Data Capture) |
-| Consumer groups, offsets and rebalancing | medium | Distributed Message Queue | Xu Vol. 2 Ch. 4 (Consumer group); Xu Vol. 2 Ch. 4 (Consumer rebalancing); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
-| Delivery semantics | hard | Notification System, Nearby Friends, Distributed Message Queue, Metrics Monitoring and Alerting System | Xu Vol. 2 Ch. 4 (Data delivery semantics); Xu Vol. 2 Ch. 6 (Delivery guarantees); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Fault Tolerance) |
+| Partitioned logs (the Kafka model) | medium | Google Maps, Distributed Message Queue, Metrics Monitoring and Alerting System, Ad Click Event Aggregation | Xu Vol. 2 Ch. 4 (Data storage); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Partitioned Logs); DDIA Ch. 11 (Change Data Capture) |
+| Consumer groups, offsets and rebalancing | medium | Distributed Message Queue, Ad Click Event Aggregation | Xu Vol. 2 Ch. 4 (Consumer group); Xu Vol. 2 Ch. 4 (Consumer rebalancing); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
+| Delivery semantics | hard | Notification System, Nearby Friends, Distributed Message Queue, Metrics Monitoring and Alerting System, Ad Click Event Aggregation | Xu Vol. 2 Ch. 4 (Data delivery semantics); Xu Vol. 2 Ch. 6 (Delivery guarantees); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Fault Tolerance) |
 | Transactional outbox | hard | Notification System | DDIA Ch. 11 (Keeping Systems in Sync); DDIA Ch. 11 (Change Data Capture); Acing SDI Ch. 5 (5.3) |
 | Change data capture | hard | — | DDIA Ch. 11 (Change Data Capture); DDIA Ch. 11 (Keeping Systems in Sync); Acing SDI Ch. 5 (5.4); Acing SDI Ch. 5 (5.3) |
 | Event sourcing and CQRS | hard | — | Xu Vol. 2 Ch. 12 (Event sourcing); DDIA Ch. 11 (Event Sourcing); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 5 (5.2) |
-| Batch vs stream processing; Lambda and Kappa | medium | Search Autocomplete System | Xu Vol. 2 Ch. 6 (Data recalculation); DDIA Ch. 12 (Batch and Stream Processing); DDIA Ch. 10 (MapReduce Job Execution); Acing SDI Ch. 17 (17.9) |
-| Windows, event time and watermarks | hard | Metrics Monitoring and Alerting System | Xu Vol. 2 Ch. 6 (Time); Xu Vol. 2 Ch. 6 (Aggregation window); DDIA Ch. 11 (Reasoning About Time) |
+| Batch vs stream processing; Lambda and Kappa | medium | Search Autocomplete System, Ad Click Event Aggregation | Xu Vol. 2 Ch. 6 (Data recalculation); DDIA Ch. 12 (Batch and Stream Processing); DDIA Ch. 10 (MapReduce Job Execution); Acing SDI Ch. 17 (17.9) |
+| Windows, event time and watermarks | hard | Metrics Monitoring and Alerting System, Ad Click Event Aggregation | Xu Vol. 2 Ch. 6 (Time); Xu Vol. 2 Ch. 6 (Aggregation window); DDIA Ch. 11 (Reasoning About Time) |
 
 ### 11 · Reliability & Resilience
 
@@ -161,7 +161,7 @@ Keep failures small: redundancy, safe retries, idempotent processing, isolation 
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Faults, failures and redundancy | easy | Web Crawler, Unique ID Generator | DDIA Ch. 1 (Reliability); DDIA Ch. 1 (Hardware Faults); DDIA Ch. 1 (Human Errors); Acing SDI Ch. 3 (3.3) |
+| Faults, failures and redundancy | easy | Web Crawler, Unique ID Generator, Ad Click Event Aggregation | DDIA Ch. 1 (Reliability); DDIA Ch. 1 (Hardware Faults); DDIA Ch. 1 (Human Errors); Acing SDI Ch. 3 (3.3) |
 | Timeouts, retries and exponential backoff | medium | Notification System, Web Crawler, YouTube, Rate Limiter, Distributed Email Service | Xu Vol. 2 Ch. 11 (Retry); DDIA Ch. 7 (Single-Object and Multi-Object Operations); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.3) |
 | Idempotency and idempotency keys | medium | — | Xu Vol. 2 Ch. 11 (Idempotency); Xu Vol. 2 Ch. 11 (Exactly-once delivery); DDIA Ch. 12 (The End-to-End Argument for Databases); Acing SDI Ch. 6 (6.1) |
 | Idempotent consumers | medium | Chat System, Notification System, Photo-Sharing Service (Flickr), Distributed Message Queue | Xu Vol. 1 Ch. 10 (Will recipients receive a notification exactly once?); DDIA Ch. 11 (Fault Tolerance); DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 15 (15.5) |
@@ -207,7 +207,7 @@ See what production is doing, alert on what users feel, ship changes safely, and
 | SLIs, SLOs, SLAs and error budgets | medium | — | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 3 (3.2) |
 | Monitoring and alerting | medium | Metrics Monitoring and Alerting System | Xu Vol. 2 Ch. 5 (Alerting system); Xu Vol. 2 Ch. 5 (Pull vs push models); Acing SDI Ch. 2 (2.5) |
 | Deployment strategies | medium | Proximity Service | Xu Vol. 1 Ch. 1 (Data centers); DDIA Ch. 4 (Dataflow Through Databases); Acing SDI Ch. 1 (1.4); Acing SDI Ch. 3 (3.7) |
-| Reconciliation and data auditing | medium | — | Xu Vol. 2 Ch. 11 (Reconciliation); DDIA Ch. 12 (Trust, but Verify); Acing SDI Ch. 10 (10.1); Acing SDI Ch. 10 (10.11) |
+| Reconciliation and data auditing | medium | Ad Click Event Aggregation | Xu Vol. 2 Ch. 11 (Reconciliation); DDIA Ch. 12 (Trust, but Verify); Acing SDI Ch. 10 (10.1); Acing SDI Ch. 10 (10.11) |
 
 ### 15 · Design Patterns & Data Structures
 
@@ -269,7 +269,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
 | Design Leaderboard | medium | 10 | 4 questions | 0 | Alex Xu Vol.2: Leaderboard; Acing SDI Ch.17: Top Products Dashboard; DDIA Ch.10/11: Batch and Stream Processing |
-| Design Ad Click Aggregation | hard | 11 | 4 questions | 0 | Alex Xu Vol.2: Ad Click Event Aggregation; DDIA Ch.10: Batch Processing; DDIA Ch.11: Stream Processing |
+| Design Ad Click Event Aggregation | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 6; DDIA Ch. 11 (Reasoning About Time); DDIA Ch. 11 (Fault Tolerance); DDIA Ch. 10 (Reduce-Side Joins and Grouping) |
 
 ### Money & Booking
 
@@ -315,7 +315,7 @@ Where each book chapter is covered in the app.
 | 3. Google Maps | card: Polling, long polling, WebSocket and SSE · design: Google Maps |
 | 4. Distributed Message Queue | card: Message queues and asynchronous processing · card: Queues, pub/sub and logs · card: Partitioned logs (the Kafka model) · card: Consumer groups, offsets and rebalancing · card: Delivery semantics · design: Distributed Message Queue |
 | 5. Metrics Monitoring and Alerting System | card: Monitoring and alerting · design: Metrics Monitoring and Alerting System |
-| 6. Ad Click Event Aggregation | card: Delivery semantics · card: Batch vs stream processing; Lambda and Kappa · card: Windows, event time and watermarks |
+| 6. Ad Click Event Aggregation | card: Delivery semantics · card: Batch vs stream processing; Lambda and Kappa · card: Windows, event time and watermarks · design: Ad Click Event Aggregation |
 | 7. Hotel Reservation System | card: Pessimistic vs optimistic concurrency control |
 | 8. Distributed Email Service | design: Distributed Email Service |
 | 9. S3-like Object Storage | card: Storage engines: B-trees vs LSM-trees · card: Object, block and file storage · card: Pagination: offset vs cursor · card: Authentication vs authorization · design: S3-like Object Storage |
@@ -335,8 +335,8 @@ Where each book chapter is covered in the app.
 | 7. Transactions | card: ACID, precisely · card: Isolation levels · card: Lost updates, write skew and phantoms · card: Pessimistic vs optimistic concurrency control · card: Timeouts, retries and exponential backoff · design: Google Drive |
 | 8. The Trouble with Distributed Systems | card: Failover and split brain · card: Partial failures and timeouts · card: Unreliable clocks · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Gossip protocols and failure detection · card: Timeouts, retries and exponential backoff · design: Web Crawler · design: Unique ID Generator |
 | 9. Consistency and Consensus | card: Service discovery and the sidecar pattern · card: Consistency models · card: CAP and PACELC · card: Two-phase commit (2PC) · card: Lamport timestamps and vector clocks · card: Consensus and coordination services · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Unique ID generation · design: Unique ID Generator |
-| 10. Batch Processing | card: Batch vs stream processing; Lambda and Kappa |
-| 11. Stream Processing | card: Cache invalidation and consistency · card: Message queues and asynchronous processing · card: Queues, pub/sub and logs · card: Partitioned logs (the Kafka model) · card: Consumer groups, offsets and rebalancing · card: Delivery semantics · card: Transactional outbox · card: Change data capture · card: Event sourcing and CQRS · card: Windows, event time and watermarks · card: Idempotent consumers · card: Dead-letter queues · card: Bulkheads, backpressure and load shedding · card: Webhooks and callbacks · card: Encryption, secrets and privacy · card: Count-min sketch and HyperLogLog · design: Nearby Friends · design: Distributed Message Queue · design: Metrics Monitoring and Alerting System |
+| 10. Batch Processing | card: Batch vs stream processing; Lambda and Kappa · design: Ad Click Event Aggregation |
+| 11. Stream Processing | card: Cache invalidation and consistency · card: Message queues and asynchronous processing · card: Queues, pub/sub and logs · card: Partitioned logs (the Kafka model) · card: Consumer groups, offsets and rebalancing · card: Delivery semantics · card: Transactional outbox · card: Change data capture · card: Event sourcing and CQRS · card: Windows, event time and watermarks · card: Idempotent consumers · card: Dead-letter queues · card: Bulkheads, backpressure and load shedding · card: Webhooks and callbacks · card: Encryption, secrets and privacy · card: Count-min sketch and HyperLogLog · design: Nearby Friends · design: Distributed Message Queue · design: Metrics Monitoring and Alerting System · design: Ad Click Event Aggregation |
 | 12. The Future of Data Systems | card: Batch vs stream processing; Lambda and Kappa · card: Idempotency and idempotency keys · card: Encryption, secrets and privacy · card: Reconciliation and data auditing · card: Fan-out on write vs fan-out on read · card: Derived data and materialized views · card: Search indexes and inverted indexes |
 
 ### Acing the System Design Interview — Zhiyong Tan
