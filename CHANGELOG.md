@@ -25,13 +25,18 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Practice sets had no category or summary; both are now defined.
 - The title progress bar always highlighted the 4th dash; it now reflects real progress.
 - On phones the section navigation overflowed; all sections now fit.
+- On phones a wide diagram stretched the whole page sideways; it now scrolls inside its own box.
+- Practice answers that write a number against its unit ("300K", "10GB") now match keywords such
+  as "300 k" and "10 gb".
 
 ### Content
 
 - Rewrote all 15 modules to the v2 editorial standard (70 → 105 cards), each fact checked
   against the cited chapter of DDIA, Xu Vol. 1–2 or Acing the System Design Interview.
-- Rebuilt the URL shortener, rate limiter and web crawler designs; added a unique ID generator
-  design. Each has 14–16 steps and a six-question practice set.
+- Rebuilt the URL shortener, rate limiter, web crawler, notification system, news feed, chat,
+  search autocomplete, YouTube, Google Drive, photo sharing (now Acing's Flickr design) and
+  proximity service designs, and added four new ones: unique ID generator, nearby friends,
+  Google Maps and S3-like object storage. Each has 14–16 steps and a six-question practice set.
 - Corrected book errors instead of repeating them (see `docs/CHANGES.md`).
 - Module 08 merged `consistency` into `consistency-models`; the commit message of `2e597fb` wrongly
   lists `consistency-models` as retired.
@@ -41,7 +46,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 - `docs/CHANGES.md`: plain-language record of the changes and of the sources behind the content.
 - `docs/CURRICULUM.md`, generated from the content (`npm run docs`); CI fails if it is stale.
 - Content validator (`npm run validate`), unit tests (`npm test`), ESLint, Prettier and GitHub Actions CI.
-- Book catalog (`content/sources.js`) so every reference resolves to a real chapter and section.
+- Book catalog (`content/sources.js`) so every reference resolves to a real chapter and section;
+  it now lists every citable section of Acing's chapters.
 - Docs: architecture, contributing guide, changelog.
 
 ## [1.0.0] — 2026 (v1, `highLevelDesignPractice@c914157`)
