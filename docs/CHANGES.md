@@ -104,24 +104,24 @@ Every rewritten card now has:
 In v1, the correct quiz answer was option A or B in 67 of 70 quizzes, and at least 13 quizzes used
 off-topic distractors such as "Font size", so quizzes could be passed by guessing.
 
-| Module                               | v1 cards | v2 cards       | What changed                                                                                                                                                                          |
-| ------------------------------------ | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01 Interview Method                  | 2        | 5              | Added the four-step framework, a non-functional requirements checklist, and the deep dive and wrap-up                                                                                 |
-| 02 Estimation & Numbers              | 2        | 5              | Added powers of two, latency numbers and availability nines; worked through Xu's Twitter estimate                                                                                     |
-| 03 Scaling Foundations               | 2        | 7              | Added vertical vs horizontal scaling, stateless services, DNS/GeoDNS, monolith vs microservices, and service discovery                                                                |
-| 04 Caching & CDN                     | 7        | 8              | Added cache invalidation; all four write strategies now on one card; every card rewritten                                                                                             |
-| 05 Databases & Storage               | 7        | 10             | Added B-trees vs LSM-trees, Bloom filters, and encoding and schema evolution                                                                                                          |
-| 06 Replication                       | 3        | 6              | Added replication lag anomalies, failover and split brain, and read repair with Merkle trees                                                                                          |
-| 07 Partitioning                      | 4        | 5              | Merged two duplicate hot-key cards; added secondary indexes, and rebalancing and request routing                                                                                      |
-| 08 Transactions & Consistency        | 7        | 8              | Merged two overlapping consistency cards; added write skew and phantoms, and two-phase commit; CAP now includes PACELC; reservation locking became a general concurrency-control card |
-| 09 Distributed Systems Core          | 2        | 8              | Added partial failures and timeouts, unreliable clocks, logical clocks, consensus, gossip and failure detection, and unique IDs                                                       |
-| 10 Messaging & Streaming             | 10       | 10             | Three overlapping queue cards became two; added event sourcing and CQRS; batch vs stream now covers Lambda and Kappa                                                                  |
-| 11 Reliability & Resilience          | 9        | 10             | Added faults, failures and redundancy; backpressure widened into bulkheads and load shedding; multi-region rewritten as disaster recovery (RPO and RTO)                               |
-| 12 APIs & Real-Time                  | 2        | 6              | Added polling, WebSocket and SSE; REST API design; pagination; webhooks                                                                                                               |
-| 13 Security & Abuse Prevention       | 3        | 5              | Added OAuth 2.0 and OpenID Connect tokens, and encryption, secrets and privacy; rate limiting rebuilt around the five algorithms Xu compares                                          |
-| 14 Observability & Operations        | 4        | 5              | Merged two duplicate observability cards; added monitoring and alerting, and deployment strategies                                                                                    |
-| 15 Design Patterns & Data Structures | 6        | in progress    | Being rewritten to the same standard                                                                                                                                                  |
-| **Total**                            | **70**   | **104** so far |                                                                                                                                                                                       |
+| Module                               | v1 cards | v2 cards | What changed                                                                                                                                                                                                |
+| ------------------------------------ | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 Interview Method                  | 2        | 5        | Added the four-step framework, a non-functional requirements checklist, and the deep dive and wrap-up                                                                                                       |
+| 02 Estimation & Numbers              | 2        | 5        | Added powers of two, latency numbers and availability nines; worked through Xu's Twitter estimate                                                                                                           |
+| 03 Scaling Foundations               | 2        | 7        | Added vertical vs horizontal scaling, stateless services, DNS/GeoDNS, monolith vs microservices, and service discovery                                                                                      |
+| 04 Caching & CDN                     | 7        | 8        | Added cache invalidation; all four write strategies now on one card; every card rewritten                                                                                                                   |
+| 05 Databases & Storage               | 7        | 10       | Added B-trees vs LSM-trees, Bloom filters, and encoding and schema evolution                                                                                                                                |
+| 06 Replication                       | 3        | 6        | Added replication lag anomalies, failover and split brain, and read repair with Merkle trees                                                                                                                |
+| 07 Partitioning                      | 4        | 5        | Merged two duplicate hot-key cards; added secondary indexes, and rebalancing and request routing                                                                                                            |
+| 08 Transactions & Consistency        | 7        | 8        | Merged two overlapping consistency cards; added write skew and phantoms, and two-phase commit; CAP now includes PACELC; reservation locking became a general concurrency-control card                       |
+| 09 Distributed Systems Core          | 2        | 8        | Added partial failures and timeouts, unreliable clocks, logical clocks, consensus, gossip and failure detection, and unique IDs                                                                             |
+| 10 Messaging & Streaming             | 10       | 10       | Three overlapping queue cards became two; added event sourcing and CQRS; batch vs stream now covers Lambda and Kappa                                                                                        |
+| 11 Reliability & Resilience          | 9        | 10       | Added faults, failures and redundancy; backpressure widened into bulkheads and load shedding; multi-region rewritten as disaster recovery (RPO and RTO)                                                     |
+| 12 APIs & Real-Time                  | 2        | 6        | Added polling, WebSocket and SSE; REST API design; pagination; webhooks                                                                                                                                     |
+| 13 Security & Abuse Prevention       | 3        | 5        | Added OAuth 2.0 and OpenID Connect tokens, and encryption, secrets and privacy; rate limiting rebuilt around the five algorithms Xu compares                                                                |
+| 14 Observability & Operations        | 4        | 5        | Merged two duplicate observability cards; added monitoring and alerting, and deployment strategies                                                                                                          |
+| 15 Design Patterns & Data Structures | 6        | 7        | Added tries for typeahead and probabilistic sketches (count-min, HyperLogLog); the two media cards became one upload-and-processing pipeline card; fan-out, derived views, search and geo indexes rewritten |
+| **Total**                            | **70**   | **105**  |                                                                                                                                                                                                             |
 
 **Designs.** Every rebuilt design follows the same 14–16 step structure:
 
@@ -161,6 +161,7 @@ progress under its own key, so nothing that worked before breaks.
 | 12     | `api-versioning-compatibility`                         | `api-versioning`                               |
 | 13     | `authn-vs-authz`, `rate-limiter`                       | `authn-authz`, `rate-limiting`                 |
 | 14     | `logs-metrics-traces`                                  | merged into `observability`                    |
+| 15     | `media-upload-pipeline`, `thumbnail-transcoding`       | merged into `media-pipeline`                   |
 
 The commit message of the module 08 rewrite (`2e597fb`) lists `consistency-models` as retired. That
 is wrong: `consistency` was merged into `consistency-models`, which was kept.
@@ -177,7 +178,6 @@ is wrong: `consistency` was merged into `consistency-models`, which was kept.
 
 ## Still to do
 
-- Rewrite module 15 (patterns and data structures).
 - Rebuild the remaining 20 designs. Ticket booking will merge into hotel reservation, which covers
   the same inventory-hold problem.
 - Link every design to the concept cards it applies.

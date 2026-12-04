@@ -28,7 +28,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Content
 
-- Rewrote modules 01–14 to the v2 editorial standard (70 → 104 cards so far), each fact checked
+- Rewrote all 15 modules to the v2 editorial standard (70 → 105 cards), each fact checked
   against the cited chapter of DDIA, Xu Vol. 1–2 or Acing the System Design Interview.
 - Rebuilt the URL shortener, rate limiter and web crawler designs; added a unique ID generator
   design. Each has 14–16 steps and a six-question practice set.
