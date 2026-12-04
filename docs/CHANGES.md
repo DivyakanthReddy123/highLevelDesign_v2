@@ -150,7 +150,10 @@ off-topic distractors such as "Font size", so quizzes could be passed by guessin
 5. Two to five deep dives, each ending in a decision and its cost.
 6. Scaling, failure handling, observability and a wrap-up.
 
-Each has a six-question practice set whose model answers are checked against their own keywords.
+Each has a six-question practice set whose model answers are checked against their own keywords,
+and links the concept cards it applies: 101 of the 105 cards are applied in at least one design. The
+other four (cache write strategies, online schema migrations, circuit breakers, API versioning) are
+not used by any design and are deliberately left unlinked.
 
 | Design                          | Status                                                                            | Main sources                                             |
 | ------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -219,5 +222,4 @@ is wrong: `consistency` was merged into `consistency-models`, which was kept.
 ## Still to do
 
 - Rebuild the last 2 v1 designs: digital wallet and stock exchange.
-- Link every design to the concept cards it applies.
 - Run a final strict validation and a full check in the browser.

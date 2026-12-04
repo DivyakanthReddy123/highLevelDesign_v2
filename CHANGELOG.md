@@ -28,6 +28,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 - On phones a wide diagram stretched the whole page sideways; it now scrolls inside its own box.
 - Practice answers that write a number against its unit ("300K", "10GB") now match keywords such
   as "300 k" and "10 gb".
+- Practice answers using the past tense or -ing form of a word ending in "e" ("released",
+  "charging") now match keywords such as "release" and "charge".
 
 ### Content
 
