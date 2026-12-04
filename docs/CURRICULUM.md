@@ -31,7 +31,7 @@ Turn users into QPS, storage and bandwidth in two minutes, using the latency, si
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
+| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), Proximity Service, Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
 | Data sizes and powers of two | easy | — | Xu Vol. 1 Ch. 2 (Power of two); Xu Vol. 2 Ch. 1 (Back-of-the-envelope estimation) |
 | Latency numbers to know | medium | — | Xu Vol. 1 Ch. 2 (Latency numbers every programmer should know); DDIA Ch. 5 (Use Cases for Multi-Leader Replication) |
 | Availability nines and downtime budgets | medium | — | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.2) |
@@ -44,7 +44,7 @@ Grow from one server to many: stateless tiers behind load balancers, DNS routing
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Vertical vs horizontal scaling | easy | — | Xu Vol. 1 Ch. 1 (Vertical scaling vs horizontal scaling); Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 1 (Approaches for Coping with Load); Acing SDI Ch. 3 (3.1) |
-| Stateless services and session state | easy | Chat System, YouTube | Xu Vol. 1 Ch. 1 (Stateless web tier); Xu Vol. 1 Ch. 12 (Stateful Service); Acing SDI Ch. 3 (3.1) |
+| Stateless services and session state | easy | Chat System, YouTube, Proximity Service | Xu Vol. 1 Ch. 1 (Stateless web tier); Xu Vol. 1 Ch. 12 (Stateful Service); Acing SDI Ch. 3 (3.1) |
 | Load balancing | medium | Rate Limiter | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 3 (3.1); Acing SDI Ch. 7 (7.7) |
 | DNS, GeoDNS and anycast | medium | Web Crawler | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 9 (Cache DNS Resolver); Acing SDI Ch. 1 (1.4) |
 | Monolith vs microservices | medium | — | Acing SDI Appendix A: Monoliths vs. Microservices; Acing SDI Ch. 6 (6.5); Acing SDI Ch. 1 (1.4) |
@@ -58,7 +58,7 @@ Decide what to cache and where, keep caches correct under writes, and stop cache
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Caching and where to cache | easy | News Feed System, Search Autocomplete System, Photo-Sharing Service (Flickr) | Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.8); Acing SDI Ch. 4 (4.9); Acing SDI Ch. 4 (4.10) |
-| Cache-aside (lazy loading) | medium | URL Shortener, Notification System | Xu Vol. 1 Ch. 1 (Cache tier); Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.8) |
+| Cache-aside (lazy loading) | medium | URL Shortener, Notification System, Proximity Service | Xu Vol. 1 Ch. 1 (Cache tier); Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.8) |
 | Read-through, write-through, write-around and write-back | medium | — | Xu Vol. 1 Ch. 1 (Cache tier); DDIA Ch. 3 (Other Indexing Structures); Acing SDI Ch. 4 (4.8) |
 | TTL and eviction policies | easy | — | Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.11) |
 | Cache invalidation and consistency | hard | Google Drive | Xu Vol. 1 Ch. 1 (Considerations for using cache); DDIA Ch. 11 (Keeping Systems in Sync); DDIA Ch. 11 (Change Data Capture); Acing SDI Ch. 4 (4.11) |
@@ -89,8 +89,8 @@ Keep copies of data on several machines and reason precisely about lag, failover
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Replication topologies | medium | — | DDIA Ch. 5 (Synchronous Versus Asynchronous Replication); DDIA Ch. 5 (Implementation of Replication Logs); DDIA Ch. 5 (Setting Up New Followers); Acing SDI Ch. 4 (4.3) |
-| Replication lag anomalies | hard | — | DDIA Ch. 5 (Reading Your Own Writes); DDIA Ch. 5 (Monotonic Reads); DDIA Ch. 5 (Consistent Prefix Reads); DDIA Ch. 5 (Problems with Replication Lag) |
+| Replication topologies | medium | Proximity Service | DDIA Ch. 5 (Synchronous Versus Asynchronous Replication); DDIA Ch. 5 (Implementation of Replication Logs); DDIA Ch. 5 (Setting Up New Followers); Acing SDI Ch. 4 (4.3) |
+| Replication lag anomalies | hard | Proximity Service | DDIA Ch. 5 (Reading Your Own Writes); DDIA Ch. 5 (Monotonic Reads); DDIA Ch. 5 (Consistent Prefix Reads); DDIA Ch. 5 (Problems with Replication Lag) |
 | Failover and split brain | hard | YouTube | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); Acing SDI Ch. 4 (4.3) |
 | Quorum reads and writes | hard | — | Xu Vol. 1 Ch. 6 (Consistency); DDIA Ch. 5 (Writing to the Database When a Node Is Down); DDIA Ch. 5 (Limitations of Quorum Consistency); DDIA Ch. 5 (Sloppy Quorums and Hinted Handoff) |
 | Read repair, anti-entropy and Merkle trees | hard | — | Xu Vol. 1 Ch. 6 (Handling permanent failures); Xu Vol. 1 Ch. 6 (Handling temporary failures); DDIA Ch. 5 (Writing to the Database When a Node Is Down) |
@@ -102,7 +102,7 @@ Split data across machines by key without hot spots, keep secondary indexes usab
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Partitioning by key range vs hash | medium | URL Shortener, News Feed System, Search Autocomplete System, Web Crawler | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); Acing SDI Ch. 4 (4.4) |
+| Partitioning by key range vs hash | medium | URL Shortener, News Feed System, Search Autocomplete System, Web Crawler, Proximity Service | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); Acing SDI Ch. 4 (4.4) |
 | Consistent hashing and virtual nodes | medium | News Feed System, Web Crawler, Rate Limiter | Xu Vol. 1 Ch. 5 (Virtual nodes); Xu Vol. 1 Ch. 5 (The rehashing problem); DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Strategies for Rebalancing) |
 | Hot keys and skewed load | medium | URL Shortener, News Feed System, Search Autocomplete System, Rate Limiter | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
 | Secondary indexes on partitioned data | hard | — | DDIA Ch. 6 (Partitioning Secondary Indexes by Document); DDIA Ch. 6 (Partitioning Secondary Indexes by Term); DDIA Ch. 6 (Partitioning and Secondary Indexes) |
@@ -170,7 +170,7 @@ Keep failures small: redundancy, safe retries, idempotent processing, isolation 
 | Bulkheads, backpressure and load shedding | medium | Notification System | Xu Vol. 1 Ch. 4 (Exceeding the rate limit); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3) |
 | Graceful degradation and fallbacks | medium | Search Autocomplete System, Rate Limiter | Acing SDI Ch. 3 (3.3); Acing SDI Ch. 3 (3.2) |
 | Health checks: liveness vs readiness | medium | — | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.7) |
-| Multi-region deployment and disaster recovery | hard | Google Drive | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 6 (Handling data center outage); DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Synchronous Versus Asynchronous Replication) |
+| Multi-region deployment and disaster recovery | hard | Google Drive, Proximity Service | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 6 (Handling data center outage); DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Synchronous Versus Asynchronous Replication) |
 
 ### 12 · APIs & Real-Time
 
@@ -195,7 +195,7 @@ Separate identity from permission, issue and verify tokens safely, rate-limit ab
 | OAuth 2.0, OpenID Connect and tokens | hard | — | Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 13 (13.3) |
 | Rate limiting algorithms | medium | URL Shortener, Rate Limiter | Xu Vol. 1 Ch. 4 (Algorithms for rate limiting); Xu Vol. 1 Ch. 4 (Rate limiter headers); Acing SDI Ch. 8 (8.9); Acing SDI Ch. 3 (3.9) |
 | Signed URLs and direct-to-storage access | medium | YouTube, Photo-Sharing Service (Flickr) | Xu Vol. 1 Ch. 14 (Safety optimization: pre-signed upload URL); Acing SDI Ch. 13 (13.3); Acing SDI Ch. 13 (13.6) |
-| Encryption, secrets and privacy | medium | YouTube, Google Drive | DDIA Ch. 12 (Privacy and Tracking); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 3 (3.10); Acing SDI Ch. 3 (3.9) |
+| Encryption, secrets and privacy | medium | YouTube, Google Drive, Proximity Service | DDIA Ch. 12 (Privacy and Tracking); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 3 (3.10); Acing SDI Ch. 3 (3.9) |
 
 ### 14 · Observability & Operations
 
@@ -206,7 +206,7 @@ See what production is doing, alert on what users feel, ship changes safely, and
 | Logs, metrics and traces | medium | — | Xu Vol. 1 Ch. 1 (Logging, metrics, automation); DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 6 (6.2) |
 | SLIs, SLOs, SLAs and error budgets | medium | — | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 3 (3.2) |
 | Monitoring and alerting | medium | — | Xu Vol. 2 Ch. 5 (Alerting system); Xu Vol. 2 Ch. 5 (Pull vs push models); Acing SDI Ch. 2 (2.5) |
-| Deployment strategies | medium | — | Xu Vol. 1 Ch. 1 (Data centers); DDIA Ch. 4 (Dataflow Through Databases); Acing SDI Ch. 1 (1.4); Acing SDI Ch. 3 (3.7) |
+| Deployment strategies | medium | Proximity Service | Xu Vol. 1 Ch. 1 (Data centers); DDIA Ch. 4 (Dataflow Through Databases); Acing SDI Ch. 1 (1.4); Acing SDI Ch. 3 (3.7) |
 | Reconciliation and data auditing | medium | — | Xu Vol. 2 Ch. 11 (Reconciliation); DDIA Ch. 12 (Trust, but Verify); Acing SDI Ch. 10 (10.1); Acing SDI Ch. 10 (10.11) |
 
 ### 15 · Design Patterns & Data Structures
@@ -219,7 +219,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Derived data and materialized views | medium | News Feed System | DDIA Ch. 12 (Observing Derived State); DDIA Ch. 3 (Aggregation: Data Cubes and Materialized Views); DDIA Ch. 12 (Combining Specialized Tools by Deriving Data); DDIA Ch. 12 (Batch and Stream Processing) |
 | Search indexes and inverted indexes | medium | — | DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 12 (Combining Specialized Tools by Deriving Data); DDIA Ch. 6 (Partitioning Secondary Indexes by Document); Acing SDI Ch. 2 (2.6) |
 | Tries for typeahead | medium | Search Autocomplete System | Xu Vol. 1 Ch. 13 (Trie data structure); Xu Vol. 1 Ch. 13 (Data gathering service); Acing SDI Ch. 11 (11.6); Acing SDI Ch. 11 (11.9) |
-| Geohash, quadtrees and S2 | hard | — | Xu Vol. 2 Ch. 1 (Option 3: Geohash); Xu Vol. 2 Ch. 1 (Option 4: Quadtree); Xu Vol. 2 Ch. 1 (Option 5: Google S2); DDIA Ch. 3 (Other Indexing Structures) |
+| Geohash, quadtrees and S2 | hard | Proximity Service | Xu Vol. 2 Ch. 1 (Option 3: Geohash); Xu Vol. 2 Ch. 1 (Option 4: Quadtree); Xu Vol. 2 Ch. 1 (Option 5: Google S2); DDIA Ch. 3 (Other Indexing Structures) |
 | Count-min sketch and HyperLogLog | hard | Search Autocomplete System | DDIA Ch. 11 (Uses of Stream Processing); Acing SDI Ch. 17 (17.7); Acing SDI Ch. 17 (17.6); Acing SDI Ch. 3 (3.6) |
 | Media upload and processing pipeline | medium | YouTube, Photo-Sharing Service (Flickr) | Xu Vol. 1 Ch. 14 (Video transcoding architecture); Xu Vol. 1 Ch. 14 (Speed optimization: parallelize video uploading); Xu Vol. 1 Ch. 15 (Upload flow); Acing SDI Ch. 12 (12.6) |
 
@@ -248,7 +248,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
-| Design Maps / Nearby Search | hard | 12 | 4 questions | 0 | Alex Xu Vol.2: Proximity Service / Google Maps; DDIA Ch.2: Graph-like Data Models |
+| Design a Proximity Service | medium | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 1; DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 5 (Leaders and Followers) |
 
 ### Infrastructure
 
@@ -307,7 +307,7 @@ Where each book chapter is covered in the app.
 
 | Chapter | Covered by |
 | --- | --- |
-| 1. Proximity Service | card: Data sizes and powers of two · card: Geohash, quadtrees and S2 |
+| 1. Proximity Service | card: Data sizes and powers of two · card: Geohash, quadtrees and S2 · design: Proximity Service |
 | 3. Google Maps | card: Polling, long polling, WebSocket and SSE |
 | 4. Distributed Message Queue | card: Message queues and asynchronous processing · card: Queues, pub/sub and logs · card: Partitioned logs (the Kafka model) · card: Consumer groups, offsets and rebalancing · card: Delivery semantics |
 | 5. Metrics Monitoring and Alerting System | card: Monitoring and alerting |
@@ -323,9 +323,9 @@ Where each book chapter is covered in the app.
 | --- | --- |
 | 1. Reliable, Scalable, and Maintainable Applications | card: Non-functional requirements checklist · card: Read path vs write path · card: Back-of-the-envelope estimation · card: Availability nines and downtime budgets · card: Latency, throughput and percentiles · card: Vertical vs horizontal scaling · card: Faults, failures and redundancy · card: Circuit breakers · card: Logs, metrics and traces · card: SLIs, SLOs, SLAs and error budgets · card: Fan-out on write vs fan-out on read · design: News Feed System |
 | 2. Data Models and Query Languages | card: Relational vs NoSQL data models · card: Normalization vs denormalization · card: Online schema migrations |
-| 3. Storage and Retrieval | card: Read-through, write-through, write-around and write-back · card: Indexes · card: Storage engines: B-trees vs LSM-trees · card: Bloom filters · card: OLTP vs OLAP and column storage · card: Derived data and materialized views · card: Search indexes and inverted indexes · card: Geohash, quadtrees and S2 |
+| 3. Storage and Retrieval | card: Read-through, write-through, write-around and write-back · card: Indexes · card: Storage engines: B-trees vs LSM-trees · card: Bloom filters · card: OLTP vs OLAP and column storage · card: Derived data and materialized views · card: Search indexes and inverted indexes · card: Geohash, quadtrees and S2 · design: Proximity Service |
 | 4. Encoding and Evolution | card: Encoding formats and schema evolution · card: Online schema migrations · card: REST, RPC and GraphQL · card: API versioning and compatibility · card: Deployment strategies |
-| 5. Replication | card: Latency numbers to know · card: Replication topologies · card: Replication lag anomalies · card: Failover and split brain · card: Quorum reads and writes · card: Read repair, anti-entropy and Merkle trees · card: Write conflicts: LWW, version vectors and CRDTs · card: Lamport timestamps and vector clocks · card: Leader election and leases · card: Multi-region deployment and disaster recovery · design: YouTube · design: Google Drive |
+| 5. Replication | card: Latency numbers to know · card: Replication topologies · card: Replication lag anomalies · card: Failover and split brain · card: Quorum reads and writes · card: Read repair, anti-entropy and Merkle trees · card: Write conflicts: LWW, version vectors and CRDTs · card: Lamport timestamps and vector clocks · card: Leader election and leases · card: Multi-region deployment and disaster recovery · design: YouTube · design: Google Drive · design: Proximity Service |
 | 6. Partitioning | card: Cache stampede and hot keys · card: Data modeling around access patterns · card: Partitioning by key range vs hash · card: Consistent hashing and virtual nodes · card: Hot keys and skewed load · card: Secondary indexes on partitioned data · card: Rebalancing and request routing · card: Search indexes and inverted indexes · design: URL Shortener |
 | 7. Transactions | card: ACID, precisely · card: Isolation levels · card: Lost updates, write skew and phantoms · card: Pessimistic vs optimistic concurrency control · card: Timeouts, retries and exponential backoff · design: Google Drive |
 | 8. The Trouble with Distributed Systems | card: Failover and split brain · card: Partial failures and timeouts · card: Unreliable clocks · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Gossip protocols and failure detection · card: Timeouts, retries and exponential backoff · design: Web Crawler · design: Unique ID Generator |
