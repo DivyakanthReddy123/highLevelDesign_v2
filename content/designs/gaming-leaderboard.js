@@ -16,6 +16,7 @@ export const guided = {
     'secondary-indexes',
     'replication',
     'api-gateway',
+    'indexing',
   ],
   refs: [
     { src: 'xu2', ch: 10 },

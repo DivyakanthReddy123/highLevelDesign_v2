@@ -16,6 +16,7 @@ export const guided = {
     'realtime-delivery',
     'multi-region-dr',
     'encryption-privacy',
+    'vertical-horizontal-scaling',
   ],
   refs: [
     { src: 'xu1', ch: 15 },

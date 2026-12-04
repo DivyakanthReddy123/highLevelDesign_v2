@@ -16,6 +16,8 @@ export const guided = {
     'change-data-capture',
     'monolith-vs-microservices',
     'saga-pattern',
+    'isolation-levels',
+    'api-paradigms',
   ],
   refs: [
     { src: 'xu2', ch: 7 },

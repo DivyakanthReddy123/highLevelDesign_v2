@@ -16,6 +16,7 @@ export const guided = {
     'consensus',
     'delivery-semantics',
     'idempotent-consumers',
+    'latency-numbers',
   ],
   refs: [
     { src: 'xu2', ch: 4 },

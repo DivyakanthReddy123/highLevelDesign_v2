@@ -14,6 +14,7 @@ export const guided = {
     'leader-election',
     'fault-tolerance',
     'deep-dive-wrap-up',
+    'powers-of-two',
   ],
   refs: [
     { src: 'xu1', ch: 7 },

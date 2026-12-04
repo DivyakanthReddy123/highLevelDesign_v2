@@ -16,6 +16,7 @@ export const guided = {
     'replication',
     'saga-pattern',
     'cdn-invalidation',
+    'slo-sla-error-budget',
   ],
   refs: [
     { src: 'acing', ch: 13 },

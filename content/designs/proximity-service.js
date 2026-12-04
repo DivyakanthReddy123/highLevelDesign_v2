@@ -16,6 +16,8 @@ export const guided = {
     'multi-region-dr',
     'encryption-privacy',
     'deployment-strategies',
+    'indexing',
+    'cache-stampede',
   ],
   refs: [
     { src: 'xu2', ch: 1 },

@@ -16,6 +16,8 @@ export const guided = {
     'hot-partitions',
     'fault-tolerance',
     'reconciliation-auditing',
+    'encoding-schema-evolution',
+    'distributed-locking',
   ],
   refs: [
     { src: 'xu2', ch: 6 },

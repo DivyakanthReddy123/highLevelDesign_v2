@@ -19,9 +19,9 @@ Run a 45-minute design interview: scope with numbers, sketch end to end, go deep
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| The four-step interview framework | easy | — | Xu Vol. 1 Ch. 3 (A 4-step process for effective system design interview); Xu Vol. 1 Ch. 3 (Time allocation on each step); Acing SDI Ch. 2 |
+| The four-step interview framework | easy | URL Shortener | Xu Vol. 1 Ch. 3 (A 4-step process for effective system design interview); Xu Vol. 1 Ch. 3 (Time allocation on each step); Acing SDI Ch. 2 |
 | Clarify requirements and scope | easy | URL Shortener, Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 3 (Step 1 - Understand the problem and establish design scope); Acing SDI Ch. 2 (2.1) |
-| Non-functional requirements checklist | medium | — | DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 3; Acing SDI Ch. 3 (3.6) |
+| Non-functional requirements checklist | medium | URL Shortener | DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 3; Acing SDI Ch. 3 (3.6) |
 | Read path vs write path | easy | URL Shortener, News Feed System, Search Autocomplete System | Xu Vol. 1 Ch. 3 (Step 2 - Propose high-level design and get buy-in); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.3) |
 | Deep dive and wrap-up | medium | URL Shortener, Rate Limiter, Unique ID Generator | Xu Vol. 1 Ch. 3 (Step 3 - Design deep dive); Xu Vol. 1 Ch. 3 (Step 4 - Wrap up); Acing SDI Ch. 2 (2.7) |
 
@@ -32,8 +32,8 @@ Turn users into QPS, storage and bandwidth in two minutes, using the latency, si
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), S3-like Object Storage, Proximity Service, Nearby Friends, Google Maps, Rate Limiter, Unique ID Generator, Distributed Message Queue, Metrics Monitoring and Alerting System, Distributed Email Service, Real-Time Gaming Leaderboard, Ad Click Event Aggregation, Top-10 Products Dashboard, Hotel Reservation System | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
-| Data sizes and powers of two | easy | — | Xu Vol. 1 Ch. 2 (Power of two); Xu Vol. 2 Ch. 1 (Back-of-the-envelope estimation) |
-| Latency numbers to know | medium | — | Xu Vol. 1 Ch. 2 (Latency numbers every programmer should know); DDIA Ch. 5 (Use Cases for Multi-Leader Replication) |
+| Data sizes and powers of two | easy | Unique ID Generator | Xu Vol. 1 Ch. 2 (Power of two); Xu Vol. 2 Ch. 1 (Back-of-the-envelope estimation) |
+| Latency numbers to know | medium | Distributed Message Queue | Xu Vol. 1 Ch. 2 (Latency numbers every programmer should know); DDIA Ch. 5 (Use Cases for Multi-Leader Replication) |
 | Availability nines and downtime budgets | medium | S3-like Object Storage | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.2) |
 | Latency, throughput and percentiles | medium | Distributed Message Queue | DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 3 (3.4) |
 
@@ -43,7 +43,7 @@ Grow from one server to many: stateless tiers behind load balancers, DNS routing
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Vertical vs horizontal scaling | easy | — | Xu Vol. 1 Ch. 1 (Vertical scaling vs horizontal scaling); Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 1 (Approaches for Coping with Load); Acing SDI Ch. 3 (3.1) |
+| Vertical vs horizontal scaling | easy | Google Drive | Xu Vol. 1 Ch. 1 (Vertical scaling vs horizontal scaling); Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 1 (Approaches for Coping with Load); Acing SDI Ch. 3 (3.1) |
 | Stateless services and session state | easy | Chat System, YouTube, Proximity Service | Xu Vol. 1 Ch. 1 (Stateless web tier); Xu Vol. 1 Ch. 12 (Stateful Service); Acing SDI Ch. 3 (3.1) |
 | Load balancing | medium | Rate Limiter | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 3 (3.1); Acing SDI Ch. 7 (7.7) |
 | DNS, GeoDNS and anycast | medium | Web Crawler, Content Delivery Network (CDN) | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 9 (Cache DNS Resolver); Acing SDI Ch. 1 (1.4) |
@@ -62,7 +62,7 @@ Decide what to cache and where, keep caches correct under writes, and stop cache
 | Read-through, write-through, write-around and write-back | medium | — | Xu Vol. 1 Ch. 1 (Cache tier); DDIA Ch. 3 (Other Indexing Structures); Acing SDI Ch. 4 (4.8) |
 | TTL and eviction policies | easy | Nearby Friends | Xu Vol. 1 Ch. 1 (Considerations for using cache); Acing SDI Ch. 4 (4.11) |
 | Cache invalidation and consistency | hard | Google Drive | Xu Vol. 1 Ch. 1 (Considerations for using cache); DDIA Ch. 11 (Keeping Systems in Sync); DDIA Ch. 11 (Change Data Capture); Acing SDI Ch. 4 (4.11) |
-| Cache stampede and hot keys | medium | — | DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots); Acing SDI Ch. 4 (4.9); Acing SDI Ch. 4 (4.12) |
+| Cache stampede and hot keys | medium | Proximity Service | DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots); Acing SDI Ch. 4 (4.9); Acing SDI Ch. 4 (4.12) |
 | Content delivery networks | easy | News Feed System, YouTube, Photo-Sharing Service (Flickr), Content Delivery Network (CDN), Google Maps | Xu Vol. 1 Ch. 1 (Considerations of using a CDN); Xu Vol. 1 Ch. 14 (Cost-saving optimization); Xu Vol. 1 Ch. 1 (Content delivery network (CDN)); Acing SDI Ch. 13 (13.1) |
 | CDN invalidation and asset versioning | medium | Photo-Sharing Service (Flickr), Content Delivery Network (CDN) | Xu Vol. 1 Ch. 1 (Considerations of using a CDN); Acing SDI Ch. 4 (4.11); Acing SDI Ch. 13 (13.7); Acing SDI Ch. 13 (13.3) |
 
@@ -75,12 +75,12 @@ Pick data models and storage engines from access patterns, index for the hot que
 | Relational vs NoSQL data models | medium | Chat System, Metrics Monitoring and Alerting System, Real-Time Gaming Leaderboard | Xu Vol. 1 Ch. 1 (Which databases to use?); DDIA Ch. 2 (Relational Versus Document Databases Today); DDIA Ch. 2 (Many-to-One and Many-to-Many Relationships); DDIA Ch. 2 (Graph Queries in SQL) |
 | Data modeling around access patterns | medium | Chat System, Google Drive, Google Maps, Distributed Email Service, Real-Time Gaming Leaderboard, Hotel Reservation System | DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots); Acing SDI Ch. 2 (2.4) |
 | Normalization vs denormalization | medium | S3-like Object Storage, Distributed Email Service | Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 2 (Many-to-One and Many-to-Many Relationships); DDIA Ch. 2 (Are Document Databases Repeating History?); Acing SDI Ch. 4 (4.7) |
-| Indexes | medium | — | DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 3 (Data Structures That Power Your Database); DDIA Ch. 3 (B-Trees) |
+| Indexes | medium | Proximity Service, Real-Time Gaming Leaderboard | DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 3 (Data Structures That Power Your Database); DDIA Ch. 3 (B-Trees) |
 | Storage engines: B-trees vs LSM-trees | hard | S3-like Object Storage, Key-Value Store | Xu Vol. 2 Ch. 9 (Object lookup); DDIA Ch. 3 (Comparing B-Trees and LSM-Trees); DDIA Ch. 3 (SSTables and LSM-Trees); DDIA Ch. 3 (B-Trees) |
 | Bloom filters | medium | URL Shortener, Web Crawler, Key-Value Store | Xu Vol. 1 Ch. 6 (Read path); Xu Vol. 1 Ch. 9 (URL Seen?); Xu Vol. 1 Ch. 8 (Hash + collision resolution); DDIA Ch. 3 (SSTables and LSM-Trees) |
 | OLTP vs OLAP and column storage | medium | Top-10 Products Dashboard | DDIA Ch. 3 (Transaction Processing or Analytics?); DDIA Ch. 3 (Column-Oriented Storage); DDIA Ch. 3 (Stars and Snowflakes: Schemas for Analytics); DDIA Ch. 3 (Aggregation: Data Cubes and Materialized Views) |
 | Object, block and file storage | medium | Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), S3-like Object Storage, Content Delivery Network (CDN), Google Maps, Distributed Email Service | Xu Vol. 2 Ch. 9 (Storage System 101); Xu Vol. 2 Ch. 9 (Durability); Xu Vol. 2 Ch. 9 (Object versioning); Acing SDI Ch. 4 (4.2) |
-| Encoding formats and schema evolution | medium | — | DDIA Ch. 4 (Thrift and Protocol Buffers); DDIA Ch. 4 (Avro); DDIA Ch. 4 (JSON, XML, and Binary Variants); DDIA Ch. 4 (Modes of Dataflow) |
+| Encoding formats and schema evolution | medium | Ad Click Event Aggregation | DDIA Ch. 4 (Thrift and Protocol Buffers); DDIA Ch. 4 (Avro); DDIA Ch. 4 (JSON, XML, and Binary Variants); DDIA Ch. 4 (Modes of Dataflow) |
 | Online schema migrations | hard | — | DDIA Ch. 4 (Dataflow Through Databases); DDIA Ch. 2 (Relational Versus Document Databases Today); Acing SDI Ch. 7 (7.7) |
 
 ### 06 · Replication
@@ -115,7 +115,7 @@ Prevent race conditions with the right isolation, choose consistency models per 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | ACID, precisely | medium | Google Drive, Hotel Reservation System, Payment System | DDIA Ch. 7 (The Meaning of ACID); DDIA Ch. 7 (Single-Object and Multi-Object Operations) |
-| Isolation levels | hard | — | DDIA Ch. 7 (Snapshot Isolation and Repeatable Read); DDIA Ch. 7 (Read Committed); DDIA Ch. 7 (Serializability); DDIA Ch. 7 (Serializable Snapshot Isolation (SSI)) |
+| Isolation levels | hard | Hotel Reservation System | DDIA Ch. 7 (Snapshot Isolation and Repeatable Read); DDIA Ch. 7 (Read Committed); DDIA Ch. 7 (Serializability); DDIA Ch. 7 (Serializable Snapshot Isolation (SSI)) |
 | Lost updates, write skew and phantoms | hard | Hotel Reservation System | DDIA Ch. 7 (Write Skew and Phantoms); DDIA Ch. 7 (Preventing Lost Updates) |
 | Pessimistic vs optimistic concurrency control | medium | Hotel Reservation System | Xu Vol. 2 Ch. 7 (Concurrency issues); DDIA Ch. 7 (Serializable Snapshot Isolation (SSI)); Acing SDI Ch. 15 (15.8) |
 | Consistency models | hard | Google Drive, Key-Value Store | DDIA Ch. 9 (Linearizability); DDIA Ch. 9 (Relying on Linearizability); DDIA Ch. 9 (Ordering and Causality); DDIA Ch. 9 (Consistency Guarantees) |
@@ -134,7 +134,7 @@ Reason about partial failure, unreliable clocks, ordering and consensus, the pro
 | Lamport timestamps and vector clocks | hard | Key-Value Store | Xu Vol. 1 Ch. 6 (Inconsistency resolution: versioning); DDIA Ch. 9 (Sequence Number Ordering); DDIA Ch. 5 (Detecting Concurrent Writes); DDIA Ch. 9 (Ordering and Causality) |
 | Consensus and coordination services | hard | S3-like Object Storage, Unique ID Generator, Distributed Message Queue | Xu Vol. 2 Ch. 12 (Consensus); DDIA Ch. 9 (Fault-Tolerant Consensus); DDIA Ch. 9 (Membership and Coordination Services); DDIA Ch. 9 (Distributed Transactions and Consensus) |
 | Leader election and leases | hard | Unique ID Generator, Distributed Message Queue | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 9 (Fault-Tolerant Consensus); Acing SDI Ch. 3 (3.5) |
-| Distributed locks and fencing tokens | hard | — | DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 8 (Process Pauses); DDIA Ch. 9 (Total Order Broadcast); DDIA Ch. 8 (Byzantine Faults) |
+| Distributed locks and fencing tokens | hard | Ad Click Event Aggregation | DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 8 (Process Pauses); DDIA Ch. 9 (Total Order Broadcast); DDIA Ch. 8 (Byzantine Faults) |
 | Gossip protocols and failure detection | medium | Key-Value Store | Xu Vol. 1 Ch. 6 (Failure detection); Xu Vol. 1 Ch. 6 (Handling temporary failures); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.5) |
 | Unique ID generation | medium | URL Shortener, Chat System, Unique ID Generator | Xu Vol. 1 Ch. 7 (Twitter snowflake approach); Xu Vol. 1 Ch. 7 (Step 3 - Design deep dive); DDIA Ch. 9 (Sequence Number Ordering) |
 
@@ -169,7 +169,7 @@ Keep failures small: redundancy, safe retries, idempotent processing, isolation 
 | Circuit breakers | medium | — | DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.3); Acing SDI Ch. 6 (6.1) |
 | Bulkheads, backpressure and load shedding | medium | Notification System | Xu Vol. 1 Ch. 4 (Exceeding the rate limit); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3) |
 | Graceful degradation and fallbacks | medium | Search Autocomplete System, Rate Limiter | Acing SDI Ch. 3 (3.3); Acing SDI Ch. 3 (3.2) |
-| Health checks: liveness vs readiness | medium | — | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.7) |
+| Health checks: liveness vs readiness | medium | Metrics Monitoring and Alerting System | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.7) |
 | Multi-region deployment and disaster recovery | hard | Google Drive, Proximity Service, Distributed Email Service | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 6 (Handling data center outage); DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Synchronous Versus Asynchronous Replication) |
 
 ### 12 · APIs & Real-Time
@@ -178,9 +178,9 @@ Choose an API style, design resources and pagination that scale, and push update
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| REST, RPC and GraphQL | medium | — | DDIA Ch. 4 (Dataflow Through Services: REST and RPC); DDIA Ch. 4 (Thrift and Protocol Buffers); Acing SDI Ch. 6 (6.7) |
+| REST, RPC and GraphQL | medium | Hotel Reservation System | DDIA Ch. 4 (Dataflow Through Services: REST and RPC); DDIA Ch. 4 (Thrift and Protocol Buffers); Acing SDI Ch. 6 (6.7) |
 | Polling, long polling, WebSocket and SSE | medium | Chat System, Google Drive, Nearby Friends, Google Maps, Distributed Email Service | Xu Vol. 1 Ch. 12 (Long polling); Xu Vol. 1 Ch. 12 (WebSocket); Xu Vol. 1 Ch. 15 (Notification service); Xu Vol. 2 Ch. 3 (Delivery protocols) |
-| Designing REST APIs | easy | — | Xu Vol. 2 Ch. 11 (APIs for payment service); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.2); Acing SDI Ch. 3 (3.2) |
+| Designing REST APIs | easy | URL Shortener | Xu Vol. 2 Ch. 11 (APIs for payment service); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.2); Acing SDI Ch. 3 (3.2) |
 | Pagination: offset vs cursor | medium | Photo-Sharing Service (Flickr), S3-like Object Storage | Xu Vol. 1 Ch. 12 (Message synchronization across multiple devices); Xu Vol. 2 Ch. 9 (Listing objects in a bucket); Acing SDI Ch. 12 (12.7) |
 | API versioning and compatibility | medium | — | DDIA Ch. 4 (Dataflow Through Services: REST and RPC); Acing SDI Ch. 6 (6.7); Acing SDI Ch. 6 (6.6) |
 | Webhooks and callbacks | medium | Payment System | Xu Vol. 2 Ch. 11 (PSP integration); Xu Vol. 2 Ch. 11 (Reconciliation); Xu Vol. 2 Ch. 11 (Handling payment processing delays); DDIA Ch. 11 (Messaging Systems) |
@@ -192,7 +192,7 @@ Separate identity from permission, issue and verify tokens safely, rate-limit ab
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Authentication vs authorization | easy | Content Delivery Network (CDN) | Xu Vol. 2 Ch. 9 (High-level design); Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 3 (3.10); Acing SDI Ch. 6 (6.1) |
-| OAuth 2.0, OpenID Connect and tokens | hard | — | Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 13 (13.3) |
+| OAuth 2.0, OpenID Connect and tokens | hard | Photo-Sharing Service (Flickr) | Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 13 (13.3) |
 | Rate limiting algorithms | medium | URL Shortener, Notification System, Rate Limiter | Xu Vol. 1 Ch. 4 (Algorithms for rate limiting); Xu Vol. 1 Ch. 4 (Rate limiter headers); Acing SDI Ch. 8 (8.9); Acing SDI Ch. 3 (3.9) |
 | Signed URLs and direct-to-storage access | medium | YouTube, Photo-Sharing Service (Flickr), Content Delivery Network (CDN) | Xu Vol. 1 Ch. 14 (Safety optimization: pre-signed upload URL); Acing SDI Ch. 13 (13.3); Acing SDI Ch. 13 (13.6) |
 | Encryption, secrets and privacy | medium | YouTube, Google Drive, Content Delivery Network (CDN), Proximity Service, Payment System | DDIA Ch. 12 (Privacy and Tracking); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 3 (3.10); Acing SDI Ch. 3 (3.9) |
@@ -204,7 +204,7 @@ See what production is doing, alert on what users feel, ship changes safely, and
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Logs, metrics and traces | medium | Metrics Monitoring and Alerting System | Xu Vol. 1 Ch. 1 (Logging, metrics, automation); DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 6 (6.2) |
-| SLIs, SLOs, SLAs and error budgets | medium | — | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 3 (3.2) |
+| SLIs, SLOs, SLAs and error budgets | medium | S3-like Object Storage, Content Delivery Network (CDN) | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 3 (3.2) |
 | Monitoring and alerting | medium | Metrics Monitoring and Alerting System | Xu Vol. 2 Ch. 5 (Alerting system); Xu Vol. 2 Ch. 5 (Pull vs push models); Acing SDI Ch. 2 (2.5) |
 | Deployment strategies | medium | Proximity Service | Xu Vol. 1 Ch. 1 (Data centers); DDIA Ch. 4 (Dataflow Through Databases); Acing SDI Ch. 1 (1.4); Acing SDI Ch. 3 (3.7) |
 | Reconciliation and data auditing | medium | Ad Click Event Aggregation, Top-10 Products Dashboard, Payment System, Order Checkout Workflow | Xu Vol. 2 Ch. 11 (Reconciliation); DDIA Ch. 12 (Trust, but Verify); Acing SDI Ch. 10 (10.1); Acing SDI Ch. 10 (10.11) |
@@ -229,7 +229,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
-| Design a URL Shortener | medium | 15 | 6 questions | 10 | Xu Vol. 1 Ch. 8; Xu Vol. 1 Ch. 7; DDIA Ch. 6 (Partitioning by Hash of Key) |
+| Design a URL Shortener | medium | 15 | 6 questions | 13 | Xu Vol. 1 Ch. 8; Xu Vol. 1 Ch. 7; DDIA Ch. 6 (Partitioning by Hash of Key) |
 | Design a News Feed System | hard | 15 | 6 questions | 10 | Xu Vol. 1 Ch. 11; DDIA Ch. 1 (Describing Load); Acing SDI Ch. 16 (16.3); Acing SDI Ch. 16 (16.4) |
 | Design a Chat System | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 12; Xu Vol. 1 Ch. 7; Acing SDI Ch. 14 (14.5); Acing SDI Ch. 14 (14.7) |
 | Design a Notification System | medium | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 10; Acing SDI Ch. 9 (9.3); Acing SDI Ch. 9 (9.9); Acing SDI Ch. 9 (9.5) |
@@ -241,16 +241,16 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
 | Design YouTube | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 14; DDIA Ch. 5 (Handling Node Outages); Acing SDI Ch. 13 (13.1); Acing SDI Ch. 13 (13.3) |
-| Design Google Drive | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 15; DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Handling Write Conflicts); DDIA Ch. 7 (The Meaning of ACID) |
-| Design a Photo-Sharing Service (Flickr) | medium | 16 | 6 questions | 10 | Acing SDI Ch. 12; Acing SDI Ch. 12 (12.6); Acing SDI Ch. 13 (13.3); Acing SDI Ch. 5 (5.6) |
-| Design S3-like Object Storage | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 9; DDIA Ch. 5 (Synchronous Versus Asynchronous Replication); DDIA Ch. 3 (Comparing B-Trees and LSM-Trees); Acing SDI Ch. 4 (4.1) |
-| Design a Content Delivery Network (CDN) | hard | 16 | 6 questions | 10 | Acing SDI Ch. 13; Acing SDI Ch. 13 (13.3); Acing SDI Ch. 13 (13.6); Acing SDI Ch. 4 (4.11) |
+| Design Google Drive | hard | 16 | 6 questions | 11 | Xu Vol. 1 Ch. 15; DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Handling Write Conflicts); DDIA Ch. 7 (The Meaning of ACID) |
+| Design a Photo-Sharing Service (Flickr) | medium | 16 | 6 questions | 11 | Acing SDI Ch. 12; Acing SDI Ch. 12 (12.6); Acing SDI Ch. 13 (13.3); Acing SDI Ch. 5 (5.6) |
+| Design S3-like Object Storage | hard | 16 | 6 questions | 11 | Xu Vol. 2 Ch. 9; DDIA Ch. 5 (Synchronous Versus Asynchronous Replication); DDIA Ch. 3 (Comparing B-Trees and LSM-Trees); Acing SDI Ch. 4 (4.1) |
+| Design a Content Delivery Network (CDN) | hard | 16 | 6 questions | 11 | Acing SDI Ch. 13; Acing SDI Ch. 13 (13.3); Acing SDI Ch. 13 (13.6); Acing SDI Ch. 4 (4.11) |
 
 ### Location
 
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
-| Design a Proximity Service | medium | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 1; DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 5 (Leaders and Followers) |
+| Design a Proximity Service | medium | 16 | 6 questions | 12 | Xu Vol. 2 Ch. 1; DDIA Ch. 3 (Other Indexing Structures); DDIA Ch. 5 (Leaders and Followers) |
 | Design Nearby Friends | hard | 15 | 6 questions | 10 | Xu Vol. 1 Ch. 5; Xu Vol. 2 Ch. 2; DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 6 (6.7) |
 | Design Google Maps | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 3; DDIA Ch. 2 (Graph-Like Data Models); DDIA Ch. 6 (Partitioning by Hash of Key); Acing SDI Ch. 13 (13.1) |
 
@@ -259,25 +259,25 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
 | Design a Rate Limiter | medium | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 4; Acing SDI Ch. 8 (8.1); Acing SDI Ch. 8 (8.9) |
-| Design a Unique ID Generator | medium | 14 | 6 questions | 8 | Xu Vol. 1 Ch. 7; DDIA Ch. 8 (Unreliable Clocks); DDIA Ch. 9 (Sequence Number Ordering) |
+| Design a Unique ID Generator | medium | 14 | 6 questions | 9 | Xu Vol. 1 Ch. 7; DDIA Ch. 8 (Unreliable Clocks); DDIA Ch. 9 (Sequence Number Ordering) |
 | Design a Key-Value Store | hard | 16 | 6 questions | 10 | Xu Vol. 1 Ch. 6; DDIA Ch. 5 (Leaderless Replication); DDIA Ch. 6 (Partitioning of Key-Value Data); DDIA Ch. 3 (SSTables and LSM-Trees) |
-| Design a Distributed Message Queue | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 4; DDIA Ch. 11 (Partitioned Logs); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Fault Tolerance) |
-| Design a Metrics Monitoring and Alerting System | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 5; DDIA Ch. 11 (Reasoning About Time); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 9 (9.1) |
+| Design a Distributed Message Queue | hard | 16 | 6 questions | 11 | Xu Vol. 2 Ch. 4; DDIA Ch. 11 (Partitioned Logs); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Fault Tolerance) |
+| Design a Metrics Monitoring and Alerting System | hard | 16 | 6 questions | 11 | Xu Vol. 2 Ch. 5; DDIA Ch. 11 (Reasoning About Time); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 9 (9.1) |
 | Design a Distributed Email Service | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 8; DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 6 (Partitioning Secondary Indexes by Document); DDIA Ch. 3 (SSTables and LSM-Trees) |
 
 ### Data & Analytics
 
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
-| Design a Real-Time Gaming Leaderboard | medium | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 10; DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
-| Design Ad Click Event Aggregation | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 6; DDIA Ch. 11 (Reasoning About Time); DDIA Ch. 11 (Fault Tolerance); DDIA Ch. 10 (Reduce-Side Joins and Grouping) |
+| Design a Real-Time Gaming Leaderboard | medium | 16 | 6 questions | 11 | Xu Vol. 2 Ch. 10; DDIA Ch. 6 (Partitioning by Key Range); DDIA Ch. 6 (Partitioning by Hash of Key); DDIA Ch. 6 (Skewed Workloads and Relieving Hot Spots) |
+| Design Ad Click Event Aggregation | hard | 16 | 6 questions | 12 | Xu Vol. 2 Ch. 6; DDIA Ch. 11 (Reasoning About Time); DDIA Ch. 11 (Fault Tolerance); DDIA Ch. 10 (Reduce-Side Joins and Grouping) |
 | Design a Top-10 Products Dashboard | hard | 16 | 6 questions | 10 | DDIA Ch. 12 (Batch and Stream Processing); Acing SDI Ch. 17; Acing SDI Ch. 17 (17.7); Acing SDI Ch. 4 (4.5) |
 
 ### Money & Booking
 
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
-| Design a Hotel Reservation System | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 7; DDIA Ch. 7 (Write Skew and Phantoms); Acing SDI Ch. 15 (15.2); Acing SDI Ch. 15 (15.8) |
+| Design a Hotel Reservation System | hard | 16 | 6 questions | 12 | Xu Vol. 2 Ch. 7; DDIA Ch. 7 (Write Skew and Phantoms); Acing SDI Ch. 15 (15.2); Acing SDI Ch. 15 (15.8) |
 | Design a Payment System | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 11; DDIA Ch. 12 (The End-to-End Argument for Databases); DDIA Ch. 12 (Timeliness and Integrity); Acing SDI Ch. 3 (3.3) |
 | Design Digital Wallet | hard | 11 | 4 questions | 0 | Alex Xu Vol.2: Digital Wallet; DDIA Ch.7: Transactions; Acing SDI Ch.5: Distributed transactions |
 | Design Stock Exchange / Order Matching | hard | 10 | 4 questions | 0 | Alex Xu Vol.2: Stock Exchange; DDIA Ch.9: Consistency and Consensus |

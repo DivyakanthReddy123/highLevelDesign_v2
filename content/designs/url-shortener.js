@@ -16,6 +16,9 @@ export const guided = {
     'sharding',
     'rate-limiting',
     'deep-dive-wrap-up',
+    'interview-framework',
+    'non-functional-requirements',
+    'rest-api-design',
   ],
   refs: [
     { src: 'xu1', ch: 8 },

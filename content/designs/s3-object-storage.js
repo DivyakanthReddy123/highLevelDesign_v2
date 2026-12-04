@@ -16,6 +16,7 @@ export const guided = {
     'sharding',
     'normalization-denormalization',
     'pagination',
+    'slo-sla-error-budget',
   ],
   refs: [
     { src: 'xu2', ch: 9 },

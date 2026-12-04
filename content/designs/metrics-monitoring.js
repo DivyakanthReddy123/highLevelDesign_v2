@@ -16,6 +16,7 @@ export const guided = {
     'sql-vs-nosql',
     'caching-layers',
     'delivery-semantics',
+    'health-checks',
   ],
   refs: [
     { src: 'xu2', ch: 5 },

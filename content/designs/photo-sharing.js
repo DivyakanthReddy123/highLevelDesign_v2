@@ -16,6 +16,7 @@ export const guided = {
     'idempotent-consumers',
     'caching-layers',
     'pagination',
+    'oauth-oidc-tokens',
   ],
   refs: [
     { src: 'acing', ch: 12 },
