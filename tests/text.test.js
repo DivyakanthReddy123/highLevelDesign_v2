@@ -11,6 +11,14 @@ test('normalizeText unifies hyphens, slashes, case and keeps decimals', () => {
   assert.equal(normalizeText('Read-Heavy pub/sub'), 'read heavy pub sub');
   assert.equal(normalizeText('99.9% uptime.'), '99.9 uptime');
   assert.equal(normalizeText("don't"), 'dont');
+  assert.equal(normalizeText('300K reads, 10GB, 4.6K/s'), '300 k reads 10 gb 4.6 k s');
+  assert.equal(normalizeText('p99 on S3'), 'p99 on s3', 'a letter before digits is left alone');
+});
+
+test('numbers written against their unit match spaced keywords', () => {
+  assert.ok(matchesKeyword('about 300K timeline reads per second', ['300 k', '300,000']));
+  assert.ok(matchesKeyword('roughly 80GB of memory', '80 gb'));
+  assert.ok(matchesKeyword('use 2PC here', '2pc'));
 });
 
 test('stem handles plurals and -ing forms', () => {

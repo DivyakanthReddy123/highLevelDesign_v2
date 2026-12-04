@@ -13,7 +13,8 @@ export function escapeHtml(value) {
 /**
  * Normalize free text for keyword matching:
  * lowercase, drop apostrophes, treat hyphens/slashes as spaces,
- * keep decimal points inside numbers ("99.9"), collapse whitespace.
+ * keep decimal points inside numbers ("99.9"), split a number from a unit
+ * written against it ("300K" → "300 k", "10GB" → "10 gb"), collapse whitespace.
  */
 export function normalizeText(value) {
   return String(value ?? '')
@@ -21,6 +22,7 @@ export function normalizeText(value) {
     .replace(/[’']/g, '')
     .replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
     .replace(/[^a-z0-9+#.\s]/g, ' ')
+    .replace(/(\d)([a-z])/g, '$1 $2')
     .replace(/\s+/g, ' ')
     .trim();
 }
