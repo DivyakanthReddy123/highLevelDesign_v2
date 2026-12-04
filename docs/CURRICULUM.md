@@ -31,11 +31,11 @@ Turn users into QPS, storage and bandwidth in two minutes, using the latency, si
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), S3-like Object Storage, Proximity Service, Nearby Friends, Google Maps, Rate Limiter, Unique ID Generator, Distributed Message Queue, Metrics Monitoring and Alerting System, Distributed Email Service, Real-Time Gaming Leaderboard, Ad Click Event Aggregation, Top-10 Products Dashboard, Hotel Reservation System, Digital Wallet | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
+| Back-of-the-envelope estimation | medium | URL Shortener, News Feed System, Chat System, Notification System, Search Autocomplete System, Web Crawler, YouTube, Google Drive, Photo-Sharing Service (Flickr), S3-like Object Storage, Proximity Service, Nearby Friends, Google Maps, Rate Limiter, Unique ID Generator, Distributed Message Queue, Metrics Monitoring and Alerting System, Distributed Email Service, Real-Time Gaming Leaderboard, Ad Click Event Aggregation, Top-10 Products Dashboard, Hotel Reservation System, Digital Wallet, Stock Exchange | Xu Vol. 1 Ch. 2 (Example: Estimate Twitter QPS and storage requirements); Xu Vol. 1 Ch. 2 (Tips); DDIA Ch. 1 (Describing Load); Acing SDI Ch. 2 (2.1) |
 | Data sizes and powers of two | easy | Unique ID Generator | Xu Vol. 1 Ch. 2 (Power of two); Xu Vol. 2 Ch. 1 (Back-of-the-envelope estimation) |
-| Latency numbers to know | medium | Distributed Message Queue | Xu Vol. 1 Ch. 2 (Latency numbers every programmer should know); DDIA Ch. 5 (Use Cases for Multi-Leader Replication) |
-| Availability nines and downtime budgets | medium | S3-like Object Storage | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.2) |
-| Latency, throughput and percentiles | medium | Distributed Message Queue | DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 3 (3.4) |
+| Latency numbers to know | medium | Distributed Message Queue, Stock Exchange | Xu Vol. 1 Ch. 2 (Latency numbers every programmer should know); DDIA Ch. 5 (Use Cases for Multi-Leader Replication) |
+| Availability nines and downtime budgets | medium | S3-like Object Storage, Stock Exchange | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.2) |
+| Latency, throughput and percentiles | medium | Distributed Message Queue, Stock Exchange | DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 3 (3.4) |
 
 ### 03 · Scaling Foundations
 
@@ -43,7 +43,7 @@ Grow from one server to many: stateless tiers behind load balancers, DNS routing
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| Vertical vs horizontal scaling | easy | Google Drive | Xu Vol. 1 Ch. 1 (Vertical scaling vs horizontal scaling); Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 1 (Approaches for Coping with Load); Acing SDI Ch. 3 (3.1) |
+| Vertical vs horizontal scaling | easy | Google Drive, Stock Exchange | Xu Vol. 1 Ch. 1 (Vertical scaling vs horizontal scaling); Xu Vol. 1 Ch. 1 (Database scaling); DDIA Ch. 1 (Approaches for Coping with Load); Acing SDI Ch. 3 (3.1) |
 | Stateless services and session state | easy | Chat System, YouTube, Proximity Service | Xu Vol. 1 Ch. 1 (Stateless web tier); Xu Vol. 1 Ch. 12 (Stateful Service); Acing SDI Ch. 3 (3.1) |
 | Load balancing | medium | Rate Limiter | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 3 (3.1); Acing SDI Ch. 7 (7.7) |
 | DNS, GeoDNS and anycast | medium | Web Crawler, Content Delivery Network (CDN) | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 9 (Cache DNS Resolver); Acing SDI Ch. 1 (1.4) |
@@ -91,7 +91,7 @@ Keep copies of data on several machines and reason precisely about lag, failover
 | --- | --- | --- | --- |
 | Replication topologies | medium | S3-like Object Storage, Content Delivery Network (CDN), Proximity Service, Distributed Message Queue, Real-Time Gaming Leaderboard | DDIA Ch. 5 (Synchronous Versus Asynchronous Replication); DDIA Ch. 5 (Implementation of Replication Logs); DDIA Ch. 5 (Setting Up New Followers); Acing SDI Ch. 4 (4.3) |
 | Replication lag anomalies | hard | Proximity Service, Payment System | DDIA Ch. 5 (Reading Your Own Writes); DDIA Ch. 5 (Monotonic Reads); DDIA Ch. 5 (Consistent Prefix Reads); DDIA Ch. 5 (Problems with Replication Lag) |
-| Failover and split brain | hard | YouTube | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); Acing SDI Ch. 4 (4.3) |
+| Failover and split brain | hard | YouTube, Stock Exchange | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); Acing SDI Ch. 4 (4.3) |
 | Quorum reads and writes | hard | Key-Value Store | Xu Vol. 1 Ch. 6 (Consistency); DDIA Ch. 5 (Writing to the Database When a Node Is Down); DDIA Ch. 5 (Limitations of Quorum Consistency); DDIA Ch. 5 (Sloppy Quorums and Hinted Handoff) |
 | Read repair, anti-entropy and Merkle trees | hard | Key-Value Store | Xu Vol. 1 Ch. 6 (Handling permanent failures); Xu Vol. 1 Ch. 6 (Handling temporary failures); DDIA Ch. 5 (Writing to the Database When a Node Is Down) |
 | Write conflicts: LWW, version vectors and CRDTs | hard | Google Drive, Key-Value Store | Xu Vol. 1 Ch. 6 (Inconsistency resolution: versioning); DDIA Ch. 5 (Handling Write Conflicts); DDIA Ch. 5 (Detecting Concurrent Writes) |
@@ -132,8 +132,8 @@ Reason about partial failure, unreliable clocks, ordering and consensus, the pro
 | Partial failures and timeouts | hard | Web Crawler, Order Checkout Workflow | DDIA Ch. 8 (Timeouts and Unbounded Delays); DDIA Ch. 8 (Unreliable Networks); DDIA Ch. 8 (Faults and Partial Failures); DDIA Ch. 8 (Detecting Faults) |
 | Unreliable clocks | hard | Unique ID Generator | DDIA Ch. 8 (Relying on Synchronized Clocks); DDIA Ch. 8 (Clock Synchronization and Accuracy); DDIA Ch. 8 (Monotonic Versus Time-of-Day Clocks); DDIA Ch. 8 (Process Pauses) |
 | Lamport timestamps and vector clocks | hard | Key-Value Store | Xu Vol. 1 Ch. 6 (Inconsistency resolution: versioning); DDIA Ch. 9 (Sequence Number Ordering); DDIA Ch. 5 (Detecting Concurrent Writes); DDIA Ch. 9 (Ordering and Causality) |
-| Consensus and coordination services | hard | S3-like Object Storage, Unique ID Generator, Distributed Message Queue, Digital Wallet | Xu Vol. 2 Ch. 12 (Consensus); DDIA Ch. 9 (Fault-Tolerant Consensus); DDIA Ch. 9 (Membership and Coordination Services); DDIA Ch. 9 (Distributed Transactions and Consensus) |
-| Leader election and leases | hard | Unique ID Generator, Distributed Message Queue | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 9 (Fault-Tolerant Consensus); Acing SDI Ch. 3 (3.5) |
+| Consensus and coordination services | hard | S3-like Object Storage, Unique ID Generator, Distributed Message Queue, Digital Wallet, Stock Exchange | Xu Vol. 2 Ch. 12 (Consensus); DDIA Ch. 9 (Fault-Tolerant Consensus); DDIA Ch. 9 (Membership and Coordination Services); DDIA Ch. 9 (Distributed Transactions and Consensus) |
+| Leader election and leases | hard | Unique ID Generator, Distributed Message Queue, Stock Exchange | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 9 (Fault-Tolerant Consensus); Acing SDI Ch. 3 (3.5) |
 | Distributed locks and fencing tokens | hard | Ad Click Event Aggregation | DDIA Ch. 8 (The Truth Is Defined by the Majority); DDIA Ch. 8 (Process Pauses); DDIA Ch. 9 (Total Order Broadcast); DDIA Ch. 8 (Byzantine Faults) |
 | Gossip protocols and failure detection | medium | Key-Value Store | Xu Vol. 1 Ch. 6 (Failure detection); Xu Vol. 1 Ch. 6 (Handling temporary failures); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.5) |
 | Unique ID generation | medium | URL Shortener, Chat System, Unique ID Generator | Xu Vol. 1 Ch. 7 (Twitter snowflake approach); Xu Vol. 1 Ch. 7 (Step 3 - Design deep dive); DDIA Ch. 9 (Sequence Number Ordering) |
@@ -151,7 +151,7 @@ Decouple services with queues and logs, deliver events reliably, and process str
 | Delivery semantics | hard | Notification System, Nearby Friends, Distributed Message Queue, Metrics Monitoring and Alerting System, Ad Click Event Aggregation, Payment System, Order Checkout Workflow | Xu Vol. 2 Ch. 4 (Data delivery semantics); Xu Vol. 2 Ch. 6 (Delivery guarantees); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Fault Tolerance) |
 | Transactional outbox | hard | Notification System, Order Checkout Workflow | DDIA Ch. 11 (Keeping Systems in Sync); DDIA Ch. 11 (Change Data Capture); Acing SDI Ch. 5 (5.3) |
 | Change data capture | hard | Hotel Reservation System, Order Checkout Workflow | DDIA Ch. 11 (Change Data Capture); DDIA Ch. 11 (Keeping Systems in Sync); Acing SDI Ch. 5 (5.4); Acing SDI Ch. 5 (5.3) |
-| Event sourcing and CQRS | hard | Digital Wallet, Order Checkout Workflow | Xu Vol. 2 Ch. 12 (Event sourcing); DDIA Ch. 11 (Event Sourcing); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 5 (5.2) |
+| Event sourcing and CQRS | hard | Digital Wallet, Stock Exchange, Order Checkout Workflow | Xu Vol. 2 Ch. 12 (Event sourcing); DDIA Ch. 11 (Event Sourcing); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 5 (5.2) |
 | Batch vs stream processing; Lambda and Kappa | medium | Search Autocomplete System, Ad Click Event Aggregation, Top-10 Products Dashboard | Xu Vol. 2 Ch. 6 (Data recalculation); DDIA Ch. 12 (Batch and Stream Processing); DDIA Ch. 10 (MapReduce Job Execution); Acing SDI Ch. 17 (17.9) |
 | Windows, event time and watermarks | hard | Metrics Monitoring and Alerting System, Ad Click Event Aggregation, Top-10 Products Dashboard | Xu Vol. 2 Ch. 6 (Time); Xu Vol. 2 Ch. 6 (Aggregation window); DDIA Ch. 11 (Reasoning About Time) |
 
@@ -170,7 +170,7 @@ Keep failures small: redundancy, safe retries, idempotent processing, isolation 
 | Bulkheads, backpressure and load shedding | medium | Notification System | Xu Vol. 1 Ch. 4 (Exceeding the rate limit); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3) |
 | Graceful degradation and fallbacks | medium | Search Autocomplete System, Rate Limiter | Acing SDI Ch. 3 (3.3); Acing SDI Ch. 3 (3.2) |
 | Health checks: liveness vs readiness | medium | Metrics Monitoring and Alerting System | Xu Vol. 1 Ch. 1 (Load balancer); Xu Vol. 1 Ch. 15 (Failure Handling); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.7) |
-| Multi-region deployment and disaster recovery | hard | Google Drive, Proximity Service, Distributed Email Service | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 6 (Handling data center outage); DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Synchronous Versus Asynchronous Replication) |
+| Multi-region deployment and disaster recovery | hard | Google Drive, Proximity Service, Distributed Email Service, Stock Exchange | Xu Vol. 1 Ch. 1 (Data centers); Xu Vol. 1 Ch. 6 (Handling data center outage); DDIA Ch. 5 (Use Cases for Multi-Leader Replication); DDIA Ch. 5 (Synchronous Versus Asynchronous Replication) |
 
 ### 12 · APIs & Real-Time
 
@@ -280,7 +280,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Design a Hotel Reservation System | hard | 16 | 6 questions | 12 | Xu Vol. 2 Ch. 7; DDIA Ch. 7 (Write Skew and Phantoms); Acing SDI Ch. 15 (15.2); Acing SDI Ch. 15 (15.8) |
 | Design a Payment System | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 11; DDIA Ch. 12 (The End-to-End Argument for Databases); DDIA Ch. 12 (Timeliness and Integrity); Acing SDI Ch. 3 (3.3) |
 | Design a Digital Wallet | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 12; DDIA Ch. 9 (Atomic Commit and Two-Phase Commit (2PC)); DDIA Ch. 11 (Event Sourcing); DDIA Ch. 12 (Enforcing Constraints) |
-| Design Stock Exchange / Order Matching | hard | 10 | 4 questions | 0 | Alex Xu Vol.2: Stock Exchange; DDIA Ch.9: Consistency and Consensus |
+| Design a Stock Exchange | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 13; DDIA Ch. 9 (Total Order Broadcast); DDIA Ch. 7 (Actual Serial Execution); DDIA Ch. 8 (Process Pauses) |
 | Design an Order Checkout Workflow | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 11; DDIA Ch. 9 (Distributed Transactions in Practice); DDIA Ch. 12 (The End-to-End Argument for Databases); Acing SDI Ch. 5 (5.6) |
 
 ## Reading companion
@@ -323,6 +323,7 @@ Where each book chapter is covered in the app.
 | 10. Real-time Gaming Leaderboard | design: Real-Time Gaming Leaderboard |
 | 11. Payment System | card: Timeouts, retries and exponential backoff · card: Idempotency and idempotency keys · card: Dead-letter queues · card: Designing REST APIs · card: Webhooks and callbacks · card: Reconciliation and data auditing · design: Payment System · design: Order Checkout Workflow |
 | 12. Digital Wallet | card: Two-phase commit (2PC) · card: Sagas: choreography and orchestration · card: Consensus and coordination services · card: Event sourcing and CQRS · design: Digital Wallet |
+| 13. Stock Exchange | design: Stock Exchange |
 
 ### Designing Data-Intensive Applications — Martin Kleppmann
 
@@ -334,9 +335,9 @@ Where each book chapter is covered in the app.
 | 4. Encoding and Evolution | card: Encoding formats and schema evolution · card: Online schema migrations · card: REST, RPC and GraphQL · card: API versioning and compatibility · card: Deployment strategies |
 | 5. Replication | card: Latency numbers to know · card: Replication topologies · card: Replication lag anomalies · card: Failover and split brain · card: Quorum reads and writes · card: Read repair, anti-entropy and Merkle trees · card: Write conflicts: LWW, version vectors and CRDTs · card: Lamport timestamps and vector clocks · card: Leader election and leases · card: Multi-region deployment and disaster recovery · design: YouTube · design: Google Drive · design: S3-like Object Storage · design: Proximity Service · design: Key-Value Store · design: Distributed Email Service |
 | 6. Partitioning | card: Cache stampede and hot keys · card: Data modeling around access patterns · card: Partitioning by key range vs hash · card: Consistent hashing and virtual nodes · card: Hot keys and skewed load · card: Secondary indexes on partitioned data · card: Rebalancing and request routing · card: Search indexes and inverted indexes · design: URL Shortener · design: Google Maps · design: Key-Value Store · design: Distributed Email Service · design: Real-Time Gaming Leaderboard |
-| 7. Transactions | card: ACID, precisely · card: Isolation levels · card: Lost updates, write skew and phantoms · card: Pessimistic vs optimistic concurrency control · card: Timeouts, retries and exponential backoff · design: Google Drive · design: Hotel Reservation System |
-| 8. The Trouble with Distributed Systems | card: Failover and split brain · card: Partial failures and timeouts · card: Unreliable clocks · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Gossip protocols and failure detection · card: Timeouts, retries and exponential backoff · design: Web Crawler · design: Unique ID Generator |
-| 9. Consistency and Consensus | card: Service discovery and the sidecar pattern · card: Consistency models · card: CAP and PACELC · card: Two-phase commit (2PC) · card: Lamport timestamps and vector clocks · card: Consensus and coordination services · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Unique ID generation · design: Unique ID Generator · design: Digital Wallet · design: Order Checkout Workflow |
+| 7. Transactions | card: ACID, precisely · card: Isolation levels · card: Lost updates, write skew and phantoms · card: Pessimistic vs optimistic concurrency control · card: Timeouts, retries and exponential backoff · design: Google Drive · design: Hotel Reservation System · design: Stock Exchange |
+| 8. The Trouble with Distributed Systems | card: Failover and split brain · card: Partial failures and timeouts · card: Unreliable clocks · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Gossip protocols and failure detection · card: Timeouts, retries and exponential backoff · design: Web Crawler · design: Unique ID Generator · design: Stock Exchange |
+| 9. Consistency and Consensus | card: Service discovery and the sidecar pattern · card: Consistency models · card: CAP and PACELC · card: Two-phase commit (2PC) · card: Lamport timestamps and vector clocks · card: Consensus and coordination services · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Unique ID generation · design: Unique ID Generator · design: Digital Wallet · design: Stock Exchange · design: Order Checkout Workflow |
 | 10. Batch Processing | card: Batch vs stream processing; Lambda and Kappa · design: Ad Click Event Aggregation |
 | 11. Stream Processing | card: Cache invalidation and consistency · card: Message queues and asynchronous processing · card: Queues, pub/sub and logs · card: Partitioned logs (the Kafka model) · card: Consumer groups, offsets and rebalancing · card: Delivery semantics · card: Transactional outbox · card: Change data capture · card: Event sourcing and CQRS · card: Windows, event time and watermarks · card: Idempotent consumers · card: Dead-letter queues · card: Bulkheads, backpressure and load shedding · card: Webhooks and callbacks · card: Encryption, secrets and privacy · card: Count-min sketch and HyperLogLog · design: Nearby Friends · design: Distributed Message Queue · design: Metrics Monitoring and Alerting System · design: Ad Click Event Aggregation · design: Digital Wallet |
 | 12. The Future of Data Systems | card: Batch vs stream processing; Lambda and Kappa · card: Idempotency and idempotency keys · card: Encryption, secrets and privacy · card: Reconciliation and data auditing · card: Fan-out on write vs fan-out on read · card: Derived data and materialized views · card: Search indexes and inverted indexes · design: Top-10 Products Dashboard · design: Payment System · design: Digital Wallet · design: Order Checkout Workflow |
