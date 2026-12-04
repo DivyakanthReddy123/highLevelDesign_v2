@@ -143,24 +143,24 @@ off-topic distractors such as "Font size", so quizzes could be passed by guessin
 
 Each has a six-question practice set whose model answers are checked against their own keywords.
 
-| Design                 | Status                                                                              | Main sources                                             |
-| ---------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| URL Shortener          | Rebuilt: 15 steps, 6 practice questions                                             | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6             |
-| Rate Limiter           | Rebuilt: 16 steps, 6 practice questions                                             | Acing SDI ch. 8, Xu Vol. 1 ch. 4                         |
-| Unique ID Generator    | New in v2: 14 steps, 6 practice questions                                           | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9                  |
-| Web Crawler            | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8             |
-| Notification System    | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 10, Acing SDI ch. 9                        |
-| News Feed              | Rebuilt: 15 steps, 6 practice questions                                             | Xu Vol. 1 ch. 11, DDIA ch. 1, Acing SDI ch. 16           |
-| Chat System            | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 12, Xu Vol. 1 ch. 7, Acing SDI ch. 14      |
-| Search Autocomplete    | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 13, Acing SDI ch. 11                       |
-| YouTube                | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 14, Acing SDI ch. 13                       |
-| Google Drive           | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 1 ch. 15, DDIA ch. 5, DDIA ch. 7                 |
-| Photo Sharing (Flickr) | Rebuilt: 16 steps, new 6-question practice set                                      | Acing SDI ch. 12, 13, 5                                  |
-| Proximity Service      | Rebuilt: 16 steps, 6 practice questions                                             | Xu Vol. 2 ch. 1, DDIA ch. 3, DDIA ch. 5                  |
-| Nearby Friends         | New in v2: 15 steps, 6 practice questions                                           | Xu Vol. 2 ch. 2, Xu Vol. 1 ch. 5, DDIA ch. 11            |
-| Google Maps            | New in v2: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 3, DDIA ch. 2, DDIA ch. 6                  |
-| S3-like Object Storage | New in v2: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 9, Acing SDI ch. 4, DDIA ch. 3, DDIA ch. 5 |
-| The other 12 designs   | v1 content or new, being written in the order of [GAP_ANALYSIS.md](GAP_ANALYSIS.md) | —                                                        |
+| Design                  | Status                                                                                                         | Main sources                                             |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| URL Shortener           | Rebuilt: 15 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6             |
+| Rate Limiter            | Rebuilt: 16 steps, 6 practice questions                                                                        | Acing SDI ch. 8, Xu Vol. 1 ch. 4                         |
+| Unique ID Generator     | New in v2: 14 steps, 6 practice questions                                                                      | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9                  |
+| Web Crawler             | Rebuilt: 16 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8             |
+| Notification System     | Rebuilt: 16 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 10, Acing SDI ch. 9                        |
+| News Feed               | Rebuilt: 15 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 11, DDIA ch. 1, Acing SDI ch. 16           |
+| Chat System             | Rebuilt: 16 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 12, Xu Vol. 1 ch. 7, Acing SDI ch. 14      |
+| Search Autocomplete     | Rebuilt: 16 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 13, Acing SDI ch. 11                       |
+| YouTube                 | Rebuilt: 16 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 14, Acing SDI ch. 13                       |
+| Google Drive            | Rebuilt: 16 steps, 6 practice questions                                                                        | Xu Vol. 1 ch. 15, DDIA ch. 5, DDIA ch. 7                 |
+| Photo Sharing (Flickr)  | Rebuilt: 16 steps, new 6-question practice set                                                                 | Acing SDI ch. 12, 13, 5                                  |
+| Proximity Service       | Rebuilt: 16 steps, 6 practice questions                                                                        | Xu Vol. 2 ch. 1, DDIA ch. 3, DDIA ch. 5                  |
+| Nearby Friends          | New in v2: 15 steps, 6 practice questions                                                                      | Xu Vol. 2 ch. 2, Xu Vol. 1 ch. 5, DDIA ch. 11            |
+| Google Maps             | New in v2: 16 steps, 6 practice questions                                                                      | Xu Vol. 2 ch. 3, DDIA ch. 2, DDIA ch. 6                  |
+| S3-like Object Storage  | New in v2: 16 steps, 6 practice questions                                                                      | Xu Vol. 2 ch. 9, Acing SDI ch. 4, DDIA ch. 3, DDIA ch. 5 |
+| The other 12 v1 designs | Being rebuilt in the order of [GAP_ANALYSIS.md](GAP_ANALYSIS.md); ticket booking merges into hotel reservation | —                                                        |
 
 **Renamed and merged card ids.** These v1 ids no longer exist. v1 had no deep links and v2 stores
 progress under its own key, so nothing that worked before breaks.
@@ -198,7 +198,7 @@ is wrong: `consistency` was merged into `consistency-models`, which was kept.
 
 ## Still to do
 
-- Rebuild the remaining 10 designs and add the last two new ones (CDN, top-10 dashboard). Ticket booking will merge into hotel reservation, which covers
-  the same inventory-hold problem.
+- Rebuild the remaining 11 v1 designs and add the last two new ones (CDN, top-10 dashboard).
+  Ticket booking merges into hotel reservation, which covers the same inventory-hold problem.
 - Link every design to the concept cards it applies.
 - Run a final strict validation and a full check in the browser.
