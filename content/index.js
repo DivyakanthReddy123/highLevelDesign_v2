@@ -45,7 +45,6 @@ import * as gamingLeaderboard from './designs/gaming-leaderboard.js';
 import * as adClickAggregation from './designs/ad-click-aggregation.js';
 import * as topKDashboard from './designs/top-k-dashboard.js';
 import * as hotelReservation from './designs/hotel-reservation.js';
-import * as ticketBooking from './designs/ticket-booking.js';
 import * as paymentSystem from './designs/payment-system.js';
 import * as digitalWallet from './designs/digital-wallet.js';
 import * as stockExchange from './designs/stock-exchange.js';
@@ -103,7 +102,6 @@ export const designs = [
   adClickAggregation,
   topKDashboard,
   hotelReservation,
-  ticketBooking,
   paymentSystem,
   digitalWallet,
   stockExchange,
