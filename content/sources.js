@@ -404,6 +404,7 @@ export const SOURCES = {
           7.15: 'Search',
           7.16: 'Removing old posts',
           7.17: 'Monitoring and alerting',
+          7.18: 'Summary of our architecture discussion so far',
           7.19: 'Other possible discussion topics',
         },
       },
@@ -448,6 +449,7 @@ export const SOURCES = {
         title: 'Design a Database Batch Auditing Service',
         sections: {
           10.1: 'Why is auditing necessary?',
+          10.2: 'Defining a validation with a conditional statement on a SQL query’s result',
           10.3: 'A simple SQL batch auditing service',
           10.4: 'Requirements',
           10.5: 'High-level architecture',
