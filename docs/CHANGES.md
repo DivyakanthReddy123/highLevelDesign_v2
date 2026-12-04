@@ -134,13 +134,16 @@ off-topic distractors such as "Font size", so quizzes could be passed by guessin
 
 Each has a six-question practice set whose model answers are checked against their own keywords.
 
-| Design               | Status                                                                       | Main sources                                 |
-| -------------------- | ---------------------------------------------------------------------------- | -------------------------------------------- |
-| URL Shortener        | Rebuilt: 15 steps, 6 practice questions                                      | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6 |
-| Rate Limiter         | Rebuilt: 16 steps, 6 practice questions                                      | Acing SDI ch. 8, Xu Vol. 1 ch. 4             |
-| Unique ID Generator  | New in v2: 14 steps, 6 practice questions                                    | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9      |
-| Web Crawler          | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8 |
-| The other 20 designs | v1 content, being rebuilt in the order of [GAP_ANALYSIS.md](GAP_ANALYSIS.md) | —                                            |
+| Design               | Status                                                                       | Main sources                                        |
+| -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------- |
+| URL Shortener        | Rebuilt: 15 steps, 6 practice questions                                      | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6        |
+| Rate Limiter         | Rebuilt: 16 steps, 6 practice questions                                      | Acing SDI ch. 8, Xu Vol. 1 ch. 4                    |
+| Unique ID Generator  | New in v2: 14 steps, 6 practice questions                                    | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9             |
+| Web Crawler          | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8        |
+| Notification System  | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 10, Acing SDI ch. 9                   |
+| News Feed            | Rebuilt: 15 steps, 6 practice questions                                      | Xu Vol. 1 ch. 11, DDIA ch. 1, Acing SDI ch. 16      |
+| Chat System          | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 12, Xu Vol. 1 ch. 7, Acing SDI ch. 14 |
+| The other 17 designs | v1 content, being rebuilt in the order of [GAP_ANALYSIS.md](GAP_ANALYSIS.md) | —                                                   |
 
 **Renamed and merged card ids.** These v1 ids no longer exist. v1 had no deep links and v2 stores
 progress under its own key, so nothing that worked before breaks.
@@ -178,7 +181,8 @@ is wrong: `consistency` was merged into `consistency-models`, which was kept.
 
 ## Still to do
 
-- Rebuild the remaining 20 designs. Ticket booking will merge into hotel reservation, which covers
+- Rebuild the remaining 17 designs and add the five new ones (nearby friends, Google Maps, S3-like
+  object storage, CDN, top-10 dashboard). Ticket booking will merge into hotel reservation, which covers
   the same inventory-hold problem.
 - Link every design to the concept cards it applies.
 - Run a final strict validation and a full check in the browser.
