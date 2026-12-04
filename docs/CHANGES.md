@@ -1,0 +1,184 @@
+# Changes and sources
+
+A plain-language record of what v2 changes compared with v1, and of where every piece of content
+comes from.
+
+- **v1** is [`highLevelDesignPractice@c914157`](https://github.com/DivyakanthReddy123/highLevelDesignPractice/tree/c914157).
+  It was never modified. v2's first commit is an exact copy of it, so every change below is also
+  visible as a git diff.
+- The detailed, always-current list of which chapter backs each card and design is
+  [CURRICULUM.md](CURRICULUM.md), generated from the content with `npm run docs`.
+
+## Source of truth
+
+All learning content is distilled from the four books supplied as PDFs. No other course, website
+or video was used as a source. Where a point needed knowledge the books do not contain, the card
+labels it in its own text, for example "(general practice, not in the books)" or "(Prometheus and
+OpenTelemetry conventions, not from the books)". There are 17 such labelled points, so outside
+knowledge is never passed off as the books'.
+
+| Short name | Book                                                     | Author(s)          | Edition used                                           | How the PDF was read                                                                                                                                 |
+| ---------- | -------------------------------------------------------- | ------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DDIA       | _Designing Data-Intensive Applications_                  | Martin Kleppmann   | O'Reilly Media, 2017                                   | Text layer extracted with `pdftotext`                                                                                                                |
+| Xu Vol. 1  | _System Design Interview – An Insider's Guide_           | Alex Xu            | Independently published, 2020                          | Text layer extracted with `pdftotext`. Pages whose tables are images (for example the latency numbers) were rendered and read from the page image    |
+| Xu Vol. 2  | _System Design Interview – An Insider's Guide, Volume 2_ | Alex Xu & Sahn Lam | Independently published, 2022 (ISBN 978-1-7360491-1-2) | Scanned PDF with no text layer. All 419 pages were run through OCR (RapidOCR), and figures and garbled passages were checked against the page images |
+| Acing SDI  | _Acing the System Design Interview_                      | Zhiyong Tan        | Manning Publications, 2024                             | Text layer extracted with `pdftotext`                                                                                                                |
+
+### How the books were used
+
+1. **Every card and every design cites its chapters.** References are stored as data
+   (`{ src, ch, sec }`) and shown in the app's _Read more_ panel. The validator rejects a reference
+   to a chapter that does not exist in the book's table of contents. For DDIA and Acing it also
+   rejects unknown section names or numbers, so a citation cannot point at a made-up place.
+2. **Facts, numbers and examples come from the cited chapter; the wording is our own.** No passages
+   were copied. The books are cited, not reproduced.
+3. **Every rewritten file was checked against the book text before it was committed.** Each figure,
+   definition, and claim about what a real system does was compared with the extracted book text.
+4. **Dated facts are marked as dated.** DDIA was written in 2017, so a product detail that has since
+   changed is worded as true "when DDIA was written". One example is Cassandra's default of 256
+   partitions per node. Where the change matters, it is noted: Kafka depended on ZooKeeper until
+   Kafka 4.0 replaced it with KRaft.
+
+### Book errors found and corrected
+
+The books are excellent but not error-free. Each of these was confirmed against the book text and
+is either corrected in v2 or deliberately not repeated.
+
+| Where                                  | What the book says                                                                         | What v2 does                                                                                                                                                            |
+| -------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Xu Vol. 1 ch. 8, URL shortener         | 365 TB of storage for 10 years of URLs                                                     | The 10 years were counted twice. 365 billion rows × ~150 bytes ≈ 55 TB before replication; the URL shortener design shows the arithmetic and says why                   |
+| Xu Vol. 1 ch. 4, rate limiter          | Sliding-window example printed as "3 + 5 \* 0.7% = 6.5"                                    | 3 + 5 × 0.7 = 6.5 requests (a fraction, not a percentage), rounded down to 6                                                                                            |
+| Xu Vol. 1 ch. 2, estimation            | "tweet_id 64 bytes"                                                                        | A 64-bit ID is 8 bytes; the estimation module warns against mixing the two up                                                                                           |
+| Acing 2.5, monitoring                  | A Pushgateway "pushes alerts to Alertmanager"                                              | Not repeated. A Pushgateway holds metrics that short-lived jobs push, for Prometheus to scrape; Prometheus itself sends alerts to Alertmanager                          |
+| Acing 6.7, WebSocket                   | HTTP "creates a new connection for every request"                                          | Not repeated. HTTP/1.1 keep-alive and HTTP/2 reuse connections                                                                                                          |
+| Acing 3.5, gossip and leader selection | DynamoDB uses "a gossip protocol called vector clocks"; Kafka uses random leader selection | Not repeated. Vector clocks (version vectors) track causality and are not a gossip protocol; Kafka's controller assigns partition leaders                               |
+| Acing app. B, OAuth                    | Single-page apps use the implicit flow                                                     | Shown as Acing's mapping, followed by current guidance (authorization code with PKCE, from the OAuth 2.0 Security Best Current Practice), labelled as outside the books |
+
+## What changed
+
+### 1. Repository and app
+
+- **History you can follow.** The exact v1 baseline comes first, then one commit per part, each
+  pushed as it landed.
+- **One big file split up.** v1 kept all content in a single 231 KB `data.js`. v2 has one file per
+  learning module (`content/fundamentals/`) and one per design (`content/designs/`, walkthrough and
+  practice set together).
+- **Standard app structure.** ES modules in `src/` split into core logic, helpers and one file per
+  screen. There is no build step and no runtime dependency, so it runs on GitHub Pages or any static
+  host. See [ARCHITECTURE.md](ARCHITECTURE.md).
+- **Every screen has a link.** Cards, design steps and practice questions are deep-linkable, so
+  refresh, back/forward and shared links work. v1 always went back to the home page.
+- **Real spaced repetition.** Each rating button shows when the card will come back, and a review
+  queue collects due cards. v1 used fixed delays regardless of how well you knew a card.
+- **v1 bugs fixed:**
+  - New learners saw a fake 4-day streak and 7 "reviewed" cards.
+  - One card was stored twice under the same id, so their progress collided.
+  - 20 diagrams rendered as one broken line because of a literal `\n`.
+  - 32 interview phrases showed doubled quotation marks.
+  - "Types and variations" was hidden on 22 cards.
+  - The progress bar always lit the 4th dash.
+  - Part of the navigation was cut off on phones.
+  - The offline cache never refreshed and could delete other apps' caches.
+
+### 2. Quality checks
+
+- **Content validator** (`npm run validate`). It checks the schema, unique ids, quiz answers,
+  chapter and section references, links between designs and cards, diagram width (at most 76
+  characters per line), filler phrasing, quiz answer positions, and that each practice model
+  answer covers its own keywords. `--strict` turns quality warnings into errors.
+- **28 unit tests** (router, store, scheduler, text matching, content index), plus ESLint, Prettier
+  and EditorConfig.
+- **GitHub Actions CI** runs all of it on every push, and fails if CURRICULUM.md is out of date.
+
+### 3. Learning content
+
+Every rewritten card now has:
+
+- a precise definition, why it matters and when to use it;
+- a concrete example with real numbers;
+- tradeoffs stated as costs, and the sentence to say in an interview;
+- three to five deeper notes;
+- a quiz whose wrong options are real misconceptions;
+- book references.
+
+In v1, the correct quiz answer was option A or B in 67 of 70 quizzes, and at least 13 quizzes used
+off-topic distractors such as "Font size", so quizzes could be passed by guessing.
+
+| Module                               | v1 cards | v2 cards       | What changed                                                                                                                                                                          |
+| ------------------------------------ | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 Interview Method                  | 2        | 5              | Added the four-step framework, a non-functional requirements checklist, and the deep dive and wrap-up                                                                                 |
+| 02 Estimation & Numbers              | 2        | 5              | Added powers of two, latency numbers and availability nines; worked through Xu's Twitter estimate                                                                                     |
+| 03 Scaling Foundations               | 2        | 7              | Added vertical vs horizontal scaling, stateless services, DNS/GeoDNS, monolith vs microservices, and service discovery                                                                |
+| 04 Caching & CDN                     | 7        | 8              | Added cache invalidation; all four write strategies now on one card; every card rewritten                                                                                             |
+| 05 Databases & Storage               | 7        | 10             | Added B-trees vs LSM-trees, Bloom filters, and encoding and schema evolution                                                                                                          |
+| 06 Replication                       | 3        | 6              | Added replication lag anomalies, failover and split brain, and read repair with Merkle trees                                                                                          |
+| 07 Partitioning                      | 4        | 5              | Merged two duplicate hot-key cards; added secondary indexes, and rebalancing and request routing                                                                                      |
+| 08 Transactions & Consistency        | 7        | 8              | Merged two overlapping consistency cards; added write skew and phantoms, and two-phase commit; CAP now includes PACELC; reservation locking became a general concurrency-control card |
+| 09 Distributed Systems Core          | 2        | 8              | Added partial failures and timeouts, unreliable clocks, logical clocks, consensus, gossip and failure detection, and unique IDs                                                       |
+| 10 Messaging & Streaming             | 10       | 10             | Three overlapping queue cards became two; added event sourcing and CQRS; batch vs stream now covers Lambda and Kappa                                                                  |
+| 11 Reliability & Resilience          | 9        | 10             | Added faults, failures and redundancy; backpressure widened into bulkheads and load shedding; multi-region rewritten as disaster recovery (RPO and RTO)                               |
+| 12 APIs & Real-Time                  | 2        | 6              | Added polling, WebSocket and SSE; REST API design; pagination; webhooks                                                                                                               |
+| 13 Security & Abuse Prevention       | 3        | 5              | Added OAuth 2.0 and OpenID Connect tokens, and encryption, secrets and privacy; rate limiting rebuilt around the five algorithms Xu compares                                          |
+| 14 Observability & Operations        | 4        | 5              | Merged two duplicate observability cards; added monitoring and alerting, and deployment strategies                                                                                    |
+| 15 Design Patterns & Data Structures | 6        | in progress    | Being rewritten to the same standard                                                                                                                                                  |
+| **Total**                            | **70**   | **104** so far |                                                                                                                                                                                       |
+
+**Designs.** Every rebuilt design follows the same 14–16 step structure:
+
+1. Scope and requirements.
+2. Estimates, with the arithmetic shown.
+3. API and data model.
+4. A diagram.
+5. Two to five deep dives, each ending in a decision and its cost.
+6. Scaling, failure handling, observability and a wrap-up.
+
+Each has a six-question practice set whose model answers are checked against their own keywords.
+
+| Design               | Status                                                                       | Main sources                                 |
+| -------------------- | ---------------------------------------------------------------------------- | -------------------------------------------- |
+| URL Shortener        | Rebuilt: 15 steps, 6 practice questions                                      | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6 |
+| Rate Limiter         | Rebuilt: 16 steps, 6 practice questions                                      | Acing SDI ch. 8, Xu Vol. 1 ch. 4             |
+| Unique ID Generator  | New in v2: 14 steps, 6 practice questions                                    | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9      |
+| Web Crawler          | Rebuilt: 16 steps, 6 practice questions                                      | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8 |
+| The other 20 designs | v1 content, being rebuilt in the order of [GAP_ANALYSIS.md](GAP_ANALYSIS.md) | —                                            |
+
+**Renamed and merged card ids.** These v1 ids no longer exist. v1 had no deep links and v2 stores
+progress under its own key, so nothing that worked before breaks.
+
+| Module | v1 id                                                  | v2 id                                          |
+| ------ | ------------------------------------------------------ | ---------------------------------------------- |
+| 03     | `api-gateway-edge-proxy`                               | `api-gateway`                                  |
+| 04     | `cache`, `write-through-write-back`                    | `caching-layers`, `cache-write-strategies`     |
+| 05     | `sql-nosql`, `schema-migrations-online`                | `sql-vs-nosql`, `online-schema-migrations`     |
+| 06     | `conflict-resolution-basics`                           | `conflict-resolution`                          |
+| 07     | `hot-key`                                              | merged into `hot-partitions`                   |
+| 08     | `consistency`                                          | merged into `consistency-models`               |
+| 08     | `cap-theorem`, `reservation-concurrency`               | `cap-pacelc`, `concurrency-control`            |
+| 10     | `queue`, `pubsub`, `queue-vs-pubsub-vs-stream`         | `message-queues`, `queue-pubsub-log`           |
+| 10     | `batch-vs-stream-processing`, `late-events-watermarks` | `batch-vs-stream`, `stream-windows-watermarks` |
+| 11     | `backpressure`, `health-checks-readiness-liveness`     | `bulkheads-load-shedding`, `health-checks`     |
+| 11     | `multi-region-strategies`                              | `multi-region-dr`                              |
+| 12     | `api-versioning-compatibility`                         | `api-versioning`                               |
+| 13     | `authn-vs-authz`, `rate-limiter`                       | `authn-authz`, `rate-limiting`                 |
+| 14     | `logs-metrics-traces`                                  | merged into `observability`                    |
+
+The commit message of the module 08 rewrite (`2e597fb`) lists `consistency-models` as retired. That
+is wrong: `consistency` was merged into `consistency-models`, which was kept.
+
+### 4. Documentation
+
+- [README.md](../README.md): what the app is and how to run it.
+- [ARCHITECTURE.md](ARCHITECTURE.md): how the code is organised and why.
+- [CONTENT_GUIDE.md](CONTENT_GUIDE.md): the editorial standard every card and design must meet.
+- [GAP_ANALYSIS.md](GAP_ANALYSIS.md): the v1 audit and the v2 plan.
+- [CURRICULUM.md](CURRICULUM.md): every card and design with its book references, plus a per-book
+  reading companion. Generated.
+- [CONTRIBUTING.md](../CONTRIBUTING.md), [CHANGELOG.md](../CHANGELOG.md) and this file.
+
+## Still to do
+
+- Rewrite module 15 (patterns and data structures).
+- Rebuild the remaining 20 designs. Ticket booking will merge into hotel reservation, which covers
+  the same inventory-hold problem.
+- Link every design to the concept cards it applies.
+- Run a final strict validation and a full check in the browser.

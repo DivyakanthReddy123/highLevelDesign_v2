@@ -28,3 +28,5 @@ jobs:
       - name: Validate content
         run: npm run validate
       - run: npm test
+      - name: Curriculum is up to date
+        run: npm run docs:check
