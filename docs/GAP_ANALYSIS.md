@@ -4,6 +4,10 @@ Audit of [`highLevelDesignPractice@c914157`](https://github.com/DivyakanthReddy1
 (v1), measured against the four reference books, and the plan v2 follows. The v1 repository is
 left untouched; v2 starts from an exact copy so every change is a reviewable diff.
 
+> **Status (2026-12-04): complete.** All 15 modules (105 cards) and all 28 designs in the plan below
+> are written to the v2 standard and pass `npm run validate:strict`. What changed and where each
+> piece comes from is recorded in [CHANGES.md](CHANGES.md).
+
 ## Method
 
 1. Read every v1 card, guided design and practice set in full.

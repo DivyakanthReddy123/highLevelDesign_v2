@@ -35,10 +35,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - Rewrote all 15 modules to the v2 editorial standard (70 → 105 cards), each fact checked
   against the cited chapter of DDIA, Xu Vol. 1–2 or Acing the System Design Interview.
-- Rebuilt the URL shortener, rate limiter, web crawler, notification system, news feed, chat,
-  search autocomplete, YouTube, Google Drive, photo sharing (now Acing's Flickr design) and
-  proximity service designs, and added four new ones: unique ID generator, nearby friends,
-  Google Maps and S3-like object storage. Each has 14–16 steps and a six-question practice set.
+- Rebuilt 22 of v1's 23 designs and added 6 new ones (unique ID generator, nearby friends, Google
+  Maps, S3-like object storage, a top-10 products dashboard and a CDN), 28 in all. Each has 14–16
+  steps and a six-question practice set, and its facts were checked against the cited chapters.
+- Merged the ticket booking design into hotel reservation, whose inventory-hold deep dive now covers
+  it; photo sharing is now Acing's Flickr design.
+- Linked designs to the concept cards they apply: 101 of the 105 cards are used by at least one
+  design.
 - Corrected book errors instead of repeating them (see `docs/CHANGES.md`).
 - Module 08 merged `consistency` into `consistency-models`; the commit message of `2e597fb` wrongly
   lists `consistency-models` as retired.
