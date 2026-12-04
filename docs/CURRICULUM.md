@@ -90,7 +90,7 @@ Keep copies of data on several machines and reason precisely about lag, failover
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Replication topologies | medium | S3-like Object Storage, Content Delivery Network (CDN), Proximity Service, Distributed Message Queue, Real-Time Gaming Leaderboard | DDIA Ch. 5 (Synchronous Versus Asynchronous Replication); DDIA Ch. 5 (Implementation of Replication Logs); DDIA Ch. 5 (Setting Up New Followers); Acing SDI Ch. 4 (4.3) |
-| Replication lag anomalies | hard | Proximity Service | DDIA Ch. 5 (Reading Your Own Writes); DDIA Ch. 5 (Monotonic Reads); DDIA Ch. 5 (Consistent Prefix Reads); DDIA Ch. 5 (Problems with Replication Lag) |
+| Replication lag anomalies | hard | Proximity Service, Payment System | DDIA Ch. 5 (Reading Your Own Writes); DDIA Ch. 5 (Monotonic Reads); DDIA Ch. 5 (Consistent Prefix Reads); DDIA Ch. 5 (Problems with Replication Lag) |
 | Failover and split brain | hard | YouTube | DDIA Ch. 5 (Handling Node Outages); DDIA Ch. 8 (The Truth Is Defined by the Majority); Acing SDI Ch. 4 (4.3) |
 | Quorum reads and writes | hard | Key-Value Store | Xu Vol. 1 Ch. 6 (Consistency); DDIA Ch. 5 (Writing to the Database When a Node Is Down); DDIA Ch. 5 (Limitations of Quorum Consistency); DDIA Ch. 5 (Sloppy Quorums and Hinted Handoff) |
 | Read repair, anti-entropy and Merkle trees | hard | Key-Value Store | Xu Vol. 1 Ch. 6 (Handling permanent failures); Xu Vol. 1 Ch. 6 (Handling temporary failures); DDIA Ch. 5 (Writing to the Database When a Node Is Down) |
@@ -114,7 +114,7 @@ Prevent race conditions with the right isolation, choose consistency models per 
 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
-| ACID, precisely | medium | Google Drive, Hotel Reservation System | DDIA Ch. 7 (The Meaning of ACID); DDIA Ch. 7 (Single-Object and Multi-Object Operations) |
+| ACID, precisely | medium | Google Drive, Hotel Reservation System, Payment System | DDIA Ch. 7 (The Meaning of ACID); DDIA Ch. 7 (Single-Object and Multi-Object Operations) |
 | Isolation levels | hard | — | DDIA Ch. 7 (Snapshot Isolation and Repeatable Read); DDIA Ch. 7 (Read Committed); DDIA Ch. 7 (Serializability); DDIA Ch. 7 (Serializable Snapshot Isolation (SSI)) |
 | Lost updates, write skew and phantoms | hard | Hotel Reservation System | DDIA Ch. 7 (Write Skew and Phantoms); DDIA Ch. 7 (Preventing Lost Updates) |
 | Pessimistic vs optimistic concurrency control | medium | Hotel Reservation System | Xu Vol. 2 Ch. 7 (Concurrency issues); DDIA Ch. 7 (Serializable Snapshot Isolation (SSI)); Acing SDI Ch. 15 (15.8) |
@@ -145,10 +145,10 @@ Decouple services with queues and logs, deliver events reliably, and process str
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Message queues and asynchronous processing | easy | News Feed System, Notification System, Web Crawler, YouTube, Distributed Email Service | Xu Vol. 1 Ch. 1 (Message queue); Xu Vol. 2 Ch. 4; DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 5 (5.1) |
-| Queues, pub/sub and logs | medium | Chat System, Nearby Friends, Distributed Message Queue | Xu Vol. 2 Ch. 4 (Messaging models); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
+| Queues, pub/sub and logs | medium | Chat System, Nearby Friends, Distributed Message Queue, Payment System | Xu Vol. 2 Ch. 4 (Messaging models); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
 | Partitioned logs (the Kafka model) | medium | Google Maps, Distributed Message Queue, Metrics Monitoring and Alerting System, Ad Click Event Aggregation, Top-10 Products Dashboard | Xu Vol. 2 Ch. 4 (Data storage); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Partitioned Logs); DDIA Ch. 11 (Change Data Capture) |
 | Consumer groups, offsets and rebalancing | medium | Distributed Message Queue, Ad Click Event Aggregation | Xu Vol. 2 Ch. 4 (Consumer group); Xu Vol. 2 Ch. 4 (Consumer rebalancing); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 4 (4.6) |
-| Delivery semantics | hard | Notification System, Nearby Friends, Distributed Message Queue, Metrics Monitoring and Alerting System, Ad Click Event Aggregation | Xu Vol. 2 Ch. 4 (Data delivery semantics); Xu Vol. 2 Ch. 6 (Delivery guarantees); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Fault Tolerance) |
+| Delivery semantics | hard | Notification System, Nearby Friends, Distributed Message Queue, Metrics Monitoring and Alerting System, Ad Click Event Aggregation, Payment System | Xu Vol. 2 Ch. 4 (Data delivery semantics); Xu Vol. 2 Ch. 6 (Delivery guarantees); Xu Vol. 2 Ch. 4 (In-sync replicas); DDIA Ch. 11 (Fault Tolerance) |
 | Transactional outbox | hard | Notification System | DDIA Ch. 11 (Keeping Systems in Sync); DDIA Ch. 11 (Change Data Capture); Acing SDI Ch. 5 (5.3) |
 | Change data capture | hard | Hotel Reservation System | DDIA Ch. 11 (Change Data Capture); DDIA Ch. 11 (Keeping Systems in Sync); Acing SDI Ch. 5 (5.4); Acing SDI Ch. 5 (5.3) |
 | Event sourcing and CQRS | hard | — | Xu Vol. 2 Ch. 12 (Event sourcing); DDIA Ch. 11 (Event Sourcing); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 5 (5.2) |
@@ -162,10 +162,10 @@ Keep failures small: redundancy, safe retries, idempotent processing, isolation 
 | Card | Level | Applied in | Read more |
 | --- | --- | --- | --- |
 | Faults, failures and redundancy | easy | Web Crawler, Unique ID Generator, Ad Click Event Aggregation | DDIA Ch. 1 (Reliability); DDIA Ch. 1 (Hardware Faults); DDIA Ch. 1 (Human Errors); Acing SDI Ch. 3 (3.3) |
-| Timeouts, retries and exponential backoff | medium | Notification System, Web Crawler, YouTube, Rate Limiter, Distributed Email Service | Xu Vol. 2 Ch. 11 (Retry); DDIA Ch. 7 (Single-Object and Multi-Object Operations); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.3) |
-| Idempotency and idempotency keys | medium | Hotel Reservation System | Xu Vol. 2 Ch. 11 (Idempotency); Xu Vol. 2 Ch. 11 (Exactly-once delivery); DDIA Ch. 12 (The End-to-End Argument for Databases); Acing SDI Ch. 6 (6.1) |
+| Timeouts, retries and exponential backoff | medium | Notification System, Web Crawler, YouTube, Rate Limiter, Distributed Email Service, Payment System | Xu Vol. 2 Ch. 11 (Retry); DDIA Ch. 7 (Single-Object and Multi-Object Operations); DDIA Ch. 8 (Timeouts and Unbounded Delays); Acing SDI Ch. 3 (3.3) |
+| Idempotency and idempotency keys | medium | Hotel Reservation System, Payment System | Xu Vol. 2 Ch. 11 (Idempotency); Xu Vol. 2 Ch. 11 (Exactly-once delivery); DDIA Ch. 12 (The End-to-End Argument for Databases); Acing SDI Ch. 6 (6.1) |
 | Idempotent consumers | medium | Chat System, Notification System, Photo-Sharing Service (Flickr), Distributed Message Queue, Top-10 Products Dashboard | Xu Vol. 1 Ch. 10 (Will recipients receive a notification exactly once?); DDIA Ch. 11 (Fault Tolerance); DDIA Ch. 11 (Messaging Systems); Acing SDI Ch. 15 (15.5) |
-| Dead-letter queues | medium | Notification System | Xu Vol. 2 Ch. 11 (Retry queue and dead letter queue); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3); Acing SDI Ch. 9 (9.9) |
+| Dead-letter queues | medium | Notification System, Payment System | Xu Vol. 2 Ch. 11 (Retry queue and dead letter queue); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3); Acing SDI Ch. 9 (9.9) |
 | Circuit breakers | medium | — | DDIA Ch. 1 (Software Errors); Acing SDI Ch. 3 (3.3); Acing SDI Ch. 6 (6.1) |
 | Bulkheads, backpressure and load shedding | medium | Notification System | Xu Vol. 1 Ch. 4 (Exceeding the rate limit); DDIA Ch. 11 (Messaging Systems); DDIA Ch. 11 (Partitioned Logs); Acing SDI Ch. 3 (3.3) |
 | Graceful degradation and fallbacks | medium | Search Autocomplete System, Rate Limiter | Acing SDI Ch. 3 (3.3); Acing SDI Ch. 3 (3.2) |
@@ -183,7 +183,7 @@ Choose an API style, design resources and pagination that scale, and push update
 | Designing REST APIs | easy | — | Xu Vol. 2 Ch. 11 (APIs for payment service); Acing SDI Ch. 2 (2.2); Acing SDI Ch. 7 (7.2); Acing SDI Ch. 3 (3.2) |
 | Pagination: offset vs cursor | medium | Photo-Sharing Service (Flickr), S3-like Object Storage | Xu Vol. 1 Ch. 12 (Message synchronization across multiple devices); Xu Vol. 2 Ch. 9 (Listing objects in a bucket); Acing SDI Ch. 12 (12.7) |
 | API versioning and compatibility | medium | — | DDIA Ch. 4 (Dataflow Through Services: REST and RPC); Acing SDI Ch. 6 (6.7); Acing SDI Ch. 6 (6.6) |
-| Webhooks and callbacks | medium | — | Xu Vol. 2 Ch. 11 (PSP integration); Xu Vol. 2 Ch. 11 (Reconciliation); Xu Vol. 2 Ch. 11 (Handling payment processing delays); DDIA Ch. 11 (Messaging Systems) |
+| Webhooks and callbacks | medium | Payment System | Xu Vol. 2 Ch. 11 (PSP integration); Xu Vol. 2 Ch. 11 (Reconciliation); Xu Vol. 2 Ch. 11 (Handling payment processing delays); DDIA Ch. 11 (Messaging Systems) |
 
 ### 13 · Security & Abuse Prevention
 
@@ -195,7 +195,7 @@ Separate identity from permission, issue and verify tokens safely, rate-limit ab
 | OAuth 2.0, OpenID Connect and tokens | hard | — | Acing SDI Appendix B: OAuth 2.0 Authorization and OpenID Connect Authentication; Acing SDI Ch. 13 (13.3) |
 | Rate limiting algorithms | medium | URL Shortener, Notification System, Rate Limiter | Xu Vol. 1 Ch. 4 (Algorithms for rate limiting); Xu Vol. 1 Ch. 4 (Rate limiter headers); Acing SDI Ch. 8 (8.9); Acing SDI Ch. 3 (3.9) |
 | Signed URLs and direct-to-storage access | medium | YouTube, Photo-Sharing Service (Flickr), Content Delivery Network (CDN) | Xu Vol. 1 Ch. 14 (Safety optimization: pre-signed upload URL); Acing SDI Ch. 13 (13.3); Acing SDI Ch. 13 (13.6) |
-| Encryption, secrets and privacy | medium | YouTube, Google Drive, Content Delivery Network (CDN), Proximity Service | DDIA Ch. 12 (Privacy and Tracking); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 3 (3.10); Acing SDI Ch. 3 (3.9) |
+| Encryption, secrets and privacy | medium | YouTube, Google Drive, Content Delivery Network (CDN), Proximity Service, Payment System | DDIA Ch. 12 (Privacy and Tracking); DDIA Ch. 11 (State, Streams, and Immutability); Acing SDI Ch. 3 (3.10); Acing SDI Ch. 3 (3.9) |
 
 ### 14 · Observability & Operations
 
@@ -207,7 +207,7 @@ See what production is doing, alert on what users feel, ship changes safely, and
 | SLIs, SLOs, SLAs and error budgets | medium | — | Xu Vol. 1 Ch. 2 (Availability numbers); DDIA Ch. 1 (Describing Performance); Acing SDI Ch. 2 (2.5); Acing SDI Ch. 3 (3.2) |
 | Monitoring and alerting | medium | Metrics Monitoring and Alerting System | Xu Vol. 2 Ch. 5 (Alerting system); Xu Vol. 2 Ch. 5 (Pull vs push models); Acing SDI Ch. 2 (2.5) |
 | Deployment strategies | medium | Proximity Service | Xu Vol. 1 Ch. 1 (Data centers); DDIA Ch. 4 (Dataflow Through Databases); Acing SDI Ch. 1 (1.4); Acing SDI Ch. 3 (3.7) |
-| Reconciliation and data auditing | medium | Ad Click Event Aggregation, Top-10 Products Dashboard | Xu Vol. 2 Ch. 11 (Reconciliation); DDIA Ch. 12 (Trust, but Verify); Acing SDI Ch. 10 (10.1); Acing SDI Ch. 10 (10.11) |
+| Reconciliation and data auditing | medium | Ad Click Event Aggregation, Top-10 Products Dashboard, Payment System | Xu Vol. 2 Ch. 11 (Reconciliation); DDIA Ch. 12 (Trust, but Verify); Acing SDI Ch. 10 (10.1); Acing SDI Ch. 10 (10.11) |
 
 ### 15 · Design Patterns & Data Structures
 
@@ -278,7 +278,7 @@ Recurring building blocks of large systems: fan-out, derived views, search and g
 | Design | Level | Steps | Practice | Concepts | Read more |
 | --- | --- | --- | --- | --- | --- |
 | Design a Hotel Reservation System | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 7; DDIA Ch. 7 (Write Skew and Phantoms); Acing SDI Ch. 15 (15.2); Acing SDI Ch. 15 (15.8) |
-| Design Payment System | hard | 13 | 5 questions | 0 | Alex Xu Vol.2: Payment System; Acing SDI Ch.5: Distributed Transactions; DDIA Ch.7: Transactions |
+| Design a Payment System | hard | 16 | 6 questions | 10 | Xu Vol. 2 Ch. 11; DDIA Ch. 12 (The End-to-End Argument for Databases); DDIA Ch. 12 (Timeliness and Integrity); Acing SDI Ch. 3 (3.3) |
 | Design Digital Wallet | hard | 11 | 4 questions | 0 | Alex Xu Vol.2: Digital Wallet; DDIA Ch.7: Transactions; Acing SDI Ch.5: Distributed transactions |
 | Design Stock Exchange / Order Matching | hard | 10 | 4 questions | 0 | Alex Xu Vol.2: Stock Exchange; DDIA Ch.9: Consistency and Consensus |
 | Design Async Order Processing Workflow | hard | 8 | 4 questions | 0 | Acing SDI Ch.5: Distributed transactions; DDIA Ch.11: Databases and Streams; Acing SDI Ch.14: Exactly-once delivery |
@@ -321,7 +321,7 @@ Where each book chapter is covered in the app.
 | 8. Distributed Email Service | design: Distributed Email Service |
 | 9. S3-like Object Storage | card: Storage engines: B-trees vs LSM-trees · card: Object, block and file storage · card: Pagination: offset vs cursor · card: Authentication vs authorization · design: S3-like Object Storage |
 | 10. Real-time Gaming Leaderboard | design: Real-Time Gaming Leaderboard |
-| 11. Payment System | card: Timeouts, retries and exponential backoff · card: Idempotency and idempotency keys · card: Dead-letter queues · card: Designing REST APIs · card: Webhooks and callbacks · card: Reconciliation and data auditing |
+| 11. Payment System | card: Timeouts, retries and exponential backoff · card: Idempotency and idempotency keys · card: Dead-letter queues · card: Designing REST APIs · card: Webhooks and callbacks · card: Reconciliation and data auditing · design: Payment System |
 | 12. Digital Wallet | card: Two-phase commit (2PC) · card: Sagas: choreography and orchestration · card: Consensus and coordination services · card: Event sourcing and CQRS |
 
 ### Designing Data-Intensive Applications — Martin Kleppmann
@@ -339,7 +339,7 @@ Where each book chapter is covered in the app.
 | 9. Consistency and Consensus | card: Service discovery and the sidecar pattern · card: Consistency models · card: CAP and PACELC · card: Two-phase commit (2PC) · card: Lamport timestamps and vector clocks · card: Consensus and coordination services · card: Leader election and leases · card: Distributed locks and fencing tokens · card: Unique ID generation · design: Unique ID Generator |
 | 10. Batch Processing | card: Batch vs stream processing; Lambda and Kappa · design: Ad Click Event Aggregation |
 | 11. Stream Processing | card: Cache invalidation and consistency · card: Message queues and asynchronous processing · card: Queues, pub/sub and logs · card: Partitioned logs (the Kafka model) · card: Consumer groups, offsets and rebalancing · card: Delivery semantics · card: Transactional outbox · card: Change data capture · card: Event sourcing and CQRS · card: Windows, event time and watermarks · card: Idempotent consumers · card: Dead-letter queues · card: Bulkheads, backpressure and load shedding · card: Webhooks and callbacks · card: Encryption, secrets and privacy · card: Count-min sketch and HyperLogLog · design: Nearby Friends · design: Distributed Message Queue · design: Metrics Monitoring and Alerting System · design: Ad Click Event Aggregation |
-| 12. The Future of Data Systems | card: Batch vs stream processing; Lambda and Kappa · card: Idempotency and idempotency keys · card: Encryption, secrets and privacy · card: Reconciliation and data auditing · card: Fan-out on write vs fan-out on read · card: Derived data and materialized views · card: Search indexes and inverted indexes · design: Top-10 Products Dashboard |
+| 12. The Future of Data Systems | card: Batch vs stream processing; Lambda and Kappa · card: Idempotency and idempotency keys · card: Encryption, secrets and privacy · card: Reconciliation and data auditing · card: Fan-out on write vs fan-out on read · card: Derived data and materialized views · card: Search indexes and inverted indexes · design: Top-10 Products Dashboard · design: Payment System |
 
 ### Acing the System Design Interview — Zhiyong Tan
 
@@ -347,7 +347,7 @@ Where each book chapter is covered in the app.
 | --- | --- |
 | 1. A Walkthrough of System Design Concepts | card: DNS, GeoDNS and anycast · card: Monolith vs microservices · card: API gateway and reverse proxy · card: Deployment strategies |
 | 2. A Typical System Design Interview Flow | card: The four-step interview framework · card: Clarify requirements and scope · card: Read path vs write path · card: Deep dive and wrap-up · card: Back-of-the-envelope estimation · card: Data modeling around access patterns · card: Health checks: liveness vs readiness · card: Designing REST APIs · card: Logs, metrics and traces · card: SLIs, SLOs, SLAs and error budgets · card: Monitoring and alerting · card: Search indexes and inverted indexes · design: Metrics Monitoring and Alerting System |
-| 3. Non-Functional Requirements | card: Non-functional requirements checklist · card: Availability nines and downtime budgets · card: Latency, throughput and percentiles · card: Vertical vs horizontal scaling · card: Stateless services and session state · card: Load balancing · card: CAP and PACELC · card: Leader election and leases · card: Gossip protocols and failure detection · card: Faults, failures and redundancy · card: Timeouts, retries and exponential backoff · card: Dead-letter queues · card: Circuit breakers · card: Bulkheads, backpressure and load shedding · card: Graceful degradation and fallbacks · card: Designing REST APIs · card: Authentication vs authorization · card: Rate limiting algorithms · card: Encryption, secrets and privacy · card: SLIs, SLOs, SLAs and error budgets · card: Deployment strategies · card: Count-min sketch and HyperLogLog |
+| 3. Non-Functional Requirements | card: Non-functional requirements checklist · card: Availability nines and downtime budgets · card: Latency, throughput and percentiles · card: Vertical vs horizontal scaling · card: Stateless services and session state · card: Load balancing · card: CAP and PACELC · card: Leader election and leases · card: Gossip protocols and failure detection · card: Faults, failures and redundancy · card: Timeouts, retries and exponential backoff · card: Dead-letter queues · card: Circuit breakers · card: Bulkheads, backpressure and load shedding · card: Graceful degradation and fallbacks · card: Designing REST APIs · card: Authentication vs authorization · card: Rate limiting algorithms · card: Encryption, secrets and privacy · card: SLIs, SLOs, SLAs and error budgets · card: Deployment strategies · card: Count-min sketch and HyperLogLog · design: Payment System |
 | 4. Scaling Databases | card: Caching and where to cache · card: Cache-aside (lazy loading) · card: Read-through, write-through, write-around and write-back · card: TTL and eviction policies · card: Cache invalidation and consistency · card: Cache stampede and hot keys · card: CDN invalidation and asset versioning · card: Normalization vs denormalization · card: Object, block and file storage · card: Replication topologies · card: Failover and split brain · card: Partitioning by key range vs hash · card: Queues, pub/sub and logs · card: Consumer groups, offsets and rebalancing · design: S3-like Object Storage · design: Content Delivery Network (CDN) · design: Top-10 Products Dashboard |
 | 5. Distributed Transactions | card: Sagas: choreography and orchestration · card: Message queues and asynchronous processing · card: Transactional outbox · card: Change data capture · card: Event sourcing and CQRS · design: Photo-Sharing Service (Flickr) |
 | 6. Common Services for Functional Partitioning | card: Monolith vs microservices · card: Service discovery and the sidecar pattern · card: API gateway and reverse proxy · card: Idempotency and idempotency keys · card: Circuit breakers · card: REST, RPC and GraphQL · card: API versioning and compatibility · card: Authentication vs authorization · card: Logs, metrics and traces · design: Nearby Friends |
