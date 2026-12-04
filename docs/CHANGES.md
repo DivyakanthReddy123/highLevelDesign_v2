@@ -61,9 +61,11 @@ is either corrected in v2 or deliberately not repeated.
 | Xu Vol. 2 ch. 5, metrics                 | Table 5.5 rolls the samples 10, 16, 20 and 30, 20, 30 up to averages of 19 and 25                                                                                                                                                                                                                       | 15.3 and 26.7 (checked on the page image)                                                                                                                                                                                        |
 | Xu Vol. 2 ch. 5, metrics                 | Figure 5.18 is titled double-delta encoding but shows plain deltas (10, 10, 9, 11); “10 million metrics written per day”                                                                                                                                                                                | Plain deltas, with delta-of-delta (10, 0, −1, 2) explained; 10 M is the number of series, about 1 M points/s at 10 s sampling                                                                                                    |
 | Xu Vol. 2 ch. 6, ad clicks               | Lists Avro among columnar formats; 30% growth a year “doubles traffic every 3 years”; calls the top-N window “sliding”                                                                                                                                                                                  | Avro encodes rows (DDIA contrasts it with Parquet); 1.3^3 ≈ 2.2×; the window is what DDIA calls hopping                                                                                                                          |
+| Xu Vol. 2 ch. 7, hotel                   | `CHECK (total_inventory − total_reserved ≥ 0)` alongside 10% overbooking; `room_type_rate` keyed by (hotel_id, date); nights selected with `date BETWEEN start AND end`                                                                                                                                 | The constraint must allow total_reserved ≤ 1.1 × total_inventory; rates need room_type_id in the key; use date ≥ start and date < end, or the checkout night is booked too                                                       |
 | Xu Vol. 2 ch. 8, email                   | Table 8.3 marks `filename` as the attachments table’s partition key and `email_id` as its clustering key                                                                                                                                                                                                | Partition by email_id, cluster by filename, so one email’s files sit together                                                                                                                                                    |
 | Xu Vol. 2 ch. 9, object storage          | The UNIX analogy puts the file name in the inode                                                                                                                                                                                                                                                        | UNIX keeps names in directory entries that point to inodes; noted as outside the books                                                                                                                                           |
 | Xu Vol. 2 ch. 10, leaderboard            | `INFO keyspace` counts a shard’s players; rank 361 → `ZREVRANGE 357 365`; equal scores share a rank but `ZREVRANK` is used for ranks                                                                                                                                                                    | INFO keyspace counts keys, so use `ZCARD`; that range fits a 0-based position (356–364 for a displayed rank); a shared rank is 1 + `ZCOUNT` of higher scores                                                                     |
+| Xu Vol. 2 ch. 11, payments               | The `payment_order` table stores `buyer_account`; “Discovery” among the card schemes                                                                                                                                                                                                                    | The order needs the seller, as the API’s order does, so v2 stores seller_account; the network is Discover, and v2 does not repeat the name                                                                                       |
 | Acing 9.3, notifications                 | 1 PB a day kept for one week is “~10 PB”                                                                                                                                                                                                                                                                | 7 PB                                                                                                                                                                                                                             |
 | Acing 12.2, Flickr                       | 1 PB of uploads a day is “over 1 GB/second”, so plan for 10 GB/s at peak                                                                                                                                                                                                                                | 1 PB/day averages ~11.6 GB/s, so the planned peak is below the average                                                                                                                                                           |
 | Acing 12.4, Flickr schema                | `Favorite` marks `cdn_photo_key` and `user_id` each UNIQUE; the `Image` index names columns `Resolution, UserId`                                                                                                                                                                                        | UNIQUE (user_id, cdn_photo_key) and an index on (resolution, owner_id)                                                                                                                                                           |
@@ -150,32 +152,35 @@ off-topic distractors such as "Font size", so quizzes could be passed by guessin
 
 Each has a six-question practice set whose model answers are checked against their own keywords.
 
-| Design                          | Status                                                      | Main sources                                             |
-| ------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------- |
-| URL Shortener                   | Rebuilt: 15 steps, 6 practice questions                     | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6             |
-| Rate Limiter                    | Rebuilt: 16 steps, 6 practice questions                     | Acing SDI ch. 8, Xu Vol. 1 ch. 4                         |
-| Unique ID Generator             | New in v2: 14 steps, 6 practice questions                   | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9                  |
-| Web Crawler                     | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8             |
-| Notification System             | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 1 ch. 10, Acing SDI ch. 9                        |
-| News Feed                       | Rebuilt: 15 steps, 6 practice questions                     | Xu Vol. 1 ch. 11, DDIA ch. 1, Acing SDI ch. 16           |
-| Chat System                     | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 1 ch. 12, Xu Vol. 1 ch. 7, Acing SDI ch. 14      |
-| Search Autocomplete             | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 1 ch. 13, Acing SDI ch. 11                       |
-| YouTube                         | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 1 ch. 14, Acing SDI ch. 13                       |
-| Google Drive                    | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 1 ch. 15, DDIA ch. 5, DDIA ch. 7                 |
-| Photo Sharing (Flickr)          | Rebuilt: 16 steps, new 6-question practice set              | Acing SDI ch. 12, 13, 5                                  |
-| Proximity Service               | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 2 ch. 1, DDIA ch. 3, DDIA ch. 5                  |
-| Nearby Friends                  | New in v2: 15 steps, 6 practice questions                   | Xu Vol. 2 ch. 2, Xu Vol. 1 ch. 5, DDIA ch. 11            |
-| Google Maps                     | New in v2: 16 steps, 6 practice questions                   | Xu Vol. 2 ch. 3, DDIA ch. 2, DDIA ch. 6                  |
-| S3-like Object Storage          | New in v2: 16 steps, 6 practice questions                   | Xu Vol. 2 ch. 9, Acing SDI ch. 4, DDIA ch. 3, DDIA ch. 5 |
-| Key-Value Store                 | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 1 ch. 6, DDIA ch. 3, 5, 6                        |
-| Distributed Message Queue       | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 2 ch. 4, DDIA ch. 11                             |
-| Metrics Monitoring and Alerting | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 2 ch. 5, Acing SDI 2.5, DDIA ch. 11              |
-| Distributed Email Service       | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 2 ch. 8, DDIA ch. 3, 5, 6                        |
-| Ad Click Event Aggregation      | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 2 ch. 6, DDIA ch. 10, 11                         |
-| Real-Time Gaming Leaderboard    | Rebuilt: 16 steps, 6 practice questions                     | Xu Vol. 2 ch. 10, DDIA ch. 6                             |
-| Top-10 Products Dashboard       | New in v2: 16 steps, 6 practice questions                   | Acing SDI ch. 17, 4.5, DDIA ch. 12                       |
-| Content Delivery Network        | New in v2: 16 steps, 6 practice questions                   | Acing SDI ch. 13, 4.11                                   |
-| The other 6 v1 designs          | Being rebuilt; ticket booking merges into hotel reservation | —                                                        |
+| Design                          | Status                                                                            | Main sources                                             |
+| ------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| URL Shortener                   | Rebuilt: 15 steps, 6 practice questions                                           | Xu Vol. 1 ch. 8, Xu Vol. 1 ch. 7, DDIA ch. 6             |
+| Rate Limiter                    | Rebuilt: 16 steps, 6 practice questions                                           | Acing SDI ch. 8, Xu Vol. 1 ch. 4                         |
+| Unique ID Generator             | New in v2: 14 steps, 6 practice questions                                         | Xu Vol. 1 ch. 7, DDIA ch. 8, DDIA ch. 9                  |
+| Web Crawler                     | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 1 ch. 9, Xu Vol. 1 ch. 5, DDIA ch. 8             |
+| Notification System             | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 1 ch. 10, Acing SDI ch. 9                        |
+| News Feed                       | Rebuilt: 15 steps, 6 practice questions                                           | Xu Vol. 1 ch. 11, DDIA ch. 1, Acing SDI ch. 16           |
+| Chat System                     | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 1 ch. 12, Xu Vol. 1 ch. 7, Acing SDI ch. 14      |
+| Search Autocomplete             | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 1 ch. 13, Acing SDI ch. 11                       |
+| YouTube                         | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 1 ch. 14, Acing SDI ch. 13                       |
+| Google Drive                    | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 1 ch. 15, DDIA ch. 5, DDIA ch. 7                 |
+| Photo Sharing (Flickr)          | Rebuilt: 16 steps, new 6-question practice set                                    | Acing SDI ch. 12, 13, 5                                  |
+| Proximity Service               | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 1, DDIA ch. 3, DDIA ch. 5                  |
+| Nearby Friends                  | New in v2: 15 steps, 6 practice questions                                         | Xu Vol. 2 ch. 2, Xu Vol. 1 ch. 5, DDIA ch. 11            |
+| Google Maps                     | New in v2: 16 steps, 6 practice questions                                         | Xu Vol. 2 ch. 3, DDIA ch. 2, DDIA ch. 6                  |
+| S3-like Object Storage          | New in v2: 16 steps, 6 practice questions                                         | Xu Vol. 2 ch. 9, Acing SDI ch. 4, DDIA ch. 3, DDIA ch. 5 |
+| Key-Value Store                 | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 1 ch. 6, DDIA ch. 3, 5, 6                        |
+| Distributed Message Queue       | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 4, DDIA ch. 11                             |
+| Metrics Monitoring and Alerting | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 5, Acing SDI 2.5, DDIA ch. 11              |
+| Distributed Email Service       | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 8, DDIA ch. 3, 5, 6                        |
+| Ad Click Event Aggregation      | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 6, DDIA ch. 10, 11                         |
+| Real-Time Gaming Leaderboard    | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 10, DDIA ch. 6                             |
+| Top-10 Products Dashboard       | New in v2: 16 steps, 6 practice questions                                         | Acing SDI ch. 17, 4.5, DDIA ch. 12                       |
+| Content Delivery Network        | New in v2: 16 steps, 6 practice questions                                         | Acing SDI ch. 13, 4.11                                   |
+| Hotel Reservation               | Rebuilt: 16 steps, 6 practice questions; absorbs Ticket Booking (inventory holds) | Xu Vol. 2 ch. 7, Acing SDI ch. 15, DDIA ch. 7            |
+| Payment System                  | Rebuilt: 16 steps, 6 practice questions                                           | Xu Vol. 2 ch. 11, DDIA ch. 12                            |
+| Order Checkout Workflow         | Rebuilt: 16 steps, 6 practice questions                                           | Acing SDI ch. 5, Xu Vol. 2 ch. 11, DDIA ch. 9, 12        |
+| The other 2 v1 designs          | Digital wallet and stock exchange, being rebuilt                                  | —                                                        |
 
 **Renamed and merged card ids.** These v1 ids no longer exist. v1 had no deep links and v2 stores
 progress under its own key, so nothing that worked before breaks.
@@ -213,8 +218,6 @@ is wrong: `consistency` was merged into `consistency-models`, which was kept.
 
 ## Still to do
 
-- Rebuild the remaining 5 v1 designs (hotel reservation, payment system, checkout, digital wallet,
-  stock exchange). Ticket booking merges into hotel reservation, which covers the same inventory-hold
-  problem.
+- Rebuild the last 2 v1 designs: digital wallet and stock exchange.
 - Link every design to the concept cards it applies.
 - Run a final strict validation and a full check in the browser.
