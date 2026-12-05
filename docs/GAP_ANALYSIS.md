@@ -5,7 +5,8 @@ Audit of [`highLevelDesignPractice@c914157`](https://github.com/DivyakanthReddy1
 left untouched; v2 starts from an exact copy so every change is a reviewable diff.
 
 > **Status (2026-12-04): complete.** All 15 modules (105 cards) and all 28 designs in the plan below
-> are written to the v2 standard and pass `npm run validate:strict`. What changed and where each
+> are written to the v2 standard and pass `npm run validate:strict`, plus two designs added after it
+> (Craigslist and database batch auditing, Acing ch. 7 and 10). What changed and where each
 > piece comes from is recorded in [CHANGES.md](CHANGES.md).
 
 ## Method
