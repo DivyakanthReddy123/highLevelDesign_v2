@@ -33,6 +33,7 @@ import * as chatSystem from './designs/chat-system.js';
 import * as notificationSystem from './designs/notification-system.js';
 import * as searchAutocomplete from './designs/search-autocomplete.js';
 import * as webCrawler from './designs/web-crawler.js';
+import * as craigslist from './designs/craigslist.js';
 import * as youtube from './designs/youtube.js';
 import * as googleDrive from './designs/google-drive.js';
 import * as photoSharing from './designs/photo-sharing.js';
@@ -90,6 +91,7 @@ export const designs = [
   notificationSystem,
   searchAutocomplete,
   webCrawler,
+  craigslist,
   youtube,
   googleDrive,
   photoSharing,
