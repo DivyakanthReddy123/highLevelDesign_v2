@@ -45,6 +45,7 @@ import * as googleMaps from './designs/google-maps.js';
 import * as gamingLeaderboard from './designs/gaming-leaderboard.js';
 import * as adClickAggregation from './designs/ad-click-aggregation.js';
 import * as topKDashboard from './designs/top-k-dashboard.js';
+import * as batchAuditing from './designs/batch-auditing.js';
 import * as hotelReservation from './designs/hotel-reservation.js';
 import * as paymentSystem from './designs/payment-system.js';
 import * as digitalWallet from './designs/digital-wallet.js';
@@ -103,6 +104,7 @@ export const designs = [
   gamingLeaderboard,
   adClickAggregation,
   topKDashboard,
+  batchAuditing,
   hotelReservation,
   paymentSystem,
   digitalWallet,
