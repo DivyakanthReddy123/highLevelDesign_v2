@@ -639,11 +639,11 @@ body {
 .pg {
   columns: 3;
   column-gap: 44px;
-  margin-top: 26px;
+  margin-top: 12px;
 }
 .pg section {
   break-inside: avoid;
-  padding: 0 0 34px;
+  padding: 14px 0 20px; /* the picture stands out of the header by 14px; outside of the section it would be cut between columns */
 }
 .pg header {
   display: flex;
