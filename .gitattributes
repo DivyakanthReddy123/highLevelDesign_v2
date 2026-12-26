@@ -5,3 +5,5 @@
 *.webp binary
 *.ico binary
 *.woff2 binary
+# Third-party files, kept as they were released
+assets/vendor/** -text
