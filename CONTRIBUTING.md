@@ -13,7 +13,8 @@ npm start       # http://localhost:8080
 2. Make the change. For content, follow [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
 3. Run `npm run check` (lint, format check, content validation, tests). Run `npm run format` to fix
    formatting.
-4. Open the app and look at what you changed, on a desktop width and on a phone width.
+4. Open the app and look at what you changed, in both designs, on a desktop width and on a phone
+   width.
 5. Commit using [Conventional Commits](https://www.conventionalcommits.org/):
    - `content(<module or design>): …` for learning material
    - `feat: …`, `fix: …`, `refactor: …` for app code
@@ -22,10 +23,16 @@ npm start       # http://localhost:8080
 ## Code conventions
 
 - `src/core` and `src/lib` stay pure (no `window`/`document`) so they run under Node tests.
-- Views are functions returning HTML strings. Escape every interpolated value with `esc`.
+- What a page shows belongs in `src/ui/model.js`; how it looks belongs in `src/ui/board` and
+  `src/ui/deck`. A new piece of content must appear in both designs (`tests/designs.test.js` checks).
+- Pages are functions returning HTML strings. Escape every interpolated value with `esc`.
 - Interactions are `<button data-action="…">` handled in `src/ui/app.js`; navigation is a real link.
-- Keep the visual language: reuse the tokens in `assets/css/app.css` rather than adding colors or
-  fonts.
+- Keep the visual language: reuse the custom properties at the top of `assets/css/board.css` and
+  `deck.css` rather than adding colors or fonts, and check light and dark.
+- Every animation asks `moving()` first, so it stays off for people who want less motion. Nothing
+  moves while the learner reads.
+- After changing code or assets, raise the version in `package.json`, `src/config.js` and
+  `service-worker.js`, so nobody runs a mix of old and new files.
 
 ## Content changes
 
