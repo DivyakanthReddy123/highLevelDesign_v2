@@ -1,0 +1,524 @@
+/*
+ * Shared by both designs: reset, pictures, the two windows (search, progress) and the effects
+ * between pages. Each design sets the colors used here:
+ *   --dlg, --dlg-ink, --dlg-soft, --dlg-well, --dlg-line   surface, text, quiet text, fields, lines
+ *   --dlg-round, --accent, --accent-ink                    corners, chosen button and its text
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  min-width: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+ul,
+ol {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+main:focus,
+h1:focus,
+h2:focus,
+[tabindex='-1']:focus {
+  outline: none;
+}
+.nb {
+  white-space: nowrap;
+}
+.boot {
+  padding: 30vh 16px 0;
+  text-align: center;
+  font:
+    400 18px/1.5 system-ui,
+    sans-serif;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #17181c;
+  color: #fff;
+}
+.skip-link:focus {
+  left: 12px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The page color before a design's own styles arrive. */
+html {
+  background-color: #e9ebee;
+  color: #17181c;
+}
+html[data-theme='dark'] {
+  background-color: #141518;
+  color: #f6f6f8;
+}
+html[data-design='deck'] {
+  background-color: #c9b8ff;
+}
+html[data-design='deck'][data-theme='dark'] {
+  background-color: #17143a;
+}
+
+/* Pictures: a square box filled by one cell of a sheet, or by a large picture that can turn. */
+.icon {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sprite {
+  position: absolute;
+  inset: 0;
+  background-size: 500% 500%;
+  background-repeat: no-repeat;
+}
+.sheet-small {
+  background-image: url('../icons3d/small.webp');
+}
+.sheet-map {
+  background-image: url('../icons3d/map.webp');
+}
+
+/* The switch between the two designs. */
+.swap {
+  display: flex;
+  align-items: center;
+}
+.swap button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+}
+.swap svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Windows */
+.dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dlg-round);
+  background: var(--dlg);
+  color: var(--dlg-ink);
+  box-shadow:
+    0 0 0 1px var(--dlg-line),
+    0 40px 90px -30px #000;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgba(12, 11, 22, 0.55);
+}
+.dialog[open] {
+  animation: arrive 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+}
+.dialog .ib {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.dialog .ib:hover {
+  background: var(--dlg-well);
+}
+.dialog .ib svg,
+.lib-find svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dialog :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Search and browse */
+.library {
+  width: min(720px, calc(100vw - 24px));
+  height: min(760px, calc(100dvh - 48px));
+}
+.library[open] {
+  display: flex;
+  flex-direction: column;
+}
+.lib-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 0;
+}
+.lib-find {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border-radius: calc(var(--dlg-round) - 10px);
+  background: var(--dlg-well);
+}
+.lib-find svg {
+  flex: none;
+  color: var(--dlg-soft);
+}
+.lib-find input {
+  flex: 1;
+  height: 56px;
+  border: 0;
+  background: none;
+  font-size: 18px;
+  outline: none;
+}
+.lib-find input::placeholder {
+  color: var(--dlg-soft);
+  opacity: 1;
+}
+.lib-find input:focus-visible {
+  outline: none;
+}
+.lib-find:focus-within {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.lib-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--dlg-line);
+}
+.seg {
+  display: flex;
+  gap: 2px;
+}
+.seg button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.seg button:hover {
+  background: var(--dlg-well);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.seg small {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.seg [aria-pressed='true'] small {
+  opacity: 1;
+}
+.lib-list {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 14px 20px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.lib-list h3 {
+  position: sticky;
+  top: -4px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px 6px;
+  background: var(--dlg);
+  font-size: 18px;
+  line-height: 1.25;
+}
+.lib-list h3 .icon {
+  width: 44px;
+  margin: -6px 0 -6px -4px;
+}
+.lib-row {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.lib-row:hover {
+  background: var(--dlg-well);
+}
+.lib-row i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--dlg-line);
+}
+.lib-row.y i {
+  box-shadow: none;
+}
+.lib-row i svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lib-row small {
+  display: block;
+  color: var(--dlg-soft);
+  font-size: 15px;
+}
+.lib-row em {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--dlg-well);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+}
+.lib-row[aria-current] {
+  background: var(--dlg-well);
+  font-weight: 700;
+}
+.lib-steps {
+  margin: 2px 0 10px 32px;
+  border-left: 2px solid var(--dlg-line);
+  counter-reset: step;
+}
+.lib-steps a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--dlg-soft);
+  counter-increment: step;
+}
+.lib-steps a::before {
+  content: counter(step) '. ';
+}
+.lib-steps a:hover {
+  background: var(--dlg-well);
+}
+.lib-steps [aria-current] {
+  color: var(--dlg-ink);
+  font-weight: 700;
+}
+.lib-none {
+  padding: 28px 12px;
+  color: var(--dlg-soft);
+}
+
+/* Progress */
+.progress {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 26px 26px;
+  overflow-y: auto;
+}
+.dlg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dlg-head h2 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 12px;
+  margin: 16px 0 18px;
+}
+.facts b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.facts span {
+  color: var(--dlg-soft);
+  font-size: 16px;
+}
+.acts-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.act {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: calc(var(--dlg-round) - 12px);
+  background: var(--dlg-well);
+  text-align: left;
+}
+.act b {
+  display: block;
+  font-size: 17.5px;
+}
+.act span {
+  color: var(--dlg-soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+button.act:hover {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ask div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ask button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--dlg);
+  box-shadow: inset 0 0 0 1px var(--dlg-line);
+  font-weight: 700;
+}
+.ask .yes {
+  background: #b3240c;
+  color: #fff;
+  box-shadow: none;
+}
+.progress .soft {
+  color: var(--dlg-soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.progress .soft b {
+  color: var(--dlg-ink);
+}
+.flash {
+  min-height: 24px;
+  margin: 12px 0 6px;
+  font-weight: 700;
+}
+
+/* From one page picture to the next: a fade for light and dark, an opening circle for the other design. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+.revealing::view-transition-old(root),
+.revealing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.revealing::view-transition-new(root) {
+  z-index: 1;
+}
+
+@media (max-width: 560px) {
+  .lib-bar {
+    padding: 10px;
+  }
+  .seg button {
+    padding: 0 11px;
+    font-size: 15.5px;
+  }
+  .progress {
+    padding: 18px 18px 22px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
