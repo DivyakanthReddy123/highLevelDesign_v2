@@ -1,0 +1,1588 @@
+/*
+ * Deck: one idea at a time, in a room with its own light. The silk behind the page is painted by
+ * src/ui/deck/backdrop.js in four colors, which index.js also sets here: --r0 to --r3 by day and
+ * --n0 to --n3 by night.
+ */
+:root {
+  --f: 'Figtree', system-ui, sans-serif;
+  --h: 'Gabarito', 'Figtree', system-ui, sans-serif;
+  --navy: #1b1830;
+  --ink: #1b1830;
+  --ink2: rgba(27, 24, 48, 0.86);
+  --r0: #c9b8ff;
+  --r1: #8fa8ff;
+  --r2: #7fd4ff;
+  --r3: #ffb8e0;
+  --n0: #17143a;
+  --n1: #4a3bd0;
+  --n2: #2f7fd6;
+  --n3: #9a3b9c;
+  --run: linear-gradient(105deg, var(--r1), var(--r2));
+  --card: #fffefd;
+  --cardink: #1b1830;
+  --card2: #55526b;
+  --well: #f1f0f6;
+  --line: rgba(27, 24, 48, 0.14);
+  --btn: #1b1830;
+  --btnx: #fff;
+  --glass: rgba(255, 255, 255, 0.42);
+  --glassr: rgba(255, 255, 255, 0.8);
+  --dock: rgba(255, 255, 255, 0.46);
+  --ok: #1a56e0;
+  --okb: #e0eaff;
+  --no: #b3341c;
+  --nob: #fde7e1;
+  --dlg: var(--card);
+  --dlg-ink: var(--cardink);
+  --dlg-soft: var(--card2);
+  --dlg-well: var(--well);
+  --dlg-line: var(--line);
+  --dlg-round: 34px;
+  --accent: #1b1830;
+  --accent-ink: #fff;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --ink: #fbfaff;
+  --ink2: rgba(251, 250, 255, 0.88);
+  --card: color-mix(in oklab, var(--n1) 11%, #1a172c);
+  --cardink: #f8f7fd;
+  --card2: #c4c0da;
+  --well: rgba(255, 255, 255, 0.075);
+  --line: rgba(255, 255, 255, 0.17);
+  --btn: var(--run);
+  --btnx: #1b1830;
+  --glass: rgba(10, 8, 28, 0.42);
+  --glassr: rgba(255, 255, 255, 0.24);
+  --dock: rgba(12, 10, 32, 0.46);
+  --ok: #9cc2ff;
+  --okb: rgba(70, 120, 255, 0.26);
+  --no: #ff9d86;
+  --nob: rgba(220, 80, 50, 0.24);
+  --accent: var(--r1);
+  --accent-ink: #1b1830;
+  color-scheme: dark;
+}
+
+/* The silk, and what shows where a browser cannot paint it. */
+html {
+  background-image: linear-gradient(115deg, var(--r0), var(--r1) 62%, var(--r2));
+  background-attachment: fixed;
+}
+html[data-theme='dark'] {
+  background-image: linear-gradient(115deg, var(--n0), var(--n1) 70%, var(--n2));
+}
+#back {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+body {
+  color: var(--ink);
+  font: 400 18px/1.55 var(--f);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--h);
+  letter-spacing: -0.02em;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+.sheet :focus-visible,
+.probs :focus-visible,
+.more :focus-visible {
+  outline-color: var(--cardink);
+}
+.boot {
+  color: var(--ink);
+}
+
+/* Header */
+.bar {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 80px;
+  padding: 0 clamp(16px, 3.2vw, 44px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 21px/1 var(--h);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand .icon {
+  width: 46px;
+  margin-left: -6px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: auto;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--glass);
+}
+.tabs a {
+  padding: 10px 20px;
+  border-radius: 99px;
+  font: 650 17px/22px var(--h);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.tabs a:not([aria-current]):hover {
+  background: var(--glass);
+}
+.tabs a[aria-current] {
+  background: var(--btn);
+  color: var(--btnx);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tools .ib {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.tools .ib:hover {
+  background: var(--glass);
+}
+.tools .ib svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.swap {
+  gap: 2px;
+  margin: 0 6px;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--glass);
+}
+.swap button {
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 99px;
+  font: 650 16px/1 var(--h);
+}
+.swap button:not([aria-pressed='true']):hover {
+  background: var(--glass);
+}
+.swap [aria-pressed='true'] {
+  background: var(--card);
+  color: var(--cardink);
+  box-shadow: 0 5px 10px -5px rgba(20, 10, 40, 0.45);
+}
+[data-theme='dark'] .swap [aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--ink);
+}
+
+/* Buttons */
+.go {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 0 34px;
+  border-radius: 99px;
+  background: var(--btn);
+  color: var(--btnx);
+  font: 680 19px/1.15 var(--h);
+  box-shadow: 0 16px 26px -16px rgba(0, 0, 0, 0.6);
+}
+.go .lb {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.go svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lite {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 0 28px;
+  border-radius: 99px;
+  font: 650 18px/1.15 var(--h);
+  box-shadow: inset 0 0 0 2.5px currentColor;
+  transition: color 0.3s;
+}
+.lite .fl {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.lite.in {
+  color: var(--r0);
+}
+[data-theme='dark'] .lite.in {
+  color: var(--n0);
+}
+.flip {
+  perspective: 900px;
+  display: inline-block;
+  min-width: 300px;
+  height: 66px;
+  font: 680 20px/1.15 var(--h);
+  text-align: center;
+}
+.flip .cube {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 66px;
+  transform-style: preserve-3d;
+  transform: translateZ(-33px);
+}
+.flip .cube > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+  border-radius: 20px;
+  backface-visibility: hidden;
+}
+.flip .a {
+  background: var(--btn);
+  color: var(--btnx);
+  transform: translateZ(33px);
+}
+.flip .b {
+  background: var(--card);
+  color: var(--cardink);
+  transform: rotateX(-90deg) translateZ(33px);
+}
+.flip svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.link {
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 18px;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--r1);
+}
+
+/* Objects that turn: two frames of the strip replace the still picture while it moves (turn.js). */
+[data-turn] {
+  isolation: isolate;
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background-size: 700% 300%;
+  mix-blend-mode: plus-lighter;
+}
+.turning .frame {
+  visibility: visible;
+}
+.turning img {
+  visibility: hidden;
+}
+
+/* Home */
+.show {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: calc(100svh - 80px);
+  padding: 0 clamp(16px, 5vw, 84px) 152px;
+  touch-action: pan-y;
+}
+.say1 {
+  position: relative;
+  z-index: 2;
+}
+.say1 .n {
+  font-weight: 600;
+  font-size: 19px;
+}
+.say1 h1 {
+  margin: 10px 0 20px;
+  font-size: clamp(46px, min(7.4vw, 12.4vh), 116px);
+  line-height: 0.94;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.say1 .d {
+  max-width: 30em;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+.pips {
+  display: flex;
+  gap: 7px;
+  margin-top: 24px;
+}
+.pips i {
+  width: 30px;
+  height: 10px;
+  border-radius: 9px;
+  background: var(--glass);
+}
+.pips i.y {
+  background: var(--ink);
+}
+.say1 .acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.today > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.today a,
+.today button {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.hero {
+  position: relative;
+  justify-self: center;
+  width: min(108%, 76vh, 720px);
+  margin: -50px -4% -24px;
+}
+.hero .gone {
+  position: absolute;
+  inset: 0;
+}
+.dock {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 84px;
+  padding: 8px 12px;
+  border-radius: 28px;
+  background: var(--dock);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 0 0 1px var(--glassr),
+    0 20px 40px -22px rgba(0, 0, 0, 0.45);
+}
+.dock button {
+  position: relative;
+  flex: none;
+  width: 62px;
+  height: 68px;
+}
+.dock .ti {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  transform-origin: 50% 100%;
+}
+.dock .ti::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(150deg, var(--r0), var(--r1) 55%, var(--r2));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    0 5px 9px -4px rgba(20, 10, 40, 0.45);
+}
+.dock .icon {
+  position: absolute;
+  left: -7.5%;
+  top: -13%;
+  width: 115%;
+}
+.dock .ok {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.dock .ok svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dock button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  scale: 0.2;
+  transition: 0.3s;
+}
+.dock [aria-current]::after {
+  opacity: 1;
+  scale: 1;
+}
+.dock .nm {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(100% + 34px);
+  translate: -50% 0;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  font: 600 15px/1.3 var(--f);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Below the first screen: the designs on home, and what belongs to a page on the others. */
+.probs,
+.more {
+  position: relative;
+  z-index: 4;
+  padding: 64px clamp(16px, 5vw, 84px) 100px;
+  border-radius: 44px 44px 0 0;
+  background: var(--card);
+  color: var(--cardink);
+}
+.probs h2 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+}
+.probs > p {
+  margin-top: 12px;
+  color: var(--card2);
+  font-size: 19px;
+}
+.pg {
+  columns: 3;
+  column-gap: 22px;
+  margin-top: 34px;
+}
+.pg section {
+  break-inside: avoid;
+  margin-bottom: 22px;
+  padding: 22px 22px 16px;
+  border-radius: 32px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--r0) 52%, var(--card)),
+    color-mix(in oklab, var(--r1) 34%, var(--card)) 70%,
+    color-mix(in oklab, var(--r2) 34%, var(--card))
+  );
+}
+[data-theme='dark'] .pg section {
+  background: linear-gradient(150deg, color-mix(in oklab, var(--r1) 13%, var(--card)), color-mix(in oklab, var(--r2) 24%, var(--card)));
+}
+.pg header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pg header .icon {
+  flex: none;
+  width: 104px;
+  margin: -16px -10px -8px 0;
+}
+.pg h3 {
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+.pg a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 -12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  line-height: 1.3;
+}
+.pg a:hover {
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+}
+.pg a b {
+  font-weight: 550;
+}
+.pg a svg {
+  width: 17px;
+  height: 17px;
+  margin: 0 0 -2px 2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pg a > span {
+  flex: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--card2);
+}
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 48px;
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+.more h2 {
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.more p,
+.more li {
+  font-size: 17.5px;
+}
+.more section > :last-child {
+  margin-top: 12px;
+}
+.more section + section {
+  margin-top: 34px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 99px;
+  background: var(--well);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.chips a:hover {
+  background: color-mix(in oklab, var(--r1) 34%, var(--card));
+}
+.outline {
+  counter-reset: step;
+}
+.outline li {
+  break-inside: avoid;
+}
+.outline a {
+  display: block;
+  padding: 7px 14px 7px 44px;
+  border-radius: 14px;
+  line-height: 1.35;
+  counter-increment: step;
+}
+.outline a::before {
+  content: counter(step);
+  float: left;
+  width: 26px;
+  margin-left: -34px;
+  color: var(--card2);
+  font-variant-numeric: tabular-nums;
+}
+.outline a:hover,
+.outline [aria-current] {
+  background: var(--well);
+}
+.outline [aria-current] {
+  font-weight: 700;
+}
+.refs li + li {
+  margin-top: 6px;
+}
+.refs li {
+  color: var(--card2);
+}
+.refs b {
+  color: var(--cardink);
+  font-weight: 650;
+}
+.fine {
+  grid-column: 1 / -1;
+  color: var(--card2);
+}
+.fine button {
+  min-height: 44px;
+  margin-left: 8px;
+  color: var(--cardink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* One idea at a time. The object stays in view while a long sheet scrolls. */
+.desk {
+  --object: min(47.9vw, 74svh, 690px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  min-height: calc(100svh - 80px);
+  padding: 0 clamp(16px, 4.4vw, 70px) 30px;
+}
+.obj {
+  position: relative;
+  z-index: 3;
+  width: min(128%, 74svh, 690px);
+  pointer-events: none;
+}
+.desk .obj {
+  position: sticky;
+  top: calc(50svh - var(--object) / 2);
+  align-self: start;
+  justify-self: end;
+  width: var(--object);
+  margin: calc(50svh - var(--object) / 2 - 55px) -112px 0 -60px;
+}
+/* These two are wider than the others and would touch the text. */
+.desk .obj:has([data-icon='card'], [data-icon='shards']) {
+  translate: -5%;
+}
+.pile {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 38px;
+}
+.pile::before,
+.pile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 44px;
+  background: var(--card);
+  opacity: 0.6;
+  transform: translateY(20px) scale(0.955);
+  transition: opacity 0.3s;
+}
+.pile::after {
+  opacity: 0.32;
+  transform: translateY(38px) scale(0.91);
+}
+.pile.end::before,
+.pile.end::after {
+  opacity: 0;
+}
+.sheet {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: min(580px, 68svh);
+  padding: 42px 48px 34px 92px;
+  border-radius: 44px;
+  background: linear-gradient(160deg, var(--card) 42%, color-mix(in oklab, var(--r0) 34%, var(--card)));
+  color: var(--cardink);
+  box-shadow:
+    0 2px 0 rgba(20, 10, 40, 0.05),
+    0 14px 18px -16px rgba(20, 10, 40, 0.35);
+}
+[data-theme='dark'] .sheet {
+  background: linear-gradient(160deg, var(--card) 42%, color-mix(in oklab, var(--r0) 12%, var(--card)));
+}
+.sheet.gone {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.sheet .t {
+  color: var(--card2);
+  font-size: 17px;
+  font-weight: 550;
+}
+.sheet .t b {
+  color: var(--cardink);
+  font-weight: 650;
+}
+.sheet h1,
+.sheet h2 {
+  margin: 8px 0 18px;
+  font-size: clamp(34px, 3.9vw, 54px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.sheet h3 {
+  margin-top: 26px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.sheet .body {
+  margin: 4px 0 auto;
+}
+.sheet .x {
+  font-size: clamp(20px, 1.85vw, 25.5px);
+  line-height: 1.48;
+}
+.sheet .x.s {
+  font-size: clamp(19px, 1.55vw, 21.5px);
+}
+.sheet blockquote {
+  font: 650 clamp(23px, 2.3vw, 31px) / 1.32 var(--h);
+  letter-spacing: -0.012em;
+  transition: filter 0.35s;
+}
+.sheet blockquote + .link {
+  margin-top: 20px;
+}
+.hid blockquote {
+  filter: blur(12px);
+}
+.hook {
+  margin-top: 26px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: linear-gradient(105deg, color-mix(in oklab, var(--r0) 62%, var(--card)), color-mix(in oklab, var(--r2) 40%, var(--card)));
+  font: 700 24px/1.25 var(--h);
+}
+[data-theme='dark'] .hook {
+  background: linear-gradient(105deg, color-mix(in oklab, var(--r1) 20%, var(--card)), color-mix(in oklab, var(--r2) 30%, var(--card)));
+}
+.hook:first-child {
+  margin-top: 0;
+}
+.hook small {
+  display: block;
+  margin-bottom: 4px;
+  font: 550 16px/1.3 var(--f);
+  color: color-mix(in oklab, var(--cardink) 82%, var(--card));
+}
+.hook.long {
+  font: 500 18px/1.5 var(--f);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: 12px;
+}
+
+/* The row under a sheet */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  scroll-margin-bottom: 40px;
+}
+.nav .go {
+  flex: none;
+  margin-left: auto;
+}
+.nav .skip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  color: var(--card2);
+  font-size: 17px;
+}
+.round {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--well);
+}
+.round svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.round:not([disabled]):hover {
+  background: color-mix(in oklab, var(--r1) 34%, var(--card));
+}
+.round[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+.steps {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 6px;
+}
+.steps > * {
+  flex: 0 1 26px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 44px;
+}
+.steps > *::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 9px;
+  background: var(--line);
+  transition:
+    width 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background 0.25s;
+}
+.steps > *:hover::before {
+  background: var(--card2);
+}
+.steps .y::before {
+  background: color-mix(in oklab, var(--r1) 70%, var(--cardink));
+}
+.steps [aria-current] {
+  flex-basis: 36px;
+  width: 36px;
+}
+.steps [aria-current]::before {
+  width: 26px;
+  background: var(--cardink);
+}
+.prog {
+  flex: 1;
+  max-width: 230px;
+  height: 10px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--run);
+}
+
+/* The question of a card */
+.sheet .q {
+  margin: 0 0 12px;
+  font: 650 clamp(20px, 1.7vw, 23px) / 1.32 var(--h);
+  letter-spacing: -0.01em;
+}
+.sheet .t:has(+ .body .q) {
+  margin-bottom: 10px;
+}
+.opt {
+  display: grid;
+  grid-template-columns: 44px 1fr 28px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 9px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 22px;
+  background: var(--well);
+  font-size: 17.5px;
+  line-height: 1.35;
+  font-weight: 500;
+  text-align: left;
+}
+.opt b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--card);
+  font: 700 18px/1 var(--h);
+}
+.opt:not([disabled]):hover {
+  background: color-mix(in oklab, var(--r1) 34%, var(--card));
+}
+.opt svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.opt.good {
+  background: var(--okb);
+}
+.opt.good svg {
+  stroke: var(--ok);
+}
+.opt.bad {
+  background: var(--nob);
+}
+.opt.bad svg {
+  stroke: var(--no);
+}
+.opt[disabled] {
+  cursor: default;
+  color: inherit;
+  opacity: 1;
+}
+.why {
+  margin-top: 16px;
+  color: var(--card2);
+  font-size: 17.5px;
+}
+.why b {
+  color: var(--cardink);
+}
+.rate {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+.rate button {
+  padding: 26px 8px 22px;
+  border-radius: 26px;
+  background: var(--well);
+  font: 750 23px/1.1 var(--h);
+}
+.rate button:hover {
+  background: color-mix(in oklab, var(--r1) 34%, var(--card));
+}
+.rate small {
+  display: block;
+  margin-top: 6px;
+  color: var(--card2);
+  font: 550 16px/1.2 var(--f);
+}
+.rate .on,
+.rate .on:hover {
+  background: var(--run);
+  color: var(--navy);
+}
+.rate .on small {
+  color: var(--navy);
+}
+
+/* Steps of a design */
+.pts li {
+  position: relative;
+  margin-top: 13px;
+  padding-left: 30px;
+  font-size: clamp(18.5px, 1.55vw, 21px);
+  line-height: 1.42;
+}
+.pts.s li {
+  margin-top: 10px;
+  font-size: 17.5px;
+  line-height: 1.4;
+}
+.pts li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--r1);
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--r1) 60%, var(--navy));
+}
+.tags {
+  margin-bottom: 16px;
+  color: var(--card2);
+  font-size: 17px;
+}
+.tags b {
+  color: var(--cardink);
+}
+/* A text diagram is up to 76 characters wide. It reaches a little past the text, and its letters
+   take the size at which all of it fits: 76 letters are 46 em wide in these fonts. */
+.sheet .draw {
+  container-type: inline-size;
+  margin: 22px clamp(-36px, -2.4vw, 0px) 0;
+}
+.sheet pre {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--well);
+  font:
+    13px/1.45 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: clamp(11px, calc((100cqw - 40px) / 46), 15px);
+  overflow-x: auto;
+}
+
+/* Practice */
+.sheet:has(textarea) h1 {
+  font-size: clamp(27px, 2.7vw, 38px);
+  line-height: 1.1;
+}
+.prompt {
+  margin-bottom: 14px;
+  color: var(--card2);
+  font-size: 17px;
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 18px 22px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--well);
+  font-size: 19px;
+  line-height: 1.5;
+  resize: vertical;
+}
+textarea::placeholder {
+  color: var(--card2);
+  opacity: 1;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.keys li {
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--well);
+  color: var(--card2);
+  font-weight: 600;
+  font-size: 16px;
+}
+.keys .y {
+  background: var(--run);
+  color: var(--navy);
+}
+.tip {
+  margin-top: 12px;
+  color: var(--card2);
+  font-size: 16.5px;
+}
+.cover {
+  margin-top: 18px;
+  font-weight: 650;
+}
+.cover + .hook {
+  margin-top: 16px;
+}
+
+/* Quiet links under the object */
+.foot2 {
+  position: absolute;
+  z-index: 4;
+  left: clamp(16px, 4.4vw, 70px);
+  bottom: 20px;
+  display: flex;
+  gap: 24px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.foot2 > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.foot2 svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Every sheet on one page */
+.all {
+  display: grid;
+  gap: 16px;
+  max-width: 840px;
+  margin: 10px auto 60px;
+  padding: 0 16px;
+}
+.all .obj {
+  justify-self: center;
+  width: 300px;
+  margin: -30px 0 -34px;
+}
+.all .mode {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 30px;
+}
+.all .mode .link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration-color: currentColor;
+}
+.all .sheet {
+  min-height: 0;
+  padding: 36px 44px;
+}
+.all .sheet h1 {
+  font-size: clamp(40px, 5vw, 62px);
+}
+.all .sheet h2 {
+  font-size: 32px;
+}
+.all .sheet .q {
+  font-size: 22px;
+}
+.all .sheet .x {
+  font-size: 20px;
+}
+
+/* The system fills the room */
+.scene {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 clamp(10px, 4vw, 60px) 30px;
+}
+.scene header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.scene h1 {
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 1;
+  font-weight: 800;
+}
+.dg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dg-tabs button {
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 99px;
+  background: var(--glass);
+  font: 650 17px/1.1 var(--h);
+}
+.dg-tabs button:not([aria-pressed='true']):hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.dg-tabs [aria-pressed='true'] {
+  background: var(--btn);
+  color: var(--btnx);
+}
+.dg-map {
+  position: relative;
+  width: min(100%, calc((100svh - 262px) * 1.667));
+  min-width: min(100%, 640px);
+  margin: 0 auto;
+  aspect-ratio: var(--c) / calc(var(--r) * 0.6);
+}
+.dg-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dg-map path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.dg-map path.on {
+  opacity: 1;
+}
+.dg-n {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 25%;
+  translate: -50% -50%;
+  text-align: center;
+}
+.dg-n > * {
+  transition: opacity 0.3s;
+}
+.dg-n .icon {
+  width: min(66%, 12.4vh, 128px);
+  margin: 0 0 -8px;
+}
+.dg-n > span:last-child {
+  font: 650 clamp(14px, 1.3vw, 17px) / 1.15 var(--h);
+}
+/* Parts a request does not touch step back. Their names stay readable. */
+.running .dg-n:not(.on) > .icon {
+  opacity: 0.3;
+}
+.running .dg-n:not(.on) > span:last-child {
+  opacity: 0.9;
+}
+.dg-dot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 14%, #ff7a59 46%, #d9290b 94%);
+  box-shadow: 0 10px 12px -5px rgba(80, 20, 0, 0.6);
+  opacity: 0;
+}
+.dg-say {
+  flex: 1;
+  font: 650 clamp(18px, 1.6vw, 22px) / 1.3 var(--h);
+  text-align: center;
+  text-wrap: balance;
+}
+.scene .nav {
+  min-height: 66px;
+  margin-top: 10px;
+}
+.scene .round {
+  background: var(--glass);
+}
+
+/* The object leans over the sheet, its shadow does not. */
+@media (min-width: 901px) {
+  .desk .obj .icon {
+    -webkit-mask-image: radial-gradient(34% 26% at 104% 80%, transparent 58%, #000);
+    mask-image: radial-gradient(34% 26% at 104% 80%, transparent 58%, #000);
+  }
+}
+@media (max-width: 1240px) {
+  .swap button {
+    padding: 0 12px;
+  }
+  .swap button span {
+    display: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 1180px) {
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .nav .steps {
+    order: -1;
+    flex: 1 0 100%;
+    margin-left: -8px;
+  }
+}
+@media (max-width: 1100px) {
+  .dock {
+    height: 74px;
+  }
+  .dock button {
+    width: 50px;
+    height: 58px;
+  }
+  .dock .ti {
+    bottom: 7px;
+    width: 46px;
+    height: 46px;
+    margin-left: -23px;
+  }
+  .pg {
+    columns: 2;
+  }
+}
+@media (max-width: 960px) {
+  .brand span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .show {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 50px;
+  }
+  .hero {
+    order: -1;
+    align-self: center;
+    width: min(74vw, 44vh);
+    margin: -30px 0 -20px;
+  }
+  .dock {
+    order: -2;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    translate: none;
+    justify-content: flex-start;
+    height: 84px;
+    margin: 2px 0 0;
+    padding-top: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .dock .nm {
+    display: none;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+  }
+  .desk .obj {
+    position: relative;
+    top: auto;
+    justify-self: center;
+    width: min(66vw, 34vh);
+    margin: -14px 0 -66px;
+  }
+  .desk .obj:has(.icon) {
+    translate: none;
+  }
+  .sheet {
+    min-height: min(520px, 60svh);
+    padding: 62px 26px 24px;
+    border-radius: 36px;
+  }
+  .pile::before,
+  .pile::after {
+    border-radius: 36px;
+  }
+  .foot2 {
+    position: static;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 14px;
+  }
+}
+@media (max-width: 700px) {
+  body {
+    font-size: 17.5px;
+  }
+  #app {
+    padding-bottom: 84px;
+  }
+  .bar {
+    gap: 8px;
+    height: 66px;
+  }
+  .brand span:last-child {
+    display: inline;
+  }
+  .tabs {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    translate: -50% 0;
+    margin: 0;
+    background: var(--card);
+    color: var(--cardink);
+    box-shadow:
+      0 16px 34px -10px rgba(20, 10, 40, 0.6),
+      0 0 0 1px var(--line);
+  }
+  .tabs a {
+    padding: 11px 15px;
+    font-size: 16px;
+  }
+  .tools {
+    gap: 0;
+    margin-left: auto;
+  }
+  .tools .ib {
+    width: 44px;
+    height: 44px;
+  }
+  /* One button: it shows the other design. */
+  .swap {
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+  .swap button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .swap [aria-pressed='true'] {
+    display: none;
+  }
+  .show {
+    min-height: 0;
+    padding-bottom: 36px;
+  }
+  .hero {
+    width: min(50vw, 25vh);
+    margin: -14px 0 -8px;
+  }
+  .say1 {
+    display: flex;
+    flex-direction: column;
+  }
+  .say1 h1 {
+    margin-bottom: 0;
+  }
+  .say1 .d {
+    order: 9;
+    margin: 14px 0 0;
+    font-size: 18px;
+  }
+  .flip {
+    width: 100%;
+  }
+  .lite {
+    flex: 1;
+  }
+  .probs,
+  .more {
+    padding-top: 44px;
+    border-radius: 34px 34px 0 0;
+  }
+  .pg {
+    columns: 1;
+  }
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 40px;
+  }
+  .rate {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nav {
+    scroll-margin-bottom: 100px;
+  }
+  .nav .go {
+    min-height: 58px;
+    padding: 0 24px;
+  }
+  .steps,
+  .nav .prog {
+    display: none;
+  }
+  .go .lb {
+    white-space: normal;
+  }
+  .all .sheet {
+    padding: 28px 24px;
+  }
+  .sheet .draw {
+    margin-inline: 0;
+  }
+  .sheet pre {
+    font-size: 12px;
+  }
+  .dg-map {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: var(--c) / calc(var(--r) * 1.36);
+  }
+  .dg-n .icon {
+    width: 96%;
+    margin: 0 0 -6px;
+  }
+  .dg-n > span:last-child {
+    font-size: 13.5px;
+  }
+  .scene .nav {
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .scene .go {
+    flex: 1;
+  }
+  .dg-say {
+    order: -1;
+    flex: 1 0 100%;
+    min-height: 2.7em;
+  }
+}
+@media (max-width: 380px) {
+  .brand span:last-child {
+    display: none;
+  }
+}
