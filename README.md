@@ -73,7 +73,7 @@ ES modules do not load from `file://`, so open the app through a server, not by 
 │   ├── boot.js              Applies the saved design and theme before the first paint
 │   ├── css/                 base.css (shared), board.css, deck.css
 │   ├── icons/               App icons
-│   ├── icons3d/             The metal objects: small, on the map, large, turning
+│   ├── icons3d/             The metal objects: small, on the map, large, from every side
 │   └── vendor/gsap/         GSAP, the animation library
 ├── src/                     Application code
 │   ├── main.js              Entry point: builds the content index, store and app

@@ -1,7 +1,7 @@
 /**
  * The 3D icon set: pictures of metal objects, one per module and design category.
  * Three sizes exist. "small" is a front view for up to about 120 px, "map" is seen from the
- * board's angle, and "hero" is one large picture that can turn (turn.js).
+ * board's angle, and "hero" is one large picture that can turn (turntable.js).
  */
 
 const BASE = 'assets/icons3d/';
@@ -15,7 +15,7 @@ export const SHEET = Object.freeze([
   ...['mark', 'here', 'laptop', 'balancer', 'gear'],
 ]);
 
-/** Objects that also exist as a large picture and a turning strip. */
+/** Objects that also exist as a large picture, from 21 angles. */
 export const HEROES = Object.freeze(SHEET.slice(0, 20));
 
 /** Module id → picture and color family. The families are the five regions of the board. */
@@ -65,5 +65,10 @@ export function icon(name, view = 'small') {
   return `<span class="icon" data-icon="${name}"${view === 'hero' ? ` data-turn="${name}"` : ''} aria-hidden="true">${body}</span>`;
 }
 
-export const heroPicture = (name) => `${BASE}hero/${name}.webp`;
-export const turnStrip = (name) => `${BASE}turn/${name}.webp`;
+/** The object from the front, 1440 px. */
+export const heroPicture = (name) => `${BASE}hero/${name}.avif`;
+/** The object from one of 21 angles, 0 to 20. The one in the middle is the large picture. */
+export const turnPicture = (name, angle) =>
+  angle === 10 ? heroPicture(name) : `${BASE}turn/${name}/${String(angle).padStart(2, '0')}.avif`;
+/** Tells for each angle how far every point moves when the object turns (turntable.js). */
+export const motionPicture = (name) => `${BASE}turn/${name}/motion.avif`;

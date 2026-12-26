@@ -44,7 +44,8 @@ layout and motion, never in content or functions, and three rules keep it that w
 |         | `notes.js`, `parts.js`                 | Every other page as notes, with the module's object beside them           |
 |         | `ink.js`, `system.js`                  | Marker strokes, and the diagram that stands on the board                  |
 | `deck`  | `home.js`, `rooms.js`, `backdrop.js`   | Home: one room per module, their colors, and the silk behind them (WebGL) |
-|         | `faces.js`, `turn.js`                  | The sheets of every page, and the object that turns                       |
+|         | `faces.js`                             | The sheets of every page                                                  |
+|         | `turn.js`, `turntable.js`              | When the object turns, and how it is drawn from every side (WebGL)        |
 | `kit`   | `looks.js`, `header.js`                | The two switches and the header                                           |
 |         | `library.js`, `progress.js`            | Search window and progress window                                         |
 |         | `icons.js`, `buttons.js`, `diagram.js` | Pictures, button motion, diagrams that run                                |
@@ -57,7 +58,11 @@ controller saves the choice, applies it the same way, and draws the same page ag
 
 **Pictures.** All objects are pictures of rendered metal models. Two sheets hold the small ones
 (`small.webp`, seen from the front, and `map.webp`, seen from the board's angle). The Deck adds one
-large picture per object, and a strip of 21 views that is loaded only when an object turns.
+large picture per object (`hero`, 1440 px) and the same object from 20 other angles (`turn`), which
+are loaded only when it turns. Fading one angle into the next would show every edge twice. So each
+object also has a motion picture that tells how far every point moves per angle, and `turntable.js`
+uses it to slide the two nearest pictures to the angle in between. The canvas has exactly as many
+pixels as the screen has there, and where the object comes to rest it is always one of the pictures.
 
 **Motion.** GSAP runs it, and `prefers-reduced-motion` turns it off. Nothing moves while the page
 rests: no loops, and the silk is drawn once per room.
@@ -114,8 +119,8 @@ review instead of counting a second attempt.
 
 `service-worker.js` precaches the page, both stylesheets and the pictures both designs need. When it
 takes over the first page, that page lists every file it has loaded (modules, content, fonts) and the
-worker keeps those too, so the app works offline after one visit. The turning strips (8 MB) are only
-kept once they were used; without one an object simply does not turn.
+worker keeps those too, so the app works offline after one visit. The other angles of an object (1 MB
+each object) are only kept once they were used; without them it simply does not turn.
 
 Every GET is served with stale-while-revalidate, so content edits reach users on their next visit
 without a manual cache bump. Changes to code or assets need a new `VERSION`, so old and new modules

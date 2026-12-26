@@ -315,19 +315,15 @@ h3 {
   text-decoration-color: var(--r1);
 }
 
-/* Objects that turn: two frames of the strip replace the still picture while it moves (turn.js). */
+/* Objects that turn. From the first movement on, a canvas takes the place of the still picture (turn.js). */
 [data-turn] {
-  isolation: isolate;
+  width: round(down, 100%, 4px); /* ends on whole pixels on every screen, else the browser draws it a little soft */
 }
-.frame {
+[data-turn] canvas {
   position: absolute;
   inset: 0;
-  visibility: hidden;
-  background-size: 700% 300%;
-  mix-blend-mode: plus-lighter;
-}
-.turning .frame {
-  visibility: visible;
+  width: 100%;
+  height: 100%;
 }
 .turning img {
   visibility: hidden;

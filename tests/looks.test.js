@@ -6,9 +6,20 @@ import vm from 'node:vm';
 import * as content from '../content/index.js';
 import { APP } from '../src/config.js';
 import { buildContentIndex } from '../src/core/content.js';
-import { hasCategoryLook, hasModuleLook, HEROES, heroPicture, moduleLook, categoryLook, SHEET, turnStrip } from '../src/ui/kit/icons.js';
+import {
+  categoryLook,
+  hasCategoryLook,
+  hasModuleLook,
+  HEROES,
+  heroPicture,
+  moduleLook,
+  motionPicture,
+  SHEET,
+  turnPicture,
+} from '../src/ui/kit/icons.js';
 import { allDiagrams, diagramFor } from '../src/ui/kit/flows.js';
 import { DAY, NIGHT } from '../src/ui/deck/rooms.js';
+import { COARSE, FINE, LAST, MIDDLE, neighbors } from '../src/ui/deck/turntable.js';
 
 const index = buildContentIndex(content);
 const file = (path) => new URL(`../${path}`, import.meta.url);
@@ -20,16 +31,27 @@ test('every module and category has its own picture', () => {
   assert.equal(new Set(icons).size, icons.length, 'two modules share a picture');
 });
 
-test('every object has a large picture, a turning strip and a room in both themes', () => {
+test('every object has a large picture, all of its angles and a room in both themes', () => {
   const used = [...index.modules.map((m) => moduleLook(m.id)), ...index.categories.map((c) => categoryLook(c.id))].map((l) => l.icon);
   for (const name of used) assert.ok(HEROES.includes(name), `${name} has no large picture`);
   for (const name of HEROES) {
-    for (const path of [heroPicture(name), turnStrip(name)]) assert.ok(fs.existsSync(file(path)), `${path} is missing`);
+    const angles = [...COARSE, ...FINE].map((angle) => turnPicture(name, angle));
+    for (const path of [heroPicture(name), motionPicture(name), ...angles]) assert.ok(fs.existsSync(file(path)), `${path} is missing`);
     for (const colors of [DAY[name], NIGHT[name]]) {
       assert.equal(colors?.length, 4, `${name} needs four colors`);
       for (const color of colors) assert.match(color, /^#[0-9a-f]{6}$/);
     }
   }
+});
+
+test('an object turns through the nearest angles that have loaded', () => {
+  const all = [...COARSE, ...FINE].sort((a, b) => a - b);
+  assert.deepEqual(all, [...Array(LAST + 1).keys()]);
+  assert.equal(COARSE[0], MIDDLE, 'the angle of the still picture comes first');
+  assert.ok(COARSE.includes(0) && COARSE.includes(LAST), 'the first half already reaches both ends');
+  assert.deepEqual(neighbors(COARSE, 7.3), [6, 8]);
+  assert.deepEqual(neighbors(all, 7.3), [7, 8]);
+  assert.deepEqual(neighbors(all, 7), [7, 7], 'an angle with a picture of its own is shown as it is');
 });
 
 test('a module without a picture of its own still gets one', () => {

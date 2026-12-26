@@ -16,7 +16,7 @@ const HEROES = [
   ...['timer', 'calc', 'servers', 'bolt', 'db', 'replicas', 'shards', 'rings', 'nodes', 'queue'],
   ...['ring', 'plug', 'lock', 'monitor', 'puzzle', 'chat', 'play', 'pin', 'bars', 'card'],
 ];
-// The turning strips (assets/icons3d/turn) are left out: 8 MB. Each one is cached when an object first turns.
+// The other angles of these objects (assets/icons3d/turn) are left out, 1 MB each. They are cached when an object first turns.
 const SHELL = [
   './',
   './index.html',
@@ -34,7 +34,7 @@ const SHELL = [
   './assets/icons/icon-maskable-512.png',
   './assets/icons3d/small.webp',
   './assets/icons3d/map.webp',
-  ...HEROES.map((name) => `./assets/icons3d/hero/${name}.webp`),
+  ...HEROES.map((name) => `./assets/icons3d/hero/${name}.avif`),
 ];
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 
