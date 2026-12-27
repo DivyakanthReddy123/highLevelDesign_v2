@@ -18,7 +18,8 @@ export function defaultState() {
     history: [],
     activeDays: [],
     lastVisited: { learn: null, guided: null, practice: null, recent: null },
-    ui: { openGroups: {}, practiceFilter: 'all', tagFilter: null },
+    // Also set later: design, theme, deeper ("Go deeper" stays open), deckAll (all sheets on one page).
+    ui: { practiceFilter: 'all' },
   };
 }
 

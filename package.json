@@ -1,6 +1,6 @@
 {
   "name": "hld-mastery",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "System design interview trainer: concept cards with spaced repetition, guided designs and practice sets.",
   "private": true,
   "type": "module",

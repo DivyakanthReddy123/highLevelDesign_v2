@@ -19,9 +19,19 @@ chapter where the idea is covered in depth:
 All explanations, examples and diagrams are original summaries written for this app. The books are
 cited, not reproduced; read them for the full treatment.
 
+## Two designs, one switch
+
+| Board                                                                                                                                                      | Deck                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![The Board in light: 15 metal objects on platforms, joined by a road](docs/images/board.webp)                                                             | ![The Deck in dark: one large metal object in front of flowing purple and red silk](docs/images/deck.webp)                                                  |
+| The course is a map. Every module stands on its own platform, finished ones light up, and a page is notes on the board with everything about a card on it. | One idea at a time. Every module is a room with its own light, and a card is a pile of sheets that ends with the question. All sheets also fit on one page. |
+
+The button in the header changes the design and keeps the page you are on, with your answers. Both
+have the same content and the same functions, and both come in light and dark.
+
 ## Quick start
 
-No build step and no runtime dependencies. Any static file server works.
+No build step and nothing to install. Any static file server works.
 
 ```bash
 npm start            # node scripts/serve.js → http://localhost:8080
@@ -45,8 +55,13 @@ ES modules do not load from `file://`, so open the app through a server, not by 
 - **Deep links** for every card, step and question (`#/guided/url-shortener/7`), so back/forward,
   reload and shared links all work.
 - **Progress** stays in your browser (`localStorage`); export/import it as JSON from _Tools_.
-- **Offline** support via a service worker when served over HTTPS.
-- Keyboard: `←`/`→` previous/next card, step or question; `1`–`4` answer a quiz; `Esc` closes dialogs.
+- **Offline** after the first visit, via a service worker, when served over HTTPS.
+- **Search** over every card and design, with filters for weak and due ones.
+- **Diagrams that run**: in step 6 of the URL shortener you pick a request and follow it through the
+  system. The other designs show text diagrams.
+- Keyboard: `←`/`→` previous/next card, step, question or sheet; `1`–`4` answer a quiz; `/` search;
+  `Esc` closes windows.
+- Respects the system settings for less motion and for light or dark.
 
 ## Project structure
 
@@ -54,13 +69,23 @@ ES modules do not load from `file://`, so open the app through a server, not by 
 ├── index.html               App shell (loads src/main.js as an ES module)
 ├── service-worker.js        Offline cache (shell precache + stale-while-revalidate)
 ├── manifest.webmanifest     PWA manifest
-├── assets/                  Stylesheet and icons
+├── assets/
+│   ├── boot.js              Applies the saved design and theme before the first paint
+│   ├── css/                 base.css (shared), board.css, deck.css
+│   ├── icons/               App icons
+│   ├── icons3d/             The metal objects: small, on the map, large, from every side
+│   └── vendor/gsap/         GSAP, the animation library
 ├── src/                     Application code
 │   ├── main.js              Entry point: builds the content index, store and app
 │   ├── config.js            App constants
 │   ├── core/                Pure logic: content index, router, store, scheduler
 │   ├── lib/                 Pure helpers: text matching, dates
-│   └── ui/                  Controller (app.js), shared components, one file per view
+│   └── ui/
+│       ├── app.js           Controller: routes, actions, keyboard, the two switches
+│       ├── model.js         What each page shows, without how it looks
+│       ├── kit/             What both designs share: header, search, progress, icons, buttons
+│       ├── board/           The Board: map and notes
+│       └── deck/            The Deck: rooms and sheets
 ├── content/                 All learning content, as data
 │   ├── index.js             Registry: module order, design categories
 │   ├── sources.js           Book catalog used to validate every reference
@@ -73,16 +98,18 @@ ES modules do not load from `file://`, so open the app through a server, not by 
 
 ## Scripts
 
-| Command                           | What it does                                                           |
-| --------------------------------- | ---------------------------------------------------------------------- |
-| `npm start`                       | Serve the app locally                                                  |
-| `npm run validate`                | Check every content file against the schema and editorial rules        |
-| `npm run validate:strict`         | Same, but quality warnings fail too (release gate)                     |
-| `npm test`                        | Unit tests for the router, store, scheduler, text matching and content |
-| `npm run lint` / `npm run format` | ESLint and Prettier                                                    |
-| `npm run check`                   | Everything CI runs                                                     |
+| Command                           | What it does                                                       |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `npm start`                       | Serve the app locally                                              |
+| `npm run validate`                | Check every content file against the schema and editorial rules    |
+| `npm run validate:strict`         | Same, but quality warnings fail too (release gate)                 |
+| `npm test`                        | Unit tests for the core, the content, both designs and offline use |
+| `npm run lint` / `npm run format` | ESLint and Prettier                                                |
+| `npm run check`                   | Everything CI runs                                                 |
 
 Run `npm install` once to get the dev tools (ESLint, Prettier); the app itself needs none of them.
+Its only library, [GSAP](https://gsap.com) for the motion, is included in `assets/vendor/gsap` under
+its [standard license](https://gsap.com/standard-license).
 
 ## Adding or editing content
 

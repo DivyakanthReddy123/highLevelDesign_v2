@@ -84,8 +84,8 @@ is either corrected in v2 or deliberately not repeated.
 - **One big file split up.** v1 kept all content in a single 231 KB `data.js`. v2 has one file per
   learning module (`content/fundamentals/`) and one per design (`content/designs/`, walkthrough and
   practice set together).
-- **Standard app structure.** ES modules in `src/` split into core logic, helpers and one file per
-  screen. There is no build step and no runtime dependency, so it runs on GitHub Pages or any static
+- **Standard app structure.** ES modules in `src/` split into core logic, helpers, page models and two
+  designs. There is no build step and nothing to install, so it runs on GitHub Pages or any static
   host. See [ARCHITECTURE.md](ARCHITECTURE.md).
 - **Every screen has a link.** Cards, design steps and practice questions are deep-linkable, so
   refresh, back/forward and shared links work. v1 always went back to the home page.
@@ -233,6 +233,21 @@ is wrong: `consistency` was merged into `consistency-models`, which was kept.
 - [CURRICULUM.md](CURRICULUM.md): every card and design with its book references, plus a per-book
   reading companion. Generated.
 - [CONTRIBUTING.md](../CONTRIBUTING.md), [CHANGELOG.md](../CHANGELOG.md) and this file.
+
+### 5. A new look (2.1)
+
+- **Two designs instead of one, with a button to switch.** _Board_ shows the course as a map of 15
+  metal objects and every page as notes on the board. _Deck_ shows one idea at a time, in a room with
+  its own colors. Switching keeps the page you are on and what you answered or wrote.
+- **Light and dark** in both. The first visit follows the computer's setting.
+- **Same content, checked by a test** that draws every card, step and practice question in both
+  designs and compares them with the content files.
+- **A diagram that runs.** In step 6 of the URL shortener you follow a request from part to part.
+  The other designs still show their text diagrams.
+- **Search window** with every card, design and practice set, in place of the side list.
+- **Works offline after one visit.** Before, it took two.
+- **Bugs fixed on the way:** "Skip to content" led to "Page not found", and after a quiz the rating
+  buttons showed the intervals of the review that had just been recorded.
 
 ## Status
 

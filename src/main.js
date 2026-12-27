@@ -21,12 +21,17 @@ const store = createStore({ storage: safeLocalStorage(), key: APP.storageKey });
 createApp({ root: document.getElementById('app'), index, store, app: APP }).start();
 
 if ('serviceWorker' in navigator) {
+  const worker = navigator.serviceWorker;
   if (location.protocol === 'https:') {
-    // Production (e.g. GitHub Pages): cache the app for offline use.
-    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    // Production (e.g. GitHub Pages): cache the app for offline use. The worker starts after this page
+    // has loaded, so once it takes over it gets the list of files that are already here.
+    worker.addEventListener('controllerchange', () => {
+      worker.controller?.postMessage({ keep: performance.getEntriesByType('resource').map((entry) => entry.name) });
+    });
+    window.addEventListener('load', () => worker.register('./service-worker.js').catch(() => {}));
   } else {
     // Local development over http: never serve modules cached by an earlier run.
-    navigator.serviceWorker
+    worker
       .getRegistrations()
       .then((registrations) => registrations.forEach((r) => r.unregister()))
       .catch(() => {});

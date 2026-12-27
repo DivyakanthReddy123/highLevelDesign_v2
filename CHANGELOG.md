@@ -5,6 +5,25 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Look and feel (2.1.0)
+
+- Added two designs, Board and Deck, with a switch in the header that keeps the open page, answers and
+  drafts. Both come in light and dark; the first visit follows the system setting.
+- Added a set of 25 metal 3D icons, one object per module and design category.
+- Added objects in the Deck that turn with the pointer and stay sharp from every side: 21 pictures of
+  1440 px each, and WebGL for the angles in between.
+- Added page models (`src/ui/model.js`) that both designs draw from, and a shared kit (`src/ui/kit`).
+- Added a search window for cards, designs and practice sets with filters for weak and due ones
+  (`/` or `Ctrl`/`⌘` + `K`), replacing the side list.
+- Added a diagram that runs for step 6 of the URL shortener.
+- Added new app icons (PNG, also for iOS and as a maskable icon).
+- Changed the service worker: one visit is now enough to use the app offline, and the fonts are kept.
+- Fixed "Skip to content", which led to the not-found screen.
+- Fixed the rating buttons after a quiz, which showed the intervals that follow the review just
+  recorded instead of the ones the buttons would set.
+- Fixed the MIME type of `.webp` and `.avif` files in the dev server.
+- Removed the previous single design (`src/ui/views`, `src/ui/components.js`, `assets/css/app.css`).
+
 ### Changed
 
 - Restructured the app into ES modules (`src/core`, `src/lib`, `src/ui`) with hash routing, a

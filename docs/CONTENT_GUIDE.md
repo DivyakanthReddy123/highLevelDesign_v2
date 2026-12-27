@@ -32,6 +32,9 @@ export default {
 };
 ```
 
+A new module also needs a picture and a color: add its id to `MODULE_LOOK` in `src/ui/kit/icons.js`
+(categories of designs: `CATEGORY_LOOK`). A test reminds you if it is missing.
+
 | Field        | Rule                                                                                         |
 | ------------ | -------------------------------------------------------------------------------------------- |
 | `id`         | kebab-case, unique across all cards; never rename once published (progress is keyed on it)   |
@@ -101,6 +104,9 @@ Use these steps, in this order, merging or splitting where the problem demands (
 - `points` is an array of short statements, one idea each, usually 2–6 per step.
 - Diagrams are plain text (box-drawing or arrows), ≤ 76 characters wide, using real line breaks.
   Label arrows with the operation (`write`, `read`, `event`).
+- A step can also get a diagram that runs, where the learner picks a request and follows it from part
+  to part. Add it to `src/ui/kit/flows.js` under `'design-id/step'`. The app then shows it in place
+  of the text diagram, which stays in the content file.
 
 ## Practice sets
 
